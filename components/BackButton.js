@@ -31,7 +31,7 @@ export default function BackButton({ fallback = '/', label = 'Back', current = '
           href="/"
           className="home-btn"
           aria-label="Go to Homepage"
-          title="Return to Pleasant View Homepage"
+          title="Return to PAAV-Gitombo Homepage"
         >
           <i className="fa-solid fa-house" /> Home
         </Link>

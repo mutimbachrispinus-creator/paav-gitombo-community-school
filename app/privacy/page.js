@@ -3,7 +3,7 @@ import Page from '@/components/Page';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Privacy Policy (Kenya Data Protection Act 2019)',
-  description: 'Official Pleasant View Schools Privacy Policy. Comprehensive data protection, pupil confidentiality, and compliance with the Kenya Data Protection Act 2019 (ODPC).'
+  description: 'Official PAAV-Gitombo Community School Privacy Policy. Comprehensive data protection, pupil confidentiality, and compliance with the Kenya Data Protection Act 2019 (ODPC).'
 };
 
 export default function PrivacyPolicyPage() {
@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
     <Page
       title="Privacy Policy"
       subtitle="LEGAL & DATA COMPLIANCE"
-      image="/images/banner_3_a.webp"
+      image="/images/campus/page-header-students.png"
     >
       <div style={{ maxWidth: '880px', margin: '0 auto', padding: '10px 0 60px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
@@ -22,13 +22,13 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <h2 style={{ fontSize: '32px', color: '#1E232A', marginBottom: '20px', fontFamily: 'Cinzel, serif' }}>
-          Pleasant View Schools Privacy Policy
+          PAAV-Gitombo Community School Privacy Policy
         </h2>
 
         <div className="gold-divider" style={{ marginLeft: 0, marginBottom: '25px' }} />
 
         <p style={{ fontSize: '16.5px', lineHeight: 1.85, color: '#444', marginBottom: '25px' }}>
-          Pleasant View Schools (&ldquo;the Institution&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;) is deeply committed to upholding the privacy, dignity, and constitutional rights of our pupils, parents, guardians, faculty, and website visitors. This policy explains our data processing standards in strict adherence to the <strong>Kenya Data Protection Act, 2019 (KDPA)</strong> and the regulatory directives established by the <strong>Office of the Data Protection Commissioner (ODPC)</strong>.
+          PAAV-Gitombo Community School (&ldquo;the Institution&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;) is deeply committed to upholding the privacy, dignity, and constitutional rights of our pupils, parents, guardians, faculty, and website visitors. This policy explains our data processing standards in strict adherence to the <strong>Kenya Data Protection Act, 2019 (KDPA)</strong> and the regulatory directives established by the <strong>Office of the Data Protection Commissioner (ODPC)</strong>.
         </p>
 
         {/* SECTION 1 */}
@@ -99,13 +99,13 @@ export default function PrivacyPolicyPage() {
             5. Contact the Data Protection Officer (DPO)
           </h3>
           <p style={{ fontSize: '15px', lineHeight: 1.75, color: '#555', marginBottom: '15px' }}>
-            For questions, data access requests, or privacy concerns, please contact the Pleasant View Schools Central Administration:
+            For questions, data access requests, or privacy concerns, please contact the PAAV-Gitombo Community School Central Administration:
           </p>
           <div style={{ fontSize: '14.5px', lineHeight: 1.8, color: '#333' }}>
-            <strong>Office:</strong> Data Protection Officer &bull; Pleasant View Schools<br />
-            <strong>Physical Address:</strong> Githunguri, Komothai Subcounty, Kiambu County, Kenya<br />
-            <strong>Official Email:</strong> <a href="mailto:admin@pleasantviewschools.co.ke" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>admin@pleasantviewschools.co.ke</a><br />
-            <strong>Telephone:</strong> <a href="tel:+254711689913" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>+254 711 689 913</a>
+            <strong>Office:</strong> Data Protection Officer &bull; PAAV-Gitombo Community School<br />
+            <strong>Physical Address:</strong> Gitombo &apos;B&apos;, Komothai, Kiambu County, Kenya<br />
+            <strong>Official Email:</strong> <a href="mailto:admin@paavgitomboschool.com" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>admin@paavgitomboschool.com</a><br />
+            <strong>Telephone:</strong> <a href="tel:+254 758 922 915" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>+254 758 922 915</a>
           </div>
         </section>
       </div>

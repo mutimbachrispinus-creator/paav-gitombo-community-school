@@ -3,7 +3,7 @@ import Page from '@/components/Page';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Terms of Service & Institutional Governance',
-  description: 'Official Terms of Service, Child Safeguarding Protocols, and Digital Portal Governance at Pleasant View Schools in Githunguri, Kiambu County.'
+  description: 'Official Terms of Service, Child Safeguarding Protocols, and Digital Portal Governance at PAAV-Gitombo Community School in Gitombo, Kiambu County.'
 };
 
 export default function TermsPage() {
@@ -11,7 +11,7 @@ export default function TermsPage() {
     <Page
       title="Terms of Service"
       subtitle="INSTITUTIONAL GOVERNANCE"
-      image="/images/banner_3_a.webp"
+      image="/images/campus/page-header-students.png"
     >
       <div style={{ maxWidth: '880px', margin: '0 auto', padding: '10px 0 60px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
@@ -22,13 +22,13 @@ export default function TermsPage() {
         </div>
 
         <h2 style={{ fontSize: '32px', color: '#1E232A', marginBottom: '20px', fontFamily: 'Cinzel, serif' }}>
-          Pleasant View Schools Terms of Service
+          PAAV-Gitombo Community School Terms of Service
         </h2>
 
         <div className="gold-divider" style={{ marginLeft: 0, marginBottom: '25px' }} />
 
         <p style={{ fontSize: '16.5px', lineHeight: 1.85, color: '#444', marginBottom: '25px' }}>
-          Welcome to Pleasant View Schools (&ldquo;the Institution&rdquo;). By accessing our web portals, enrolling a child, or submitting applications and tour bookings, you agree to comply with the terms and safeguarding regulations set forth herein.
+          Welcome to PAAV-Gitombo Community School (&ldquo;the Institution&rdquo;). By accessing our web portals, enrolling a child, or submitting applications and tour bookings, you agree to comply with the terms and safeguarding regulations set forth herein.
         </p>
 
         {/* SECTION 1 */}
@@ -83,7 +83,7 @@ export default function TermsPage() {
             4. Intellectual Property &amp; Brand Marks
           </h3>
           <p style={{ fontSize: '15px', lineHeight: 1.75, color: '#555', margin: 0 }}>
-            The official 3D crest emblem, the motto &ldquo;Our Aim is Victory&rdquo;, institutional trademarks, uniform designs, and published educational curricula are the exclusive intellectual property of Pleasant View Schools. Unauthorized commercial exploitation is strictly prohibited.
+            The official 3D crest emblem, the motto &ldquo;More Than Academics&rdquo;, institutional trademarks, uniform designs, and published educational curricula are the exclusive intellectual property of PAAV-Gitombo Community School. Unauthorized commercial exploitation is strictly prohibited.
           </p>
         </section>
 
@@ -96,9 +96,9 @@ export default function TermsPage() {
             These terms are governed by and construed in accordance with the laws of the Republic of Kenya. For institutional governance inquiries, contact:
           </p>
           <div style={{ fontSize: '14.5px', lineHeight: 1.8, color: '#333' }}>
-            <strong>Executive Office:</strong> Legal &amp; Governance &bull; Pleasant View Schools<br />
-            <strong>Official Email:</strong> <a href="mailto:admin@pleasantviewschools.co.ke" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>admin@pleasantviewschools.co.ke</a><br />
-            <strong>Telephone:</strong> <a href="tel:+254711689913" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>+254 711 689 913</a>
+            <strong>Executive Office:</strong> Legal &amp; Governance &bull; PAAV-Gitombo Community School<br />
+            <strong>Official Email:</strong> <a href="mailto:admin@paavgitomboschool.com" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>admin@paavgitomboschool.com</a><br />
+            <strong>Telephone:</strong> <a href="tel:+254 758 922 915" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>+254 758 922 915</a>
           </div>
         </section>
       </div>

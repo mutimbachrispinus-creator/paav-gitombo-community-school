@@ -19,7 +19,7 @@ export default async function Cat({ params }) {
     <Page
       title={`${resolvedCat} — ${s.name}`}
       subtitle={`${s.category || 'CAMPUS'} PICTORIAL`}
-      image={s.image || '/images/hero_science_lab.jpg'}
+      image={s.image || '/images/campus/club-computer.png'}
     >
       <div style={{ marginBottom: '18px' }}>
         <Link href={`/s/${s.slug}/gallery`} style={{ color: 'var(--primary-red)', fontWeight: 700, fontSize: '13.5px' }}>

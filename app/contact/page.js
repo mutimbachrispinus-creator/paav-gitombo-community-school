@@ -5,7 +5,7 @@ import { schools, S, getSchoolMapsUrl } from '@/lib/db';
 
 export const metadata = {
   title: 'Book a Campus Visit & Admissions Contact',
-  description: 'Schedule a walking campus tour, send a direct SMS to administration, or contact the Pleasant View Schools admissions desk in Githunguri, Kiambu County.'
+  description: 'Schedule a walking campus tour, send a direct SMS to administration, or contact the PAAV-Gitombo Community School admissions desk in Gitombo, Kiambu County.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -20,12 +20,12 @@ export default async function ContactPage({ searchParams }) {
   const schList = await schools();
   const st = await S();
 
-  const phone = st.phone || '+254 711 689 913';
-  const email = st.email || 'info@pleasantviewschools.co.ke';
-  const location = st.location || 'Githunguri, Komothai Subcounty, Kiambu County';
+  const phone = st.phone || '+254 758 922 915';
+  const email = st.email || 'info@paavgitomboschool.com';
+  const location = st.location || "Gitombo 'B', Komothai, Kiambu County";
 
   return (
-    <Page title="Admissions &amp; Campus Tours" subtitle="CONNECT WITH PLEASANT VIEW SCHOOLS">
+    <Page title="Admissions &amp; Campus Tours" subtitle="CONNECT WITH PAAV-GITOMBO COMMUNITY SCHOOL">
       <PublicFormEnhancer />
       <div style={{ width: '100%', padding: '0 0 60px' }}>
         {submitError && (
@@ -40,7 +40,7 @@ export default async function ContactPage({ searchParams }) {
             fontWeight: 600
           }}>
             {submitError === 'rate_limit'
-              ? 'Too many submissions in a short period. Please wait a moment and try again, or call +254 711 689 913.'
+              ? 'Too many submissions in a short period. Please wait a moment and try again, or call +254 758 922 915.'
               : submitError}
           </div>
         )}
@@ -59,7 +59,7 @@ export default async function ContactPage({ searchParams }) {
             <i className="fa-solid fa-circle-check" style={{ fontSize: '42px', color: 'var(--gold-accent)', marginBottom: '12px' }} />
             <h3 style={{ color: '#ffffff', marginBottom: '8px', fontSize: '24px' }}>Campus Tour Booking Received!</h3>
             <p style={{ fontSize: '16px', maxWidth: '650px', margin: '0 auto', color: 'rgba(255,255,255,0.92)' }}>
-              Thank you for scheduling a visit to Pleasant View Schools. Our admissions secretary will contact you via phone to confirm your itinerary and meet you at the campus reception.
+              Thank you for scheduling a visit to PAAV-Gitombo Community School. Our admissions secretary will contact you via phone to confirm your itinerary and meet you at the campus reception.
             </p>
           </div>
         )}
@@ -119,7 +119,7 @@ export default async function ContactPage({ searchParams }) {
               </div>
               <h3 style={{ fontSize: '24px', marginBottom: '10px' }}>Official School Fees &amp; Guidelines</h3>
               <p style={{ fontSize: '14.5px', color: '#555', marginBottom: '20px', lineHeight: 1.6 }}>
-                Pleasant View Schools offers transparent and competitive fee schedules tailored for Early Learning, Primary CBE, Junior Secondary (JSS), and Senior Girls School. Our fee structures encompass quality academic instruction, modern labs, co-curricular sports, and holistic student care.
+                PAAV-Gitombo Community School offers transparent and competitive fee schedules tailored for Early Learning, Primary CBE, Junior Secondary (JSS), and Senior Girls School. Our fee structures encompass quality academic instruction, modern labs, co-curricular sports, and holistic student care.
               </p>
 
               <div style={{ background: 'var(--soft-bg)', padding: '18px', borderRadius: '6px', border: '1px solid #dde2ec', marginBottom: '20px' }}>
@@ -154,7 +154,7 @@ export default async function ContactPage({ searchParams }) {
                     <div key={s.id} style={{ padding: '12px 14px', border: '1px solid #e2e8f0', borderRadius: '6px', background: '#ffffff', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                       <div>
                         <strong style={{ fontSize: '13.5px', color: 'var(--primary-navy)', display: 'block', marginBottom: '3px' }}>
-                          {s.name.replace(/Pleasantview/gi, 'Pleasant View')}
+                          {s.name.replace(/PAAV-Gitombo/gi, 'PAAV-Gitombo')}
                         </strong>
                         <span style={{ fontSize: '11px', color: '#64748b' }}>{s.category || 'School'} &bull; {s.level || 'CBE'}</span>
                       </div>
@@ -194,7 +194,7 @@ export default async function ContactPage({ searchParams }) {
               </div>
               <h3 style={{ fontSize: '24px', marginBottom: '10px' }}>Book a Personalized Campus Tour</h3>
               <p style={{ fontSize: '14.5px', color: '#555', marginBottom: '25px', lineHeight: 1.6 }}>
-                Meet our dedicated teaching faculty, tour our modern science and digital laboratories, inspect the boarding houses, and experience our peaceful green grounds in Githunguri.
+                Meet our dedicated teaching faculty, tour our modern science and digital laboratories, inspect the boarding houses, and experience our peaceful green grounds in Gitombo.
               </p>
 
               <form action="/api/public/submit?action=book" method="POST" data-public-action="book">
@@ -202,7 +202,7 @@ export default async function ContactPage({ searchParams }) {
                 <div className="form-group">
                   <label>Select School / Campus *</label>
                   <select name="school" defaultValue={selectedBranch} style={{ padding: '12px', fontSize: '14px', width: '100%', borderRadius: '4px', border: '1px solid #ccc', fontWeight: 600 }}>
-                    <option value="all">Pleasant View Schools Main Campus (All Schools)</option>
+                    <option value="all">PAAV-Gitombo Community School Main Campus (All Schools)</option>
                     {schList.map(s => (
                       <option key={s.id} value={s.slug}>
                         {s.name} ({s.category || 'School'}) &bull; {s.location || location}
@@ -230,7 +230,7 @@ export default async function ContactPage({ searchParams }) {
                 <div className="form-two-col">
                   <div className="form-group">
                     <label>Phone Number (+254...) *</label>
-                    <input name="phone" placeholder="+254 711 000 000" required style={{ padding: '12px', fontSize: '14px' }} />
+                    <input name="phone" placeholder="+254 722 000 000" required style={{ padding: '12px', fontSize: '14px' }} />
                   </div>
                   <div className="form-group">
                     <label>Email Address</label>
@@ -300,7 +300,7 @@ export default async function ContactPage({ searchParams }) {
                 <div className="form-two-col">
                   <div className="form-group">
                     <label>Phone Number (+254...) *</label>
-                    <input name="phone" placeholder="+254 711 000 000" required style={{ padding: '12px', fontSize: '14px' }} />
+                    <input name="phone" placeholder="+254 722 000 000" required style={{ padding: '12px', fontSize: '14px' }} />
                   </div>
                   <div className="form-group">
                     <label>Email Address</label>
@@ -359,7 +359,7 @@ export default async function ContactPage({ searchParams }) {
 
                 <div className="form-group">
                   <label>Your Phone Number (+254...) *</label>
-                  <input name="phone" placeholder="+254 711 000 000" required style={{ padding: '12px', fontSize: '14px' }} />
+                  <input name="phone" placeholder="+254 722 000 000" required style={{ padding: '12px', fontSize: '14px' }} />
                 </div>
 
                 <div className="form-group">
@@ -382,7 +382,7 @@ export default async function ContactPage({ searchParams }) {
 
               <div style={{ textAlign: 'center', marginTop: '16px', paddingTop: '14px', borderTop: '1px solid #edf1f7' }}>
                 <a
-                  href={`sms:${(st.admin_sms_phone || phone).replace(/[\s\-\(\)]/g, '')}?body=Hello%20Pleasant%20View%20Schools%20Administration,%20`}
+                  href={`sms:${(st.admin_sms_phone || phone).replace(/[\s\-\(\)]/g, '')}?body=Hello%20PAAV-Gitombo%20Community%20School%20Administration,%20`}
                   style={{ fontSize: '13px', color: 'var(--medium-blue)', fontWeight: 700, textDecoration: 'none' }}
                 >
                   <i className="fa-solid fa-mobile-screen" /> Or Tap to Open Phone&apos;s Native SMS App &rarr;
@@ -455,11 +455,11 @@ export default async function ContactPage({ searchParams }) {
                   <div style={{ fontSize: '13px', lineHeight: 1.5 }}>
                     <div>
                       <strong style={{ color: '#fda4af', fontSize: '11px' }}>ADMISSIONS:</strong><br />
-                      <a href="mailto:admissions@pleasantviewschools.co.ke" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 600 }}>admissions@pleasantviewschools.co.ke</a>
+                      <a href="mailto:admissions@paavgitomboschool.com" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 600 }}>admissions@paavgitomboschool.com</a>
                     </div>
                     <div style={{ marginTop: '4px' }}>
                       <strong style={{ color: '#fda4af', fontSize: '11px' }}>GENERAL INQUIRIES:</strong><br />
-                      <a href="mailto:info@pleasantviewschools.co.ke" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 600 }}>info@pleasantviewschools.co.ke</a>
+                      <a href="mailto:info@paavgitomboschool.com" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 600 }}>info@paavgitomboschool.com</a>
                     </div>
                   </div>
                 </div>
@@ -520,7 +520,7 @@ export default async function ContactPage({ searchParams }) {
               </h4>
               <div style={{ display: 'grid', gap: '10px' }}>
                 {schList.map(s => {
-                  const cleanedName = s.name.replace(/Pleasantview/gi, 'Pleasant View');
+                  const cleanedName = s.name.replace(/PAAV-Gitombo/gi, 'PAAV-Gitombo');
                   const schoolLoc = s.location || location;
                   const schoolMap = getSchoolMapsUrl(s, st.maps_url);
                   return (

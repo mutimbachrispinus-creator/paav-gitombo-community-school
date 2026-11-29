@@ -3,8 +3,8 @@ import { useState, useTransition } from 'react';
 import { callAdminAction } from '@/lib/adminClient';
 
 export default function AdminPasswordChange({
-  defaultEmail = 'admin@pleasantviewschools.co.ke',
-  defaultPhone = '+254 711 689 913'
+  defaultEmail = 'admin@paavgitomboschool.com',
+  defaultPhone = '+254 758 922 915'
 }) {
   // Mode: 'profile' (Save recovery email/phone) | 'otp-test' (Test OTP flow)
   const [activeTab, setActiveTab] = useState('profile');
@@ -248,7 +248,7 @@ export default function AdminPasswordChange({
                 type="email"
                 defaultValue={recoveryEmail}
                 onChange={(e) => setRecoveryEmail(e.target.value)}
-                placeholder="e.g. admin@pleasantviewschools.co.ke"
+                placeholder="e.g. admin@paavgitomboschool.com"
                 required
                 style={{
                   width: '100%',
@@ -274,7 +274,7 @@ export default function AdminPasswordChange({
                 type="text"
                 defaultValue={recoveryPhone}
                 onChange={(e) => setRecoveryPhone(e.target.value)}
-                placeholder="e.g. +254 711 689 913"
+                placeholder="e.g. +254 758 922 915"
                 required
                 style={{
                   width: '100%',

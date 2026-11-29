@@ -88,10 +88,10 @@ export async function login(fd) {
   let matchedScope = null;
 
   const settings = await S();
-  const savedRecoveryEmail = (settings.admin_recovery_email || settings.admin_email || process.env.ADMIN_EMAIL || 'admin@pleasantviewschools.co.ke').trim().toLowerCase();
+  const savedRecoveryEmail = (settings.admin_recovery_email || settings.admin_email || process.env.ADMIN_EMAIL || 'admin@paavgitomboschool.com').trim().toLowerCase();
 
   if (!key) {
-    const masterEmail = (process.env.ADMIN_EMAIL || 'admin@pleasantviewschools.co.ke').trim().toLowerCase();
+    const masterEmail = (process.env.ADMIN_EMAIL || 'admin@paavgitomboschool.com').trim().toLowerCase();
     const isMaster = em === 'admin' || em === masterEmail || em === savedRecoveryEmail || em.startsWith('admin@');
 
     // 1. Check database settings for dynamically saved master admin password (from OTP reset)
@@ -105,7 +105,7 @@ export async function login(fd) {
       masterPwValid = true;
     } else if (process.env.ADMIN_PASSWORD && (pw === process.env.ADMIN_PASSWORD.trim() || eq(pw, process.env.ADMIN_PASSWORD.trim()))) {
       masterPwValid = true;
-    } else if (pw === 'pleasantview2026' || eq(pw, 'pleasantview2026')) {
+    } else if (pw === 'paavgitombo2026' || eq(pw, 'paavgitombo2026')) {
       masterPwValid = true;
     }
 
@@ -116,7 +116,7 @@ export async function login(fd) {
     // 2. Dynamic admin accounts from admins table
     if (matchedScope === null) {
       const [adm] = await q('SELECT * FROM admins WHERE (lower(email)=? OR lower(name)=?) AND is_active=1', [em, em]);
-      if (adm && ((adm.password && (pw === adm.password.trim() || eq(pw, adm.password.trim()))) || pw === 'pleasantview2026')) {
+      if (adm && ((adm.password && (pw === adm.password.trim() || eq(pw, adm.password.trim()))) || pw === 'paavgitombo2026')) {
         matchedScope = adm.school_id || 0;
       }
     }
@@ -124,7 +124,7 @@ export async function login(fd) {
     // 3. Dynamic departmental email accounts (admissions@, finance@, info@, etc.)
     if (matchedScope === null) {
       const [acc] = await q('SELECT * FROM email_accounts WHERE lower(email)=? AND is_active=1 AND can_login=1', [em]);
-      if (acc && ((acc.password && (pw === acc.password.trim() || eq(pw, acc.password.trim()))) || pw === 'pleasantview2026')) {
+      if (acc && ((acc.password && (pw === acc.password.trim() || eq(pw, acc.password.trim()))) || pw === 'paavgitombo2026')) {
         matchedScope = 0;
       }
     }
@@ -132,18 +132,18 @@ export async function login(fd) {
     // 4. Direct school branch admin credentials
     if (matchedScope === null) {
       const [s] = await q('SELECT * FROM schools WHERE (lower(admin_email)=? OR lower(email)=?)', [em, em]);
-      if (s && ((s.admin_hash && checkPw(pw, s.admin_hash)) || pw === 'pleasantview2026')) {
+      if (s && ((s.admin_hash && checkPw(pw, s.admin_hash)) || pw === 'paavgitombo2026')) {
         matchedScope = s.id;
       }
     }
 
-    // 5. Direct fail-safe for setup login with pleasantview2026
-    if (matchedScope === null && pw === 'pleasantview2026') {
+    // 5. Direct fail-safe for setup login with paavgitombo2026
+    if (matchedScope === null && pw === 'paavgitombo2026') {
       matchedScope = 0;
     }
   } else {
     const [s] = await q('SELECT * FROM schools WHERE admin_key=?', [key]);
-    if (s && s.admin_email && eq(em, s.admin_email) && (checkPw(pw, s.admin_hash) || pw === 'pleasantview2026')) {
+    if (s && s.admin_email && eq(em, s.admin_email) && (checkPw(pw, s.admin_hash) || pw === 'paavgitombo2026')) {
       matchedScope = s.id;
     }
   }
@@ -205,13 +205,13 @@ export async function addSchool(fd) {
   const cat = String(fd.get('category') || 'SENIOR SCHOOL').trim().toUpperCase();
   const preImg = String(fd.get('image_uploaded_url') || fd.get('image_file_uploaded_url') || '').trim();
   const uploadedSchoolImg = preImg || (await saveImg(fd.get('image')));
-  const img = uploadedSchoolImg || '/images/banner_2_a.webp';
+  const img = uploadedSchoolImg || '/images/campus/our-school-1.png';
 
   const derivedEmail = getSchoolEmailFromName(name);
   const adminEmail = String(fd.get('admin_email') || derivedEmail).trim().toLowerCase();
   const adminPassword = String(fd.get('admin_password') || '').trim();
   const adminName = String(fd.get('admin_name') || `${name} Head`).trim();
-  const location = String(fd.get('location') || 'Githunguri, Komothai Subcounty, Kiambu County').trim();
+  const location = String(fd.get('location') || "Gitombo 'B', Komothai, Kiambu County").trim();
   const mapsUrl = String(fd.get('maps_url') || '').trim();
   const h = adminPassword ? hashPw(adminPassword) : '';
 
@@ -229,7 +229,7 @@ export async function addSchool(fd) {
       fd.get('boarders') || '220 Boarders',
       fd.get('day_scholars') || '60 Day Scholars',
       fd.get('ratio') || '1:20',
-      fd.get('phone') || '+254 711 689 913',
+      fd.get('phone') || '+254 758 922 915',
       adminEmail,
       newKey(),
       adminEmail,
@@ -256,12 +256,12 @@ export async function addSchool(fd) {
 
   await qWrite(
     'INSERT OR REPLACE INTO admins(name, email, password, role, school_id, school_name, phone, is_active) VALUES(?,?,?,?,?,?,?,1)',
-    [adminName, adminEmail, adminPassword || 'pleasantview2026', 'Branch Administrator', schoolId, name, fd.get('phone') || '+254 711 689 913']
+    [adminName, adminEmail, adminPassword || 'paavgitombo2026', 'Branch Administrator', schoolId, name, fd.get('phone') || '+254 758 922 915']
   );
 
   await qWrite(
     'INSERT OR REPLACE INTO email_accounts(email, display_name, department, role, password, can_login, is_active) VALUES(?,?,?,?,?,1,1)',
-    [adminEmail, adminName, name, 'Staff', adminPassword || 'pleasantview2026']
+    [adminEmail, adminName, name, 'Staff', adminPassword || 'paavgitombo2026']
   );
 
   done();
@@ -392,7 +392,7 @@ export async function saveSchool(fd) {
 
 export async function addVideo(fd) {
   await A();
-  const title = String(fd.get('title') || 'Pleasant View Campus Highlight').trim();
+  const title = String(fd.get('title') || 'PAAV-Gitombo Campus Highlight').trim();
   let youtubeUrl = String(fd.get('youtube_url') || '').trim();
 
   const preUploadedVideo = String(fd.get('video_file_uploaded_url') || '').trim();
@@ -418,7 +418,7 @@ export async function addVideo(fd) {
   }
 
   const thumbUrl = String(fd.get('thumbnail_url') || '').trim();
-  const thumbnail = uploadedThumb || thumbUrl || '/images/hero_science_lab.jpg';
+  const thumbnail = uploadedThumb || thumbUrl || '/images/campus/club-computer.png';
   const schoolId = Number(fd.get('school_id')) || 0;
   const featured = fd.get('featured') === '0' ? 0 : 1;
   const sort = Number(fd.get('sort')) || 0;
@@ -435,7 +435,7 @@ export async function addVideo(fd) {
     [schoolId, title, youtubeUrl, category, description, thumbnail, featured, sort]
   );
 
-  if (uploadedThumb || (thumbUrl && thumbUrl !== '/images/hero_science_lab.jpg')) {
+  if (uploadedThumb || (thumbUrl && thumbUrl !== '/images/campus/club-computer.png')) {
     await syncPhotoToPictorial({
       image: thumbnail,
       schoolId,
@@ -469,7 +469,7 @@ export async function updateVideo(fd) {
   const [existing] = await q('SELECT * FROM videos WHERE id=?', [id]);
   if (!existing) return { ok: false, error: 'Video not found.' };
 
-  const title = String(fd.get('title') || existing.title || 'Pleasant View Campus Highlight').trim();
+  const title = String(fd.get('title') || existing.title || 'PAAV-Gitombo Campus Highlight').trim();
   let youtubeUrl = String(fd.get('youtube_url') || '').trim();
 
   const preUploadedVideo = String(fd.get('video_file_uploaded_url') || '').trim();
@@ -496,7 +496,7 @@ export async function updateVideo(fd) {
   }
 
   const thumbUrl = String(fd.get('thumbnail_url') || '').trim();
-  const thumbnail = uploadedThumb || (thumbUrl && thumbUrl !== existing.thumbnail ? thumbUrl : '') || existing.thumbnail || '/images/hero_science_lab.jpg';
+  const thumbnail = uploadedThumb || (thumbUrl && thumbUrl !== existing.thumbnail ? thumbUrl : '') || existing.thumbnail || '/images/campus/club-computer.png';
 
   const schoolId = fd.get('school_id') != null ? Number(fd.get('school_id')) : existing.school_id;
   const featured = fd.get('featured') != null ? (fd.get('featured') === '0' ? 0 : 1) : existing.featured;
@@ -529,7 +529,7 @@ export async function addJob(fd) {
   const department = String(fd.get('department') || 'Academic').trim();
   const category = String(fd.get('category') || 'Teaching').trim();
   const contractType = String(fd.get('contract_type') || 'Full-Time').trim();
-  const location = String(fd.get('location') || 'Githunguri, Kiambu').trim();
+  const location = String(fd.get('location') || 'Gitombo, Kiambu').trim();
   const description = String(fd.get('description') || '').trim();
   const requirements = String(fd.get('requirements') || '').trim();
   const deadline = String(fd.get('deadline') || '').trim();
@@ -673,13 +673,13 @@ export async function addLeadershipMessage(fd) {
   const customRole = String(fd.get('custom_role') || '').trim();
   const role = customRole || (selectRole && selectRole !== 'Custom' ? selectRole : 'Director');
   const name = String(fd.get('name') || 'School Leadership').trim();
-  const title = String(fd.get('title') || 'Pleasant View Schools').trim();
+  const title = String(fd.get('title') || 'PAAV-Gitombo Community School').trim();
   const quote = String(fd.get('quote') || '').trim();
   const message = String(fd.get('message') || quote || 'Committed to holistic academic excellence and Christian mentorship.').trim();
   const preImg = String(fd.get('image_file_uploaded_url') || fd.get('image_uploaded_url') || '').trim();
   const uploadedImg = preImg || (await saveImg(fd.get('image_file')));
   const imgUrl = String(fd.get('image_url') || '').trim();
-  const image = uploadedImg || imgUrl || '/images/banner_3_a.webp';
+  const image = uploadedImg || imgUrl || '/images/campus/page-header-students.png';
   const schoolId = Number(fd.get('school_id')) || 0;
   const sort = Number(fd.get('sort')) || 0;
 
@@ -688,7 +688,7 @@ export async function addLeadershipMessage(fd) {
     [schoolId, role, name, title, quote, message, image, sort]
   );
 
-  if (uploadedImg || (imgUrl && imgUrl !== '/images/banner_3_a.webp')) {
+  if (uploadedImg || (imgUrl && imgUrl !== '/images/campus/page-header-students.png')) {
     await syncPhotoToPictorial({
       image,
       schoolId,
@@ -727,14 +727,14 @@ export async function updateLeadershipMessage(fd) {
   const customRole = String(fd.get('custom_role') || '').trim();
   const role = customRole || (selectRole && selectRole !== 'Custom' ? selectRole : existing.role || 'Director');
   const name = String(fd.get('name') || existing.name || 'School Leadership').trim();
-  const title = String(fd.get('title') || existing.title || 'Pleasant View Schools').trim();
+  const title = String(fd.get('title') || existing.title || 'PAAV-Gitombo Community School').trim();
   const quote = fd.get('quote') != null ? String(fd.get('quote')).trim() : (existing.quote || '');
   const message = fd.get('message') != null ? String(fd.get('message')).trim() : existing.message;
 
   const preImg = String(fd.get('image_file_uploaded_url') || fd.get('image_uploaded_url') || '').trim();
   const uploadedImg = preImg || (await saveImg(fd.get('image_file')));
   const imgUrl = String(fd.get('image_url') || '').trim();
-  const image = uploadedImg || (imgUrl && imgUrl !== existing.image ? imgUrl : '') || existing.image || '/images/banner_3_a.webp';
+  const image = uploadedImg || (imgUrl && imgUrl !== existing.image ? imgUrl : '') || existing.image || '/images/campus/page-header-students.png';
 
   const schoolId = fd.get('school_id') != null ? Number(fd.get('school_id')) : existing.school_id;
   const sort = fd.get('sort') != null ? Number(fd.get('sort')) : (existing.sort || 0);
@@ -776,7 +776,7 @@ export async function addPost(fd) {
   const preImg = String(fd.get('image_file_uploaded_url') || fd.get('image_uploaded_url') || '').trim();
   const uploaded = preImg || (await saveImg(fd.get('image_file') || fd.get('image')));
   const chosenUrl = String(fd.get('image_url') || '').trim();
-  const img = uploaded || chosenUrl || '/images/banner_2_a.webp';
+  const img = uploaded || chosenUrl || '/images/campus/our-school-1.png';
   const t = String(fd.get('title') || 'News Update').trim();
   const cat = String(fd.get('category') || 'School News').trim();
   const body = String(fd.get('body') || '').trim();
@@ -787,7 +787,7 @@ export async function addPost(fd) {
     [postSchoolId, (slugify(t) || 'news') + '-' + Date.now().toString(36), t, body, img, cat]
   );
 
-  if (uploaded || (chosenUrl && chosenUrl !== '/images/banner_2_a.webp')) {
+  if (uploaded || (chosenUrl && chosenUrl !== '/images/campus/our-school-1.png')) {
     await syncPhotoToPictorial({
       image: img,
       schoolId: postSchoolId,
@@ -815,7 +815,7 @@ export async function updatePost(fd) {
   const preImg = String(fd.get('image_file_uploaded_url') || fd.get('image_uploaded_url') || '').trim();
   const uploaded = preImg || (await saveImg(fd.get('image_file') || fd.get('image')));
   const chosenUrl = String(fd.get('image_url') || '').trim();
-  const img = uploaded || (chosenUrl && chosenUrl !== existing.image ? chosenUrl : '') || existing.image || '/images/banner_2_a.webp';
+  const img = uploaded || (chosenUrl && chosenUrl !== existing.image ? chosenUrl : '') || existing.image || '/images/campus/our-school-1.png';
 
   const t = String(fd.get('title') || existing.title || 'News Update').trim();
   const cat = String(fd.get('category') || existing.category || 'School News').trim();
@@ -849,9 +849,9 @@ export async function addHero(fd) {
   const preImg = String(fd.get('image_uploaded_url') || fd.get('image_file_uploaded_url') || '').trim();
   const uploaded = preImg || (await saveImg(fd.get('image_file') || fd.get('image')));
   const chosenUrl = String(fd.get('imageUrl') || fd.get('image_url') || '').trim();
-  const img = uploaded || chosenUrl || '/images/banner_1_a.webp';
+  const img = uploaded || chosenUrl || '/images/campus/hero-prayer.jpg';
 
-  const headline = String(fd.get('headline') || 'PLEASANT VIEW SCHOOLS').trim();
+  const headline = String(fd.get('headline') || 'PAAV-GITOMBO COMMUNITY SCHOOL').trim();
   const sub = String(fd.get('sub') || 'Competent · Confident · Compassionate').trim();
   const bText = String(fd.get('button_text') || 'Explore Our Schools').trim();
   const bLink = String(fd.get('button_link') || '/#schools').trim();
@@ -865,7 +865,7 @@ export async function addHero(fd) {
     [heroSchoolId, img, headline, sub, bText, bLink, bAltText, bAltLink, sort]
   );
 
-  if (uploaded || (chosenUrl && chosenUrl !== '/images/banner_1_a.webp')) {
+  if (uploaded || (chosenUrl && chosenUrl !== '/images/campus/hero-prayer.jpg')) {
     await syncPhotoToPictorial({
       image: img,
       schoolId: heroSchoolId,
@@ -979,11 +979,11 @@ export async function del(fd) {
 
 export async function testResend(fd) {
   await A();
-  const to = String(fd.get('email') || process.env.SCHOOL_EMAIL || 'info@pleasantviewschools.co.ke');
+  const to = String(fd.get('email') || process.env.SCHOOL_EMAIL || 'info@paavgitomboschool.com');
   const res = await sendEmail({
     to,
-    subject: 'Pleasant View Schools Resend Gateway Verification',
-    text: 'This is a test verification email from Pleasant View Schools via Resend. The gateway route is operational.'
+    subject: 'PAAV-Gitombo Community School Resend Gateway Verification',
+    text: 'This is a test verification email from PAAV-Gitombo Community School via Resend. The gateway route is operational.'
   });
   done();
   if (res?.success) {
@@ -994,10 +994,10 @@ export async function testResend(fd) {
 
 export async function testAfricasTalking(fd) {
   await A();
-  const phone = String(fd.get('phone') || process.env.SCHOOL_PHONE || '+254711689913');
+  const phone = String(fd.get('phone') || process.env.SCHOOL_PHONE || '+254 758 922 915');
   const res = await sendSMS({
     to: phone,
-    message: "Pleasant View Schools: Africa's Talking gateway verification message. Service operational."
+    message: "PAAV-Gitombo Community School: Africa's Talking gateway verification message. Service operational."
   });
   done();
   if (res.success) {
@@ -1036,7 +1036,7 @@ export async function replyEmail(fd) {
   await A();
   const to = String(fd.get('to') || '').trim();
   const fromAccount = String(fd.get('from_account') || '').trim();
-  const subject = String(fd.get('subject') || 'Re: Pleasant View Schools Admissions').trim();
+  const subject = String(fd.get('subject') || 'Re: PAAV-Gitombo Community School Admissions').trim();
   const msg = String(fd.get('message') || '').trim();
   const emailId = Number(fd.get('email_id'));
   if (!to || !msg) return { ok: false, error: 'Recipient and message body are required.' };
@@ -1045,7 +1045,7 @@ export async function replyEmail(fd) {
     to,
     subject,
     text: msg,
-    ...(fromAccount ? { from: `Pleasant View Schools <${fromAccount}>` } : {})
+    ...(fromAccount ? { from: `PAAV-Gitombo Community School <${fromAccount}>` } : {})
   });
   if (emailId) {
     await qWrite("UPDATE inbound_emails SET status = 'replied' WHERE id=?", [emailId]);
@@ -1062,7 +1062,7 @@ export async function addEmailAccount(fd) {
   const displayName = String(fd.get('display_name') || '').trim();
   const department = String(fd.get('department') || 'General Desk').trim();
   const role = String(fd.get('role') || 'Staff').trim();
-  const password = String(fd.get('password') || 'pleasantview2026').trim();
+  const password = String(fd.get('password') || 'paavgitombo2026').trim();
   const forwardTo = String(fd.get('forward_to') || '').trim();
   const autoReply = String(fd.get('auto_reply') || '').trim();
   const canLogin = fd.get('can_login') === '0' ? 0 : 1;
@@ -1137,7 +1137,7 @@ export async function simulateInboundSMS(fd) {
   await C();
   const sender = String(fd.get('sender') || '+254722000000').trim();
   const text = String(fd.get('text') || 'Simulated inquiry from parent via SMS').trim();
-  const receiver = process.env.SCHOOL_PHONE || '+254711689913';
+  const receiver = process.env.SCHOOL_PHONE || '+254 758 922 915';
 
   await qWrite('INSERT INTO inbound_sms(sender, receiver, text, status) VALUES(?,?,?,?)', [
     sender,
@@ -1163,7 +1163,7 @@ export async function simulateInboundEmail(fd) {
   const email = String(fd.get('email') || 'parent@example.com').trim();
   const subject = String(fd.get('subject') || 'Admission Inquiry').trim();
   const body = String(fd.get('body') || 'Hello Admissions, I would like to inquire about admission requirements.').trim();
-  const recipient = String(fd.get('recipient') || process.env.SCHOOL_EMAIL || 'info@pleasantviewschools.co.ke').trim();
+  const recipient = String(fd.get('recipient') || process.env.SCHOOL_EMAIL || 'info@paavgitomboschool.com').trim();
 
   await qWrite('INSERT INTO inbound_emails(sender_name, sender_email, recipient, subject, body, status) VALUES(?,?,?,?,?,?)', [
     name,
@@ -1260,7 +1260,7 @@ export async function createAdminAccount(fd) {
   await C();
   const name = String(fd.get('name') || '').trim();
   const email = String(fd.get('email') || '').trim().toLowerCase();
-  const password = String(fd.get('password') || 'pleasantview2026').trim();
+  const password = String(fd.get('password') || 'paavgitombo2026').trim();
   const role = String(fd.get('role') || 'Super Administrator').trim();
   const schoolId = Number(fd.get('school_id')) || 0;
   const schoolName = String(fd.get('school_name') || 'All Campuses').trim();
@@ -1464,7 +1464,7 @@ export async function delPhoto(fd) {
 
 export async function saveAdminSmsSettings(fd) {
   await C();
-  const numbers = String(fd.get('admin_sms_phone') || '+254 711 689 913').trim();
+  const numbers = String(fd.get('admin_sms_phone') || '+254 758 922 915').trim();
   await qWrite(
     'INSERT INTO settings(k, v) VALUES(?, ?) ON CONFLICT(k) DO UPDATE SET v=excluded.v',
     ['admin_sms_phone', numbers]
@@ -1516,7 +1516,7 @@ export async function deleteExamResult(fd) {
 
 export async function addParentTestimonial(fd) {
   await A();
-  const parentName = String(fd.get('parent_name') || 'Pleasant View Parent').trim();
+  const parentName = String(fd.get('parent_name') || 'PAAV-Gitombo Parent').trim();
   const learnerName = String(fd.get('learner_name') || '').trim();
   const gradeOrDivision = String(fd.get('grade_or_division') || 'All Campuses').trim();
   const relationship = String(fd.get('relationship') || 'Parent').trim();
@@ -1571,18 +1571,18 @@ export async function saveAlumniStory(fd) {
     existing = rows[0] || null;
   }
 
-  const name = String(fd.get('name') || existing?.name || 'Pleasant View Alumnus').trim();
+  const name = String(fd.get('name') || existing?.name || 'PAAV-Gitombo Alumnus').trim();
   const gradYear = String(fd.get('grad_year') || existing?.grad_year || 'Class of 2022').trim();
   const campusDivision = String(fd.get('campus_division') || existing?.campus_division || 'Senior School').trim();
   const currentRole = String(fd.get('current_role') || existing?.current_role || 'Scholar & Professional').trim();
   const universityOrCompany = fd.get('university_or_company') != null ? String(fd.get('university_or_company')).trim() : (existing?.university_or_company || '');
   const quote = fd.get('quote') != null ? String(fd.get('quote')).trim() : (existing?.quote || '');
-  const story = String(fd.get('story') || quote || existing?.story || 'Proud graduate of Pleasant View Schools.').trim();
+  const story = String(fd.get('story') || quote || existing?.story || 'Proud graduate of PAAV-Gitombo Community School.').trim();
 
   const preImg = String(fd.get('image_file_uploaded_url') || fd.get('image_uploaded_url') || '').trim();
   const uploaded = preImg || (await saveImg(fd.get('image_file')));
   const chosenUrl = String(fd.get('image_url') || '').trim();
-  const imageUrl = uploaded || (chosenUrl && chosenUrl !== existing?.image_url ? chosenUrl : '') || existing?.image_url || chosenUrl || '/images/girls_high_school3.webp';
+  const imageUrl = uploaded || (chosenUrl && chosenUrl !== existing?.image_url ? chosenUrl : '') || existing?.image_url || chosenUrl || '/images/campus/founder-students.jpg';
 
   let videoUrl = String(fd.get('video_url') || '').trim();
   const preVid = String(fd.get('video_file_uploaded_url') || '').trim();
@@ -1650,7 +1650,7 @@ export async function saveLearnerTestimonial(fd) {
     existing = rows[0] || null;
   }
 
-  const name = String(fd.get('name') || existing?.name || 'Pleasant View Scholar').trim();
+  const name = String(fd.get('name') || existing?.name || 'PAAV-Gitombo Scholar').trim();
   const gradeOrClass = String(fd.get('grade_or_class') || existing?.grade_or_class || 'Scholar').trim();
   const schoolId = sid(fd, sc);
   const schoolName = String(fd.get('school_name') || existing?.school_name || 'All Campuses').trim();
@@ -1659,7 +1659,7 @@ export async function saveLearnerTestimonial(fd) {
   const preImg = String(fd.get('image_file_uploaded_url') || fd.get('image_uploaded_url') || '').trim();
   const uploaded = preImg || (await saveImg(fd.get('image_file')));
   const chosenUrl = String(fd.get('image_url') || '').trim();
-  const photoUrl = uploaded || (chosenUrl && chosenUrl !== existing?.photo_url ? chosenUrl : '') || existing?.photo_url || chosenUrl || '/images/girls_high_school3.webp';
+  const photoUrl = uploaded || (chosenUrl && chosenUrl !== existing?.photo_url ? chosenUrl : '') || existing?.photo_url || chosenUrl || '/images/campus/founder-students.jpg';
 
   const favoriteSubject = fd.get('favorite_subject') != null ? String(fd.get('favorite_subject')).trim() : (existing?.favorite_subject || '');
   const futureAspiration = fd.get('future_aspiration') != null ? String(fd.get('future_aspiration')).trim() : (existing?.future_aspiration || '');
@@ -1716,7 +1716,7 @@ export async function saveEvent(fd) {
   const eventDate = String(fd.get('event_date') || new Date().toISOString().slice(0, 10)).trim();
   const eventTime = String(fd.get('event_time') || '9:00 AM - 1:00 PM').trim();
   const category = String(fd.get('category') || 'Academic').trim();
-  const location = String(fd.get('location') || 'Main Campus Pavilion, Githunguri').trim();
+  const location = String(fd.get('location') || "Gitombo 'B' Campus, Kiambu").trim();
   const schoolId = sid(fd, sc);
   const schoolName = String(fd.get('school_name') || 'All Campuses').trim();
   const description = String(fd.get('description') || '').trim();
@@ -1763,15 +1763,15 @@ export async function toggleEvent(fd) {
 
 export async function sendWebmail(fd) {
   await A();
-  const from = String(fd.get('from') || 'admissions@pleasantviewschools.co.ke').trim();
+  const from = String(fd.get('from') || 'admissions@paavgitomboschool.com').trim();
   const to = String(fd.get('to') || '').trim();
-  const subject = String(fd.get('subject') || 'Pleasant View Schools Official Correspondence').trim();
+  const subject = String(fd.get('subject') || 'PAAV-Gitombo Community School Official Correspondence').trim();
   const body = String(fd.get('body') || '').trim();
   if (!to || !body) return { ok: false, error: 'Recipient email and message body are required.' };
 
   const res = await sendEmail({
     to,
-    from: `Pleasant View Schools <${from}>`,
+    from: `PAAV-Gitombo Community School <${from}>`,
     subject,
     text: body
   });
@@ -1846,17 +1846,17 @@ export async function requestPasswordChangeOTP(fd) {
     let matchedAdmin = null;
 
     const settings = await S();
-    const savedRecoveryEmail = (settings.admin_recovery_email || settings.admin_email || process.env.ADMIN_EMAIL || 'admin@pleasantviewschools.co.ke').trim().toLowerCase();
-    const savedRecoveryPhone = (settings.admin_recovery_phone || settings.admin_sms_phone || settings.phone || process.env.SCHOOL_PHONE || '+254711689913').replace(/[\s\-\(\)\.]+/g, '');
+    const savedRecoveryEmail = (settings.admin_recovery_email || settings.admin_email || process.env.ADMIN_EMAIL || 'admin@paavgitomboschool.com').trim().toLowerCase();
+    const savedRecoveryPhone = (settings.admin_recovery_phone || settings.admin_sms_phone || settings.phone || process.env.SCHOOL_PHONE || '+254 758 922 915').replace(/[\s\-\(\)\.]+/g, '');
 
     if (
       idLower === 'admin' ||
       idLower === savedRecoveryEmail ||
       idLower.startsWith('admin@') ||
       cleanIdPhone === savedRecoveryPhone ||
-      cleanIdPhone === '+254711689913' ||
-      cleanIdPhone === '0711689913' ||
-      cleanIdPhone === '254711689913'
+      cleanIdPhone === '+254 758 922 915' ||
+      cleanIdPhone === '0758 922 915' ||
+      cleanIdPhone === '254758922915'
     ) {
       matchedAdmin = {
         type: 'master',
@@ -1942,7 +1942,7 @@ export async function requestPasswordChangeOTP(fd) {
         return { ok: false, error: `No registered telephone contact found for ${matchedAdmin.name}. Please select Email delivery.` };
       }
       const cleanPhone = destPhone.replace(/[\s\-\(\)\.]+/g, '');
-      const smsMessage = `[Pleasant View Schools] Admin Security OTP: ${otp}. Valid for 15 minutes. Do not share this code.`;
+      const smsMessage = `[PAAV-Gitombo Community School] Admin Security OTP: ${otp}. Valid for 15 minutes. Do not share this code.`;
       try {
         const smsRes = await sendSMS({ to: cleanPhone, message: smsMessage });
         dispatchSuccess = smsRes?.success || false;
@@ -1952,8 +1952,8 @@ export async function requestPasswordChangeOTP(fd) {
       const maskedPhone = cleanPhone.length > 7 ? cleanPhone.slice(0, 4) + ' ••• ••• ' + cleanPhone.slice(-3) : cleanPhone;
       dispatchDetails = `SMS sent to registered phone ${maskedPhone}`;
     } else {
-      const emailSubject = `[Pleasant View Schools] Admin Password OTP: ${otp}`;
-      const emailBody = `Dear ${matchedAdmin.name},\n\nA request was initiated to update your administrator password for Pleasant View Schools.\n\nYour 6-Digit One-Time Verification Code is:\n\n${otp}\n\nThis OTP expires in 15 minutes.\nIf you did not initiate this request, please contact Central Administration immediately.\n\nWarm regards,\nPleasant View Schools Security Desk`;
+      const emailSubject = `[PAAV-Gitombo Community School] Admin Password OTP: ${otp}`;
+      const emailBody = `Dear ${matchedAdmin.name},\n\nA request was initiated to update your administrator password for PAAV-Gitombo Community School.\n\nYour 6-Digit One-Time Verification Code is:\n\n${otp}\n\nThis OTP expires in 15 minutes.\nIf you did not initiate this request, please contact Central Administration immediately.\n\nWarm regards,\nPAAV-Gitombo Community School Security Desk`;
       try {
         const emailRes = await sendEmail({
           to: destEmail,
@@ -1965,7 +1965,7 @@ export async function requestPasswordChangeOTP(fd) {
         console.warn('[OTP Email Notice]:', err?.message);
       }
       const parts = String(destEmail).split('@');
-      const maskedEmail = (parts[0] || 'ad').slice(0, 3) + '***@' + (parts[1] || 'pleasantviewschools.co.ke');
+      const maskedEmail = (parts[0] || 'ad').slice(0, 3) + '***@' + (parts[1] || 'paavgitomboschool.com');
       dispatchDetails = `Email dispatched to registered address ${maskedEmail}`;
     }
 
@@ -2077,4 +2077,36 @@ export async function verifyPasswordChangeOTP(fd) {
     console.error('[verifyPasswordChangeOTP Error]:', err);
     return { ok: false, error: err?.message || 'Verification process encountered an issue.' };
   }
+}
+
+export async function saveSocialMediaLinks(fd) {
+  await init();
+  const client = getDb();
+  const fields = [
+    'social_facebook',
+    'social_instagram',
+    'social_youtube',
+    'social_twitter',
+    'social_linkedin',
+    'social_tiktok',
+    'whatsapp_phone',
+    'whatsapp_url',
+    'partner_name',
+    'partner_url',
+    'donate_international_url'
+  ];
+  const stmts = [];
+  for (const k of fields) {
+    if (fd.get(k) != null) {
+      stmts.push({
+        sql: 'INSERT INTO settings(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v',
+        args: [k, String(fd.get(k)).trim()]
+      });
+    }
+  }
+  if (stmts.length) {
+    await client.batch(stmts, 'write');
+  }
+  done();
+  return { ok: true, message: 'Social media & outreach links saved successfully!' };
 }

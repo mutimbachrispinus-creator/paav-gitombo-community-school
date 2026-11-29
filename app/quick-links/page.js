@@ -12,11 +12,11 @@ export default async function QuickLinksPage() {
     <Page
       title="Quick Links & Portals"
       subtitle="FAST ACCESS DIRECTORY"
-      image="/images/banner_1_a.webp"
+      image="/images/campus/hero-prayer.jpg"
     >
       <div className="quick-link-content">
         <span className="lead-badge">ESSENTIAL RESOURCES</span>
-        <h2>Pleasant View Schools &ndash; Quick Links Hub</h2>
+        <h2>PAAV-Gitombo Community School &ndash; Quick Links Hub</h2>
         <div className="gold-divider" style={{ marginLeft: 0 }} />
 
         <p className="lead" style={{ fontSize: '17px', color: '#444', lineHeight: 1.7, marginBottom: '25px' }}>

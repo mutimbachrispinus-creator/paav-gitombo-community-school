@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import BackButton from './BackButton';
 
-export default function Page({ title, subtitle, image = '/images/banner_3_a.webp', children }) {
+export default function Page({ title, subtitle, image = '/images/campus/page-header-students.png', children }) {
   return (
     <>
       <div className="subpage-hero" style={{ backgroundImage: `url('${image}')` }}>
         <div className="overlay" />
         <div className="subpage-hero-content">
-          <h5>{subtitle || 'PLEASANT VIEW SCHOOLS'}</h5>
+          <h5>{subtitle || 'PAAV-GITOMBO COMMUNITY SCHOOL'}</h5>
           <h1>{title}</h1>
         </div>
       </div>

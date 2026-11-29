@@ -207,7 +207,7 @@ export default function PictorialGallery({
                 <option value="0">All Campuses &amp; Group</option>
                 {schools.map(s => (
                   <option key={s.id} value={String(s.id)}>
-                    {String(s.name || '').replace(/pleasantview/gi, 'Pleasant View')}
+                    {String(s.name || '')}
                   </option>
                 ))}
               </select>
@@ -351,7 +351,7 @@ export default function PictorialGallery({
             const meta = PICTORIAL_CATEGORY_META[cat];
             const badgeBg = meta?.badgeBg || 'rgba(139, 30, 45, 0.92)';
             const badgeIcon = meta?.icon || 'fa-solid fa-camera';
-            const cleanSchool = p.school_name ? String(p.school_name).replace(/pleasantview/gi, 'Pleasant View') : '';
+            const cleanSchool = p.school_name ? String(p.school_name) : '';
             const sourceLabel = p.source_section && SOURCE_LABELS[p.source_section] ? SOURCE_LABELS[p.source_section] : '';
 
             return (
@@ -381,7 +381,7 @@ export default function PictorialGallery({
                 <div style={{ position: 'relative', height: '235px', overflow: 'hidden', background: '#0f1d3a' }}>
                   <img
                     src={p.image}
-                    alt={p.title || p.caption || cat || 'Pleasant View Pictorial'}
+                    alt={p.title || p.caption || cat || 'PAAV-Gitombo Pictorial'}
                     loading="lazy"
                     style={{
                       width: '100%',
@@ -616,7 +616,7 @@ export default function PictorialGallery({
             >
               <img
                 src={currentLightboxPhoto.image}
-                alt={currentLightboxPhoto.title || currentLightboxPhoto.caption || 'Pleasant View Pictorial'}
+                alt={currentLightboxPhoto.title || currentLightboxPhoto.caption || 'PAAV-Gitombo Pictorial'}
                 style={{
                   maxWidth: '100%',
                   maxHeight: '72vh',

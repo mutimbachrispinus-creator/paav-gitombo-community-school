@@ -2,8 +2,8 @@ import Link from 'next/link';
 import Page from '@/components/Page';
 
 export const metadata = {
-  title: 'Sports, Arts & Co-Curricular Activities | Pleasant View Schools',
-  description: 'Explore sports, championship athletics, music, drama, robotics, and leadership clubs at Pleasant View Schools in Githunguri, Kiambu County.'
+  title: 'Sports, Arts & Co-Curricular Activities | PAAV-Gitombo Community School',
+  description: 'Explore sports, championship athletics, music, drama, robotics, and leadership clubs at PAAV-Gitombo Community School in Gitombo, Kiambu County.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -29,7 +29,7 @@ export default async function CoCurricularPage() {
     <Page
       title="Sports, Arts & Co-Curricular"
       subtitle="BEYOND THE CLASSROOM"
-      image="/images/hero_sports_field.jpg"
+      image="/images/campus/sports-exercise.jpg"
     >
       <div style={{ width: '100%', padding: '0 0 60px' }}>
         {/* INTRODUCTORY SECTION */}
@@ -40,7 +40,7 @@ export default async function CoCurricularPage() {
           </h2>
           <div className="gold-divider" style={{ margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '17px', color: '#4b5563', lineHeight: 1.8 }}>
-            At Pleasant View Schools, co-curricular engagement is an essential pillar of character development. Through competitive athletics, musical performance, digital innovation, and outdoor exploration, our learners build resilience, teamwork, and creative expression.
+            At PAAV-Gitombo Community School, co-curricular engagement is an essential pillar of character development. Through competitive athletics, musical performance, digital innovation, and outdoor exploration, our learners build resilience, teamwork, and creative expression.
           </p>
         </div>
 
@@ -112,7 +112,7 @@ export default async function CoCurricularPage() {
               PHOTO MEMORIES
             </span>
             <h3 style={{ color: '#ffffff', fontSize: 'clamp(22px, 2.4vw, 32px)', margin: '8px 0 16px', fontFamily: 'var(--font-serif)' }}>
-              See Pleasant View in Action
+              See PAAV-Gitombo in Action
             </h3>
             <p style={{ color: '#cbd5e1', fontSize: '15px', lineHeight: 1.75, marginBottom: '22px' }}>
               From soccer trophies and music gala solos to robotics demonstrations and highland cross-country meets, browse hundreds of verified photographs of school life.
@@ -128,10 +128,10 @@ export default async function CoCurricularPage() {
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
-            <img src="/images/hero_sports_field.jpg" alt="Pleasant View Sports" style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '8px' }} />
-            <img src="/images/gallery_10.webp" alt="Creative Arts" style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '8px' }} />
-            <img src="/images/gallery_8.webp" alt="Chapel & Fellowship" style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '8px' }} />
-            <img src="/images/banner_2_a.webp" alt="Academics" style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '8px' }} />
+            <img src="/images/campus/sports-exercise.jpg" alt="PAAV-Gitombo Sports" style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '8px' }} />
+            <img src="/images/campus/founder-wanjiru-class.jpg" alt="Creative Arts" style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '8px' }} />
+            <img src="/images/campus/hero-prayer.jpg" alt="Chapel & Fellowship" style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '8px' }} />
+            <img src="/images/campus/our-school-1.png" alt="Academics" style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '8px' }} />
           </div>
         </div>
       </div>

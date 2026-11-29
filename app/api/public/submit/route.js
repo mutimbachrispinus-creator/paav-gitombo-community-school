@@ -60,7 +60,7 @@ export async function POST(req) {
     // Anti-abuse rate limiter (never fakes ?booked=1 or ?ok=1 if triggered)
     const clientIp = extractClientIp(req.headers);
     if (checkPublicRateLimit(`${actionName}:${clientIp}`, 40, 10 * 60 * 1000)) {
-      const msg = 'Too many submissions in a short period. Please wait a few minutes or call +254 711 689 913.';
+      const msg = 'Too many submissions in a short period. Please wait a few minutes or call +254 758 922 915.';
       if (acceptsJson || contentType.includes('application/json')) {
         return NextResponse.json({ ok: false, error: msg }, { status: 429 });
       }

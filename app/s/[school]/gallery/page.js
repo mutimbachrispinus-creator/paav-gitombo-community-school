@@ -15,7 +15,7 @@ export default async function Gallery({ params }) {
     <Page
       title={`${s.name} — Pictorial & Gallery`}
       subtitle={`${s.category || 'CAMPUS'} VISUAL SHOWCASE`}
-      image={s.image || '/images/hero_science_lab.jpg'}
+      image={s.image || '/images/campus/club-computer.png'}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '22px' }}>
         <p style={{ margin: 0, fontSize: '15.5px', color: '#475569', maxWidth: '720px', lineHeight: 1.7 }}>

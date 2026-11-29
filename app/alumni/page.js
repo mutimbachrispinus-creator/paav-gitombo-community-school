@@ -3,8 +3,8 @@ import Page from '@/components/Page';
 import { getAlumniStories, getYearsOfExistence } from '@/lib/db';
 
 export const metadata = {
-  title: 'Alumni Network & Success Stories | Pleasant View Schools',
-  description: 'Celebrate the impact of Pleasant View Schools alumni excelling across medicine, software engineering, law, business, and public leadership across Kenya and globally.'
+  title: 'Alumni Network & Success Stories | PAAV-Gitombo Community School',
+  description: 'Celebrate the impact of PAAV-Gitombo Community School alumni excelling across medicine, software engineering, law, business, and public leadership across Kenya and globally.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -16,8 +16,8 @@ export default async function AlumniPage() {
   return (
     <Page
       title="Alumni Network & Success Stories"
-      subtitle="OUR AIM IS VICTORY &bull; THE PROOF OF EXCELLENCE"
-      image="/images/banner_2_a.webp"
+      subtitle="MORE THAN ACADEMICS &bull; THE PROOF OF EXCELLENCE"
+      image="/images/campus/our-school-1.png"
     >
       <div style={{ width: '100%', padding: '0 0 60px' }}>
         {/* INTRODUCTORY SECTION */}
@@ -28,7 +28,7 @@ export default async function AlumniPage() {
           </h2>
           <div className="gold-divider" style={{ margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '17px', color: '#4b5563', lineHeight: 1.8 }}>
-            Across {years} years of institutional history, Pleasant View graduates have carried the torch of academic excellence and Christian integrity into the world&apos;s leading universities and innovative corporations. Here are some of their inspiring journeys.
+            Across {years} years of institutional history, PAAV-Gitombo graduates have carried the torch of academic excellence and Christian integrity into the world&apos;s leading universities and innovative corporations. Here are some of their inspiring journeys.
           </p>
         </div>
 
@@ -38,7 +38,7 @@ export default async function AlumniPage() {
             <div key={a.id || idx} className="alumni-feature-card">
               <div
                 className="alumni-card-media"
-                style={{ backgroundImage: `url('${a.image_url || '/images/girls_high_school3.webp'}')` }}
+                style={{ backgroundImage: `url('${a.image_url || '/images/campus/founder-students.jpg'}')` }}
               >
                 <span className="alumni-badge-year">{a.grad_year}</span>
               </div>
@@ -112,7 +112,7 @@ export default async function AlumniPage() {
               STAY CONNECTED
             </span>
             <h3 style={{ color: '#ffffff', fontSize: 'clamp(22px, 2.6vw, 32px)', margin: '8px 0 14px', fontFamily: 'var(--font-serif)' }}>
-              Are You a Pleasant View Alumnus?
+              Are You a PAAV-Gitombo Alumnus?
             </h3>
             <p style={{ color: '#cbd5e1', fontSize: '15px', lineHeight: 1.7, marginBottom: '22px' }}>
               Join our global Alumni Network, mentor current scholars, speak at our annual career days, or reconnect with former classmates and teachers.

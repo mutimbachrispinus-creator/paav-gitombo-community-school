@@ -5,12 +5,12 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   return NextResponse.json({
-    service: 'Pleasant View Unified Notification API',
+    service: 'PAAV-Gitombo Unified Notification API',
     providers: {
       resend: {
         configured: Boolean(process.env.RESEND_API_KEY),
-        from: process.env.MAIL_FROM || 'Pleasant View Schools <info@pleasantviewschools.co.ke>',
-        schoolEmail: process.env.SCHOOL_EMAIL || 'info@pleasantviewschools.co.ke'
+        from: process.env.MAIL_FROM || 'PAAV-Gitombo Community School <info@paavgitomboschool.com>',
+        schoolEmail: process.env.SCHOOL_EMAIL || 'info@paavgitomboschool.com'
       },
       africasTalking: {
         configured: Boolean(process.env.AT_API_KEY || process.env.AFRICASTALKING_API_KEY),
@@ -51,9 +51,9 @@ export async function POST(req) {
       name: name || 'Parent',
       phone: phone ? formatKenyanPhone(phone) : '',
       email: email || '',
-      subject: subject || 'Pleasant View Schools Admissions Notification',
-      text: text || 'Thank you for contacting Pleasant View Schools.',
-      sms: sms || 'Thank you for contacting Pleasant View Schools. We will reach out shortly.',
+      subject: subject || 'PAAV-Gitombo Community School Admissions Notification',
+      text: text || 'Thank you for contacting PAAV-Gitombo Community School.',
+      sms: sms || 'Thank you for contacting PAAV-Gitombo Community School. We will reach out shortly.',
       to: to || undefined
     });
 

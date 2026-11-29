@@ -4,8 +4,8 @@ import PublicFormEnhancer from '@/components/PublicFormEnhancer';
 import { getJobs, getYearsOfExistence } from '@/lib/db';
 
 export const metadata = {
-  title: 'Working at Pleasant View | Careers & Vacancies',
-  description: 'Join the distinguished teaching and administrative faculty at Pleasant View Schools in Githunguri, Kiambu County.'
+  title: 'Working at PAAV-Gitombo | Careers & Vacancies',
+  description: 'Join the distinguished teaching and administrative faculty at PAAV-Gitombo Community School in Gitombo, Kiambu County.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -17,7 +17,7 @@ export default async function CareersPage({ searchParams }) {
   const jobsList = await getJobs();
 
   return (
-    <Page title="Working at Pleasant View" subtitle="CAREERS &amp; FACULTY EXCELLENCE">
+    <Page title="Working at PAAV-Gitombo" subtitle="CAREERS &amp; FACULTY EXCELLENCE">
       <PublicFormEnhancer />
       <div className="wrapper" style={{ maxWidth: '1140px', margin: '0 auto', padding: '0 20px 60px' }}>
         {/* SUCCESS NOTIFICATION */}
@@ -35,7 +35,7 @@ export default async function CareersPage({ searchParams }) {
             <i className="fa-solid fa-circle-check" style={{ fontSize: '42px', color: 'var(--gold-accent)', marginBottom: '12px' }} />
             <h3 style={{ color: '#ffffff', marginBottom: '8px', fontSize: '24px' }}>Application Submitted Successfully!</h3>
             <p style={{ fontSize: '16px', maxWidth: '650px', margin: '0 auto', color: 'rgba(255,255,255,0.92)' }}>
-              Thank you for applying to join the Pleasant View Schools team. Our Human Resources and Academic Leadership Committee will review your qualifications and contact shortlisted candidates directly.
+              Thank you for applying to join the PAAV-Gitombo Community School team. Our Human Resources and Academic Leadership Committee will review your qualifications and contact shortlisted candidates directly.
             </p>
           </div>
         )}
@@ -58,7 +58,7 @@ export default async function CareersPage({ searchParams }) {
               Inspire the Leaders of Tomorrow
             </h2>
             <p style={{ fontSize: '16.5px', lineHeight: 1.7, color: 'rgba(255,255,255,0.92)' }}>
-              At Pleasant View Schools, we believe an exceptional education begins with exceptional people. We foster an uplifting, collegiate work culture with continuous professional development, competitive compensation, and a shared commitment to Christian character and academic victory.
+              At PAAV-Gitombo Community School, we believe an exceptional education begins with exceptional people. We foster an uplifting, collegiate work culture with continuous professional development, competitive compensation, and a shared commitment to Christian character and academic victory.
             </p>
             <div style={{ display: 'flex', gap: '25px', marginTop: '25px', flexWrap: 'wrap' }}>
               <div>
@@ -117,7 +117,7 @@ export default async function CareersPage({ searchParams }) {
                           {j.contract_type || 'Full-Time'}
                         </span>
                         <span style={{ background: '#fff3cd', color: '#856404', padding: '3px 10px', borderRadius: '20px', fontSize: '11px', fontWeight: 700 }}>
-                          <i className="fa-solid fa-location-dot" style={{ marginRight: '4px' }} /> {j.location || 'Githunguri, Kiambu'}
+                          <i className="fa-solid fa-location-dot" style={{ marginRight: '4px' }} /> {j.location || 'Gitombo, Kiambu'}
                         </span>
                       </div>
                       <h3 style={{ fontSize: '22px', margin: '4px 0 10px', color: 'var(--dark-navy)' }}>{j.title}</h3>
@@ -188,7 +188,7 @@ export default async function CareersPage({ searchParams }) {
                         </div>
                         <div className="form-group">
                           <label>Phone Number (+254...) *</label>
-                          <input name="phone" placeholder="+254 711 000 000" required style={{ padding: '10px' }} />
+                          <input name="phone" placeholder="+254 722 000 000" required style={{ padding: '10px' }} />
                         </div>
                         <div className="form-group">
                           <label>Years of Relevant Experience *</label>
@@ -201,7 +201,7 @@ export default async function CareersPage({ searchParams }) {
                         <textarea
                           name="cover_letter"
                           rows={4}
-                          placeholder="Summarize your academic qualifications, TSC registration number (if teacher), leadership background, and why you wish to serve at Pleasant View Schools..."
+                          placeholder="Summarize your academic qualifications, TSC registration number (if teacher), leadership background, and why you wish to serve at PAAV-Gitombo Community School..."
                           required
                           style={{ padding: '10px' }}
                         />

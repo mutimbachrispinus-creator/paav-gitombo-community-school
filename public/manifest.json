@@ -1,40 +1,40 @@
 {
-  "name": "Pleasant View Schools",
-  "short_name": "Pleasant View",
-  "description": "Pleasant View Schools — Our Aim is Victory. Leading Christian Day and Boarding Schools in Githunguri, Kiambu County.",
+  "name": "PAAV-Gitombo Community School",
+  "short_name": "PAAV-Gitombo",
+  "description": "PAAV-Gitombo Community School — More Than Academics. Christ-centered CBC education across ECDE, Primary & Junior School in Gitombo, Kiambu County, Kenya.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1E232A",
-  "theme_color": "#1E232A",
+  "background_color": "#181C22",
+  "theme_color": "#890007",
   "orientation": "portrait-primary",
   "scope": "/",
   "icons": [
     {
-      "src": "/images/pwa_icon_192.png?v=20261107b",
+      "src": "/images/pwa_icon_192.png?v=20261129",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/pwa_icon_512.png?v=20261107b",
+      "src": "/images/pwa_icon_512.png?v=20261129",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/pwa_maskable_192.png?v=20261107b",
+      "src": "/images/pwa_maskable_192.png?v=20261129",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/images/pwa_maskable_512.png?v=20261107b",
+      "src": "/images/pwa_maskable_512.png?v=20261129",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icon.png?v=20261107b",
+      "src": "/icon.png?v=20261129",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"

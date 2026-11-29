@@ -31,13 +31,13 @@ export default function VideoShowcase({ videos = [] }) {
     <section className="video-showcase-section" style={{ background: 'var(--dark-grey, #1E232A)', color: '#ffffff', padding: '80px 0' }}>
       <div className="wrapper">
         <div className="section-header" style={{ textAlign: 'center', marginBottom: '50px' }}>
-          <h5 style={{ color: '#fda4af', letterSpacing: '2px' }}>DISCOVER PLEASANT VIEW IN MOTION</h5>
+          <h5 style={{ color: '#fda4af', letterSpacing: '2px' }}>DISCOVER PAAV-GITOMBO IN MOTION</h5>
           <h2 style={{ color: '#ffffff', fontSize: 'clamp(28px, 3.2vw, 44px)', textTransform: 'uppercase' }}>
             Campus Life &amp; Video Tour
           </h2>
           <div className="gold-divider" />
           <p style={{ color: 'rgba(255,255,255,0.85)', maxWidth: '680px', margin: '0 auto', fontSize: '16px' }}>
-            Experience the vibrant academic energy, modern science suites, championship sports, and warm Christian discipleship across our Githunguri campuses.
+            Experience the vibrant academic energy, modern science suites, championship sports, and warm Christian discipleship across our Gitombo campuses.
           </p>
         </div>
 
@@ -68,7 +68,7 @@ export default function VideoShowcase({ videos = [] }) {
                 style={{
                   position: 'relative',
                   aspectRatio: '16 / 9',
-                  backgroundImage: `url('${v.thumbnail || '/images/hero_science_lab.jpg'}')`,
+                  backgroundImage: `url('${v.thumbnail || '/images/campus/founder-wanjiru-class.jpg'}')`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
                   cursor: 'pointer',

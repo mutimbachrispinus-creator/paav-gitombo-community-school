@@ -49,7 +49,7 @@ export async function POST(req) {
     // (AT inbound webhook sends: 'from', 'to', 'text', 'date', 'id', 'linkId')
     if ((body.from && body.text) || body.direction === 'inbound') {
       const sender = formatKenyanPhone(body.from || body.phone || body.sender);
-      const receiver = body.to || body.receiver || process.env.SCHOOL_PHONE || '+254711689913';
+      const receiver = body.to || body.receiver || process.env.SCHOOL_PHONE || '+254 758 922 915';
       const text = String(body.text || body.message || '').trim();
       const rawId = String(body.id || '');
 
@@ -76,7 +76,7 @@ export async function POST(req) {
       // Forward inbound parent SMS directly to admin handset phone numbers
       try {
         const [phoneSetting] = await q("SELECT v FROM settings WHERE k = 'admin_sms_phone'");
-        const rawAdminNumbers = String(phoneSetting?.v || process.env.ADMIN_SMS_PHONE || '+254711689913');
+        const rawAdminNumbers = String(phoneSetting?.v || process.env.ADMIN_SMS_PHONE || '+254 758 922 915');
         const adminNumbers = rawAdminNumbers.split(/[,;\n]+/).map(n => n.trim()).filter(Boolean);
         const forwardMsg = `[Parent SMS] From: ${sender}: "${text.slice(0, 120)}"`;
         for (const num of adminNumbers) {
@@ -107,7 +107,7 @@ export async function POST(req) {
 
     // 3. Outbound SMS dispatch
     const recipient = body.to || body.phone || body.phoneNumber;
-    const message = body.message || body.text || 'Welcome to Pleasant View Schools. Your admission request has been logged.';
+    const message = body.message || body.text || 'Welcome to PAAV-Gitombo Community School. Your admission request has been logged.';
 
     if (!recipient) {
       return NextResponse.json(

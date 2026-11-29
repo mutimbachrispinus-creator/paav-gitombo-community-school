@@ -4,7 +4,7 @@ import { getSchool, getSchoolMapsUrl, S } from '@/lib/db';
 export default async function About({ params }) {
   const s = await getSchool((await params).school);
   const st = await S();
-  const loc = s?.location || st.location || 'Githunguri, Komothai Subcounty, Kiambu County';
+  const loc = s?.location || st.location || "Gitombo 'B', Komothai, Kiambu County";
   const mapUrl = getSchoolMapsUrl(s, st.maps_url);
   return (
     <Page title={'About ' + s.name}>

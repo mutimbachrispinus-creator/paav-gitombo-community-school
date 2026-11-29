@@ -6,7 +6,7 @@ import { getPhotos, schools, init, normalizePictorialCategory } from '@/lib/db';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'School Pictorial & Campus Photo Gallery',
-  description: 'Explore Pleasant View Schools in pictures — Science & Robotics Laboratories, Sports & Athletics, Classrooms, Pastoral Boarding, Creative Arts, and Campus Events.'
+  description: 'Explore PAAV-Gitombo Community School in pictures — Science & Robotics Laboratories, Sports & Athletics, Classrooms, Pastoral Boarding, Creative Arts, and Campus Events.'
 };
 
 export default async function PictorialPage({ searchParams }) {
@@ -26,8 +26,8 @@ export default async function PictorialPage({ searchParams }) {
   return (
     <Page
       title="School Pictorial & Campus Gallery"
-      subtitle="LIFE AT PLEASANT VIEW IN PICTURES"
-      image="/images/hero_science_lab.jpg"
+      subtitle="LIFE AT PAAV-GITOMBO IN PICTURES"
+      image="/images/campus/club-computer.png"
     >
       <div
         style={{

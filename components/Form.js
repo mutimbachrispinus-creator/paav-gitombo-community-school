@@ -29,7 +29,7 @@ export default function Form({ title, intro, action, actionUrl = '', actionName 
               </div>
               <div className="form-group">
                 <label>Phone Number (+254...) *</label>
-                <input name="phone" placeholder="+254 711 000 000" required />
+                <input name="phone" placeholder="+254 722 000 000" required />
               </div>
               <div className="form-group">
                 <label>Email Address</label>

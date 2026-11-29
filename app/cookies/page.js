@@ -3,7 +3,7 @@ import Page from '@/components/Page';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Cookie Policy & Tracking Consent',
-  description: 'Official Pleasant View Schools Cookie Policy. Technical details regarding strictly essential cookies, interface preferences, and privacy controls.'
+  description: 'Official PAAV-Gitombo Community School Cookie Policy. Technical details regarding strictly essential cookies, interface preferences, and privacy controls.'
 };
 
 export default function CookiePolicyPage() {
@@ -11,7 +11,7 @@ export default function CookiePolicyPage() {
     <Page
       title="Cookie Policy"
       subtitle="DIGITAL TRANSPARENCY"
-      image="/images/banner_3_a.webp"
+      image="/images/campus/page-header-students.png"
     >
       <div style={{ maxWidth: '880px', margin: '0 auto', padding: '10px 0 60px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
@@ -28,7 +28,7 @@ export default function CookiePolicyPage() {
         <div className="gold-divider" style={{ marginLeft: 0, marginBottom: '25px' }} />
 
         <p style={{ fontSize: '16.5px', lineHeight: 1.85, color: '#444', marginBottom: '25px' }}>
-          Pleasant View Schools uses small text files called cookies to guarantee secure authentication, remember your interface preferences, and optimize system speed for thousands of simultaneous campus visitors.
+          PAAV-Gitombo Community School uses small text files called cookies to guarantee secure authentication, remember your interface preferences, and optimize system speed for thousands of simultaneous campus visitors.
         </p>
 
         {/* SECTION 1 */}
@@ -91,8 +91,8 @@ export default function CookiePolicyPage() {
             For questions regarding cookie deployment or our data privacy policies, contact:
           </p>
           <div style={{ fontSize: '14.5px', lineHeight: 1.8, color: '#333' }}>
-            <strong>Digital Services:</strong> Pleasant View Schools ICT &amp; Privacy Desk<br />
-            <strong>Email:</strong> <a href="mailto:admin@pleasantviewschools.co.ke" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>admin@pleasantviewschools.co.ke</a>
+            <strong>Digital Services:</strong> PAAV-Gitombo Community School ICT &amp; Privacy Desk<br />
+            <strong>Email:</strong> <a href="mailto:admin@paavgitomboschool.com" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>admin@paavgitomboschool.com</a>
           </div>
         </section>
       </div>

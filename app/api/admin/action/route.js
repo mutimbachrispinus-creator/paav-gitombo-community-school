@@ -73,6 +73,7 @@ const ALLOWED_ACTIONS = new Set([
   'toggleEvent',
   'sendWebmail',
   'saveAdminRecoveryProfile',
+  'saveSocialMediaLinks',
   'requestPasswordChangeOTP',
   'saveApiIntegrations',
   'verifyPasswordChangeOTP'

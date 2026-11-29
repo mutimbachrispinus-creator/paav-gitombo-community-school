@@ -110,16 +110,16 @@ export default async function Home({ searchParams }) {
       }))
     : [
         {
-          image: '/images/hero_science_lab.jpg',
-          headline: 'PLEASANT VIEW SCHOOLS',
-          sub: 'Our Aim is Victory — Transforming Hearts, Minds, Bodies and Souls of Tomorrow’s Leaders',
+          image: '/images/campus/club-computer.png',
+          headline: 'PAAV-GITOMBO COMMUNITY SCHOOL',
+          sub: 'More Than Academics — Transforming Hearts, Minds, Bodies and Souls of Tomorrow’s Leaders',
           button_text: 'Discover More',
           button_link: '/#pillars',
           button_alt_text: 'Book A Visit',
           button_alt_link: '/contact#visit'
         },
         {
-          image: '/images/hero_sports_field.jpg',
+          image: '/images/campus/sports-exercise.jpg',
           headline: 'HOLISTIC CHARACTER & ADVENTURE',
           sub: 'Cultivating sportsmanship, physical resilience, teamwork, and Christian leadership on expansive green grounds',
           button_text: 'Sports & Co-Curricular',
@@ -128,7 +128,7 @@ export default async function Home({ searchParams }) {
           button_alt_link: '/#schools'
         },
         {
-          image: '/images/hero_library_learning.jpg',
+          image: '/images/campus/library-reading.jpg',
           headline: `${years} YEARS OF ACADEMIC DISTINCTION`,
           sub: 'Outstanding KPSEA (EE — Exceeding Expectations) and KJSEA (ME1) distinction, with maiden Senior School B+ university transition',
           button_text: 'Academic Curriculum',
@@ -393,15 +393,15 @@ export default async function Home({ searchParams }) {
         </div>
       </section>
 
-      {/* PLEASANT VIEW AT A GLANCE (The Dunham School & The Walker School Signature Metrics) */}
-      <section className="at-a-glance-section" aria-label="Pleasant View at a Glance">
+      {/* PAAV-GITOMBO AT A GLANCE (The Dunham School & The Walker School Signature Metrics) */}
+      <section className="at-a-glance-section" aria-label="PAAV-Gitombo at a Glance">
         <div className="wrapper">
           <div style={{ textAlign: 'center', marginBottom: '35px' }}>
             <span style={{ color: '#fda4af', fontSize: '12px', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase' }}>
               DISTINCTION BY NUMBERS
             </span>
             <h2 style={{ color: '#ffffff', fontSize: 'clamp(26px, 2.8vw, 36px)', fontFamily: 'Cinzel, serif', margin: '6px 0 0', textTransform: 'uppercase' }}>
-              PLEASANT VIEW AT A GLANCE
+              PAAV-GITOMBO AT A GLANCE
             </h2>
             <div className="gold-divider" style={{ margin: '12px auto' }} />
           </div>
@@ -480,7 +480,7 @@ export default async function Home({ searchParams }) {
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                     <strong style={{ fontSize: '14px', color: '#ffffff' }}>
-                      {ps.name.replace(/Pleasant View /i, '')}
+                      {ps.name.replace(/PAAV-Gitombo /i, '')}
                     </strong>
                     <span style={{ fontSize: '11px', color: 'var(--gold-accent)', fontWeight: 700 }}>
                       Explore &rarr;
@@ -500,20 +500,20 @@ export default async function Home({ searchParams }) {
         </div>
       </section>
 
-      {/* TEXT INTRODUCTION (PLEASANT VIEW SCHOOLS – OUR AIM IS VICTORY) */}
+      {/* TEXT INTRODUCTION (PAAV-GITOMBO COMMUNITY SCHOOL – MORE THAN ACADEMICS) */}
       <section className="text-component">
         <div className="wrapper">
           <span className="lead-badge reveal-on-scroll">{years} YEARS OF EXISTENCE &amp; ACADEMIC EMINENCE</span>
           <h2 className="reveal-on-scroll">
-            PLEASANT VIEW SCHOOLS &ndash; NURTURING TOMORROW&apos;S{' '}
+            PAAV-GITOMBO COMMUNITY SCHOOL &ndash; NURTURING TOMORROW&apos;S{' '}
             <AnimatedWordPlay words={['LEADERS', 'INNOVATORS', 'SCHOLARS', 'CHAMPIONS', 'VISIONARIES']} />
           </h2>
           <div className="gold-divider reveal-on-scroll" />
           <p className="lead scroll-word-reveal">
-            Founded in 1998, Pleasant View Schools has grown from a visionary primary institution into one of Kenya&apos;s most celebrated Christian-ethos day and boarding academic institutions, situated amidst the peaceful green highlands of Githunguri, Komothai Subcounty, Kiambu County.
+            Envisioned in 2003 and opened in 2014, PAAV-Gitombo Community School has grown from three learners in a modest mabati classroom into a thriving Christian community school serving over 230+ learners across Early Childhood, Primary, and Junior Secondary education in Gitombo &apos;B&apos;, Kiambu County.
           </p>
           <p className="body-text scroll-word-reveal" style={{ fontSize: '16.5px', lineHeight: 1.85, color: '#444' }}>
-            Across our {years} years of existence, Pleasant View has consistently maintained distinguished performance, achieving an institutional average of <strong>EE (Exceeding Expectations)</strong> in KPSEA and <strong>ME1 (Meeting Expectations &ndash; Top Tier)</strong> in KJSEA, positioning our scholars permanently among the top 10 academic institutions across Kiambu County. In 2016, answering the earnest appeal of our parent community, we established our celebrated Senior School, which achieved a historic maiden mean grade of <strong>B+</strong> in KCSE examinations. As the 8-4-4 system concludes at the end of next year, our Senior School is dynamically transitioning into the <strong>Kenya Senior School Education Assessment (KSSEA)</strong>, supported by state-of-the-art Pre-Technical, Integrated Science, Agriculture, and Digital STEM hubs designed to nurture each child&apos;s pathway into top university distinction and ethical global leadership.
+            Across our {years} years of existence, PAAV-Gitombo has consistently maintained distinguished performance, achieving an institutional average of <strong>EE (Exceeding Expectations)</strong> in KPSEA and <strong>ME1 (Meeting Expectations &ndash; Top Tier)</strong> in KJSEA, positioning our scholars permanently among the top 10 academic institutions across Kiambu County. In 2016, answering the earnest appeal of our parent community, we established our celebrated Senior School, which achieved a historic maiden mean grade of <strong>B+</strong> in KCSE examinations. As the 8-4-4 system concludes at the end of next year, our Senior School is dynamically transitioning into the <strong>Kenya Senior School Education Assessment (KSSEA)</strong>, supported by state-of-the-art Pre-Technical, Integrated Science, Agriculture, and Digital STEM hubs designed to nurture each child&apos;s pathway into top university distinction and ethical global leadership.
           </p>
         </div>
       </section>
@@ -529,14 +529,14 @@ export default async function Home({ searchParams }) {
             </h2>
             <div className="gold-divider" />
             <p className="lead scroll-word-reveal" style={{ fontSize: '17px', color: '#555', margin: 0 }}>
-              Guided by our motto &ldquo;Our Aim is Victory&rdquo;, we educate the whole child through four foundational pillars that equip every learner to thrive academically, spiritually, and socially.
+              Guided by our motto &ldquo;More Than Academics&rdquo;, we educate the whole child through four foundational pillars that equip every learner to thrive academically, spiritually, and socially.
             </p>
           </div>
 
           <div className="pillars-grid">
             {/* PILLAR 1: MINDS */}
             <div className="pillar-card">
-              <div className="pillar-header-img" style={{ backgroundImage: `url('/images/banner_2_a.webp')` }}>
+              <div className="pillar-header-img" style={{ backgroundImage: `url('/images/campus/our-school-1.png')` }}>
                 <div className="overlay" />
                 <span className="pillar-tag">Pillar I</span>
                 <div className="pillar-icon-badge">
@@ -556,7 +556,7 @@ export default async function Home({ searchParams }) {
 
             {/* PILLAR 2: HEARTS */}
             <div className="pillar-card">
-              <div className="pillar-header-img" style={{ backgroundImage: `url('/images/gallery_2.webp')` }}>
+              <div className="pillar-header-img" style={{ backgroundImage: `url('/images/campus/club-agriculture.jpg')` }}>
                 <div className="overlay" />
                 <span className="pillar-tag">Pillar II</span>
                 <div className="pillar-icon-badge">
@@ -576,7 +576,7 @@ export default async function Home({ searchParams }) {
 
             {/* PILLAR 3: BODIES */}
             <div className="pillar-card">
-              <div className="pillar-header-img" style={{ backgroundImage: `url('/images/hero_sports_field.jpg')` }}>
+              <div className="pillar-header-img" style={{ backgroundImage: `url('/images/campus/sports-exercise.jpg')` }}>
                 <div className="overlay" />
                 <span className="pillar-tag">Pillar III</span>
                 <div className="pillar-icon-badge">
@@ -596,7 +596,7 @@ export default async function Home({ searchParams }) {
 
             {/* PILLAR 4: SOULS */}
             <div className="pillar-card">
-              <div className="pillar-header-img" style={{ backgroundImage: `url('/images/gallery_8.webp')` }}>
+              <div className="pillar-header-img" style={{ backgroundImage: `url('/images/campus/hero-prayer.jpg')` }}>
                 <div className="overlay" />
                 <span className="pillar-tag">Pillar IV</span>
                 <div className="pillar-icon-badge">
@@ -639,17 +639,17 @@ export default async function Home({ searchParams }) {
               <div key={s.id} className="program-card">
                 <div
                   className="program-card-img"
-                  style={{ backgroundImage: `url('${s.image || '/images/banner_1_a.webp'}')` }}
+                  style={{ backgroundImage: `url('${s.image || '/images/campus/hero-prayer.jpg'}')` }}
                 >
                   <span className="program-card-badge">{s.category || 'School'}</span>
                 </div>
                 <div className="program-card-body">
-                  <h4>{String(s.name || '').replace(/pleasantview/gi, 'Pleasant View')}</h4>
-                  <div className="program-level">{String(s.level || '').replace(/CBC/g, 'CBE').replace(/pleasantview/gi, 'Pleasant View')}</div>
+                  <h4>{String(s.name || '')}</h4>
+                  <div className="program-level">{String(s.level || '').replace(/CBC/g, 'CBE')}</div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '12.5px', color: '#475569', margin: '6px 0 8px', flexWrap: 'wrap' }}>
                     <span>
                       <i className="fa-solid fa-location-dot" style={{ color: 'var(--primary-red)', marginRight: '5px' }} />
-                      {s.location || 'Githunguri, Komothai Subcounty, Kiambu County'}
+                      {s.location || "Gitombo 'B', Komothai, Kiambu County"}
                     </span>
                     <a
                       href={getSchoolMapsUrl(s, st.maps_url)}
@@ -702,7 +702,7 @@ export default async function Home({ searchParams }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '28px', flexWrap: 'wrap', gap: '15px' }} className="reveal-on-scroll">
               <div>
                 <span className="lead-badge" style={{ color: 'var(--primary-red)' }}>SCHOOL PICTORIAL &amp; CAMPUS MOMENTS</span>
-                <h2 style={{ margin: '6px 0 0', color: 'var(--primary-navy)' }}>Pleasant View in Pictures</h2>
+                <h2 style={{ margin: '6px 0 0', color: 'var(--primary-navy)' }}>PAAV-Gitombo in Pictures</h2>
                 <div className="gold-divider" style={{ marginLeft: 0 }} />
               </div>
               <Link href="/pictorial" className="button button-tertiary" style={{ padding: '8px 18px', fontSize: '13px' }}>
@@ -728,7 +728,7 @@ export default async function Home({ searchParams }) {
             <div className="director-container">
               <div className="director-image-wrapper">
                 <img
-                  src={primaryLeader.image || '/images/banner_3_a.webp'}
+                  src={primaryLeader.image || '/images/campus/page-header-students.png'}
                   alt={primaryLeader.name}
                   className="director-portrait"
                 />
@@ -779,7 +779,7 @@ export default async function Home({ searchParams }) {
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                       <img
-                        src={lm.image || '/images/banner_3_a.webp'}
+                        src={lm.image || '/images/campus/page-header-students.png'}
                         alt={lm.name}
                         style={{ width: '68px', height: '68px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--primary-red)', flexShrink: 0 }}
                       />
@@ -870,7 +870,7 @@ export default async function Home({ searchParams }) {
               <h5>WHAT&apos;S HAPPENING</h5>
               <h3>Latest News &amp; Stories</h3>
               <div className="line" />
-              <p>Stay informed with updates on examinations, co-curricular highlights, academic symposiums, and admissions across all Pleasant View campuses.</p>
+              <p>Stay informed with updates on examinations, co-curricular highlights, academic symposiums, and admissions across all PAAV-Gitombo campuses.</p>
               <Link className="button button-secondary" href="/news">
                 All News &amp; Updates
               </Link>
@@ -880,7 +880,7 @@ export default async function Home({ searchParams }) {
               {news.map(p => (
                 <div key={p.id} className="single-news-item">
                   <Link className="single-news-image" href={`/news/${p.slug}`}>
-                    <img src={p.image || '/images/banner_2_a.webp'} alt={p.title} />
+                    <img src={p.image || '/images/campus/our-school-1.png'} alt={p.title} />
                     <div className="news-arrow-badge">
                       <i className="fa-solid fa-arrow-right-long" />
                     </div>
@@ -1039,7 +1039,7 @@ export default async function Home({ searchParams }) {
 
           <div className="testimonials-header reveal-on-scroll">
             <h5>TESTIMONIALS &amp; PARENT VOICES</h5>
-            <h3>What Parents Say About Pleasant View</h3>
+            <h3>What Parents Say About PAAV-Gitombo</h3>
             <div className="gold-divider" />
             <p style={{ maxWidth: '680px', margin: '10px auto 0', color: '#666', fontSize: '15px' }}>
               Real perspectives from our parent community across our Early Learning, Primary, Junior Secondary (JSS), and Senior High Schools.
@@ -1090,7 +1090,7 @@ export default async function Home({ searchParams }) {
                 SHARE YOUR PERSPECTIVE
               </span>
               <h4 style={{ fontSize: '22px', color: 'var(--primary-navy)', margin: '6px 0 8px' }}>
-                Are You a Pleasant View Parent or Guardian?
+                Are You a PAAV-Gitombo Parent or Guardian?
               </h4>
               <p style={{ fontSize: '14px', color: '#666', margin: 0 }}>
                 We welcome your reflections on your child&apos;s academic progress and boarding experience. Submissions are reviewed by the general school administrator before publication.
@@ -1127,7 +1127,7 @@ export default async function Home({ searchParams }) {
 
               <div className="form-group">
                 <label>Phone Number</label>
-                <input name="phone" placeholder="+254 711 000 000" />
+                <input name="phone" placeholder="+254 722 000 000" />
               </div>
 
               <div className="form-group">
@@ -1189,7 +1189,7 @@ export default async function Home({ searchParams }) {
               >
                 <div style={{
                   height: '220px',
-                  backgroundImage: `url('${l.photo_url || '/images/girls_high_school3.webp'}')`,
+                  backgroundImage: `url('${l.photo_url || '/images/campus/founder-students.jpg'}')`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center top',
                   position: 'relative'
@@ -1250,11 +1250,11 @@ export default async function Home({ searchParams }) {
         <section className="alumni-section" id="alumni" style={{ background: '#ffffff', padding: '80px 0' }}>
           <div className="wrapper">
             <div className="testimonials-header reveal-on-scroll">
-              <h5>OUR AIM IS VICTORY</h5>
+              <h5>MORE THAN ACADEMICS</h5>
               <h3>Alumni Milestones &amp; Success Stories</h3>
               <div className="gold-divider" />
               <p style={{ maxWidth: '680px', margin: '10px auto 0', color: '#666', fontSize: '15px' }}>
-                Pleasant View alumni thrive across East Africa and globally in computer science, medicine, engineering, law, and entrepreneurship.
+                PAAV-Gitombo alumni thrive across East Africa and globally in computer science, medicine, engineering, law, and entrepreneurship.
               </p>
             </div>
 
@@ -1275,7 +1275,7 @@ export default async function Home({ searchParams }) {
                 >
                   <div style={{
                     height: '220px',
-                    backgroundImage: `url('${a.image_url || '/images/girls_high_school3.webp'}')`,
+                    backgroundImage: `url('${a.image_url || '/images/campus/founder-students.jpg'}')`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     position: 'relative'
@@ -1369,19 +1369,19 @@ export default async function Home({ searchParams }) {
       <section className="facilities-spotlight">
         <div className="wrapper">
           <div className="spotlight-grid">
-            <div className="spotlight-box" style={{ backgroundImage: `url('/images/gallery_7.webp')` }}>
+            <div className="spotlight-box" style={{ backgroundImage: `url('/images/campus/club-music.png')` }}>
               <div className="overlay" />
               <div className="spotlight-box-content">
                 <h5>SAFE &amp; RELIABLE COMMUTE</h5>
                 <h3>Taking School Transport?</h3>
-                <p>Our comprehensive fleet of modern, monitored school buses serves Githunguri, Ruiru, Kiambu, and nearby areas, ensuring timely, safe transit under caring staff supervision.</p>
+                <p>Our comprehensive fleet of modern, monitored school buses serves Gitombo, Ruiru, Kiambu, and nearby areas, ensuring timely, safe transit under caring staff supervision.</p>
                 <Link href="/facilities#transport" className="button button-gold">
                   Explore Transport Fleet
                 </Link>
               </div>
             </div>
 
-            <div className="spotlight-box" style={{ backgroundImage: `url('/images/gallery_2.webp')` }}>
+            <div className="spotlight-box" style={{ backgroundImage: `url('/images/campus/club-agriculture.jpg')` }}>
               <div className="overlay" />
               <div className="spotlight-box-content">
                 <h5>PASTORAL CARE &amp; COMMUNITY</h5>
@@ -1444,7 +1444,7 @@ export default async function Home({ searchParams }) {
               Explore Admissions Journey &rarr;
             </Link>
             <a
-              href={st.whatsapp_url || "https://wa.me/254711689913?text=Hello%20Pleasant%20View%20Schools,%20I%20would%20like%20to%20inquire%20about%20admissions."}
+              href={st.whatsapp_url || "https://wa.me/254758922915?text=Hello%20PAAV-Gitombo%20Community%20School%2C%20I%20would%20like%20to%20inquire."}
               target="_blank"
               rel="noopener noreferrer"
               className="button button-tertiary"

@@ -11,7 +11,7 @@ export default async function SchoolHome({ params }) {
   if (!s) return null;
   const st = await S();
   const b = '/s/' + s.slug;
-  const schoolLocation = s.location || st.location || 'Githunguri, Komothai Subcounty, Kiambu County';
+  const schoolLocation = s.location || st.location || "Gitombo 'B', Komothai, Kiambu County";
   const schoolMapUrl = getSchoolMapsUrl(s, st.maps_url);
 
   const [hero, news, pics, leaders, vids] = await Promise.all([
@@ -37,7 +37,7 @@ export default async function SchoolHome({ params }) {
       }))
     : [
         {
-          image: s.image || '/images/banner_1_a.webp',
+          image: s.image || '/images/campus/hero-prayer.jpg',
           headline: s.name.toUpperCase(),
           sub: s.tagline || `${s.category} — ${s.level}`,
           button_text: 'Apply to ' + s.name,
@@ -82,10 +82,10 @@ export default async function SchoolHome({ params }) {
       {/* WELCOME / ABOUT SCHOOL */}
       <section className="subpage-body">
         <div className="wrapper">
-          <BackButton fallback="/#schools" label="All Schools" current={s.name.replace(/Pleasantview/gi, 'Pleasant View')} />
+          <BackButton fallback="/#schools" label="All Schools" current={s.name.replace(/PAAV-Gitombo/gi, 'PAAV-Gitombo')} />
           <div style={{ maxWidth: '960px', margin: '0 auto' }}>
             <span className="lead-badge reveal-on-scroll">WELCOME TO {s.category || 'OUR SCHOOL'}</span>
-            <h2 className="reveal-on-scroll">Nurturing Distinction at {s.name.replace(/Pleasantview/gi, 'Pleasant View')}</h2>
+            <h2 className="reveal-on-scroll">Nurturing Distinction at {s.name.replace(/PAAV-Gitombo/gi, 'PAAV-Gitombo')}</h2>
             <div className="gold-divider reveal-on-scroll" style={{ marginLeft: 0 }} />
 
             <p className="scroll-word-reveal" style={{ fontSize: '18px', lineHeight: 1.8, marginBottom: '25px', color: '#333' }}>
@@ -107,7 +107,7 @@ export default async function SchoolHome({ params }) {
               <div style={{ background: '#ffffff', border: '1px solid #dde2ec', borderLeft: '4px solid var(--primary-navy)', borderRadius: '8px', padding: '24px', margin: '30px 0', boxShadow: '0 4px 16px rgba(0,0,0,0.04)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '12px', flexWrap: 'wrap' }}>
                   <img
-                    src={leader.image || '/images/banner_3_a.webp'}
+                    src={leader.image || '/images/campus/page-header-students.png'}
                     alt={leader.name}
                     style={{ width: '68px', height: '68px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--gold-accent)', flexShrink: 0 }}
                   />
@@ -179,7 +179,7 @@ export default async function SchoolHome({ params }) {
               {news.map(p => (
                 <div key={p.id} className="single-news-item">
                   <Link className="single-news-image" href={`/news/${p.slug}`}>
-                    <img src={p.image || '/images/banner_2_a.webp'} alt={p.title} />
+                    <img src={p.image || '/images/campus/our-school-1.png'} alt={p.title} />
                     <div className="news-arrow-badge">
                       <i className="fa-solid fa-arrow-right-long" />
                     </div>

@@ -3,8 +3,8 @@ import Page from '@/components/Page';
 import { getYearsOfExistence, getLearnerTestimonials } from '@/lib/db';
 
 export const metadata = {
-  title: 'Student Life & Pastoral Care | Pleasant View Schools',
-  description: 'Experience student life at Pleasant View Schools: Christian values, family-style boarding from Grade 4, leadership opportunities, morning devotions, and holistic mentorship in Githunguri, Kiambu County.'
+  title: 'Student Life & Pastoral Care | PAAV-Gitombo Community School',
+  description: 'Experience student life at PAAV-Gitombo Community School: Christian values, family-style boarding from Grade 4, leadership opportunities, morning devotions, and holistic mentorship in Gitombo, Kiambu County.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -30,18 +30,18 @@ export default async function StudentLifePage() {
     <Page
       title="Student Life & Pastoral Care"
       subtitle="NURTURING HEARTS & CHARACTER"
-      image="/images/gallery_8.webp"
+      image="/images/campus/hero-prayer.jpg"
     >
       <div style={{ width: '100%', padding: '0 0 60px' }}>
         {/* INTRODUCTORY SECTION */}
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 40px auto' }}>
-          <span className="lead-badge">THE PLEASANT VIEW EXPERIENCE</span>
+          <span className="lead-badge">THE PAAV-GITOMBO EXPERIENCE</span>
           <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 44px)', margin: '8px 0 14px' }}>
             A Sanctuary Where Every Child Thrives
           </h2>
           <div className="gold-divider" style={{ margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '17px', color: '#4b5563', lineHeight: 1.8 }}>
-            Education at Pleasant View Schools extends far beyond the classroom walls. We cultivate an uplifting community where learners discover their God-given gifts, forge lifelong friendships, and develop the moral strength to lead lives of purpose and victory.
+            Education at PAAV-Gitombo Community School extends far beyond the classroom walls. We cultivate an uplifting community where learners discover their God-given gifts, forge lifelong friendships, and develop the moral strength to lead lives of purpose and victory.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export default async function StudentLifePage() {
           <div style={{ textAlign: 'center', marginBottom: '30px' }}>
             <span className="lead-badge">ROUTINE &amp; STRUCTURE</span>
             <h3 style={{ fontSize: 'clamp(24px, 2.6vw, 34px)', color: 'var(--primary-navy)', margin: '6px 0' }}>
-              A Day in the Life at Pleasant View
+              A Day in the Life at PAAV-Gitombo
             </h3>
             <p style={{ color: '#64748b', fontSize: '15px' }}>
               A balanced, purposeful daily rhythm balancing disciplined study, physical activity, healthy nourishment, and spiritual peace.
@@ -166,7 +166,7 @@ export default async function StudentLifePage() {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '14px' }}>
                       <img
-                        src={l.photo_url || '/images/girls_high_school3.webp'}
+                        src={l.photo_url || '/images/campus/founder-students.jpg'}
                         alt={l.name}
                         style={{ width: '56px', height: '56px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--primary-red)', flexShrink: 0 }}
                       />

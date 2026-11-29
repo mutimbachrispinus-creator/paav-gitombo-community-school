@@ -9,13 +9,14 @@ import MediaFileInput from '@/components/MediaFileInput';
 import InlineActionButton from '@/components/InlineActionButton';
 import SignOutButton from '@/components/SignOutButton';
 import TelecomGatewayTester from '@/components/TelecomGatewayTester';
-import { getTelecomCredentials } from '@/lib/notify';
+import { getTelecomCredentials, getResendCredentials } from '@/lib/notify';
 import {
   q,
   S,
   schools,
   getSchoolMapsUrl,
   getYearsOfExistence,
+  getDatabaseStatus,
   CATS,
   PICTORIAL_CATEGORIES,
   PICTORIAL_CATEGORY_META,
@@ -70,6 +71,8 @@ export default async function Panel({ scope, edit }) {
   const keys = es ? SF : Object.keys(D);
   const vals = es || settings;
   const telecomCreds = await getTelecomCredentials();
+  const resendCreds = await getResendCredentials();
+  const dbStatus = getDatabaseStatus();
 
   const w = scope ? ' WHERE school_id=' + Number(scope) : '';
 
@@ -126,7 +129,7 @@ export default async function Panel({ scope, edit }) {
             <div>
               <div className="admin-badge"><i className="fa-solid fa-shield-halved" /> ACTIVE ADMIN SESSION</div>
               <h1 style={{ fontSize: '28px', color: 'var(--primary-navy)', margin: '4px 0 0' }}>
-                {scope ? `${me?.name} Staff Portal` : 'Central Management Console: PLEASANT VIEW SCHOOLS'}
+                {scope ? `${me?.name} Staff Portal` : 'Central Management Console: PAAV-GITOMBO COMMUNITY SCHOOL'}
               </h1>
               <div style={{
                 display: 'inline-flex',
@@ -180,6 +183,7 @@ export default async function Panel({ scope, edit }) {
             <a href="#visits" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>📅 Tours ({vis.length})</a>
             <a href="#enquiries" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>📩 Enquiries ({enqs.length})</a>
             <a href="#inbound" style={{ color: 'var(--primary-navy)' }}>✉️ SMS Hub</a>
+            <a href="#integrations" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>☁️ Integrations &amp; Social</a>
           </div>
 
           {/* 1. CAMPUSES & CATEGORIES DATA (POPULATION, RATIOS, LEVELS, LOCATION, BRANCH ADMIN) */}
@@ -269,7 +273,7 @@ export default async function Panel({ scope, edit }) {
                             <input
                               name="location"
                               placeholder="Physical location / town"
-                              defaultValue={s.location || 'Githunguri, Komothai Subcounty, Kiambu County'}
+                              defaultValue={s.location || "Gitombo 'B', Komothai, Kiambu County"}
                               required
                               style={{ padding: '5px 7px', fontSize: '12px', width: '100%' }}
                             />
@@ -344,7 +348,7 @@ export default async function Panel({ scope, edit }) {
                 <form action="/api/admin/action?action=addSchool" method="POST" data-admin-action="addSchool" data-reset-on-save="true" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '15px' }}>
                   <div className="form-group">
                     <label>School Name *</label>
-                    <input name="name" placeholder="e.g. Pleasant View Senior School" required />
+                    <input name="name" placeholder="e.g. PAAV-Gitombo Senior School & Sponsorship" required />
                   </div>
                   <div className="form-group">
                     <label>Category *</label>
@@ -356,7 +360,7 @@ export default async function Panel({ scope, edit }) {
                   </div>
                   <div className="form-group">
                     <label>Operating Admin Username / Email</label>
-                    <input name="admin_email" placeholder="e.g. senior@pleasantviewschools.co.ke" />
+                    <input name="admin_email" placeholder="e.g. senior@paavgitomboschool.com" />
                     <small style={{ color: '#888', fontSize: '11px', display: 'block', marginTop: '2px' }}>
                       Auto-derived based on first name of school (e.g. senior@...) if left blank.
                     </small>
@@ -370,7 +374,7 @@ export default async function Panel({ scope, edit }) {
                   </div>
                   <div className="form-group">
                     <label>School Location / Physical Address *</label>
-                    <input name="location" placeholder="e.g. Ruiru, Kiambu County or Githunguri Main Campus" defaultValue="Githunguri, Komothai Subcounty, Kiambu County" required />
+                    <input name="location" placeholder="e.g. Ruiru, Kiambu County or Gitombo Main Campus" defaultValue="Gitombo 'B', Komothai, Kiambu County" required />
                     <small style={{ color: '#888', fontSize: '11px', display: 'block', marginTop: '2px' }}>
                       Town, road, subcounty, or landmark displayed on school cards and contact pages.
                     </small>
@@ -474,7 +478,7 @@ export default async function Panel({ scope, edit }) {
                           </span>
                         </td>
                         <td>{a.school_name || 'All Campuses'}</td>
-                        <td>{a.phone || '+254 711 689 913'}</td>
+                        <td>{a.phone || '+254 758 922 915'}</td>
                         <td>
                           <form action="/api/admin/action?action=deleteAdminAccount" method="POST" data-admin-action="deleteAdminAccount" style={{ display: 'inline' }}>
                             <input type="hidden" name="id" value={a.id} />
@@ -511,7 +515,7 @@ export default async function Panel({ scope, edit }) {
                   </div>
                   <div className="form-group">
                     <label>Email Address *</label>
-                    <input name="email" type="email" placeholder="jmwangi@pleasantviewschools.co.ke" required />
+                    <input name="email" type="email" placeholder="jmwangi@paavgitomboschool.com" required />
                   </div>
                   <div className="form-group">
                     <label>Password *</label>
@@ -537,7 +541,7 @@ export default async function Panel({ scope, edit }) {
                   </div>
                   <div className="form-group">
                     <label>Mobile Handset Phone (For SMS Alerts)</label>
-                    <input name="phone" placeholder="+254 711 000 000" defaultValue="+254 711 689 913" />
+                    <input name="phone" placeholder="+254 722 000 000" defaultValue="+254 758 922 915" />
                   </div>
                   <FormSubmitButton
                     label="+ Register Administrator Account"
@@ -561,8 +565,8 @@ export default async function Panel({ scope, edit }) {
               Central administrators (username: <code>admin</code>) and created school operating administrators can update their login credentials. A 6-digit One-Time Password (OTP) is automatically generated and dispatched to the administrator&apos;s verified email address to confirm the update.
             </p>
             <AdminPasswordChange
-              defaultEmail={vals.admin_recovery_email || vals.admin_email || 'admin@pleasantviewschools.co.ke'}
-              defaultPhone={vals.admin_recovery_phone || vals.admin_sms_phone || vals.phone || '+254 711 689 913'}
+              defaultEmail={vals.admin_recovery_email || vals.admin_email || 'admin@paavgitomboschool.com'}
+              defaultPhone={vals.admin_recovery_phone || vals.admin_sms_phone || vals.phone || '+254 758 922 915'}
             />
           </section>
 
@@ -893,7 +897,7 @@ export default async function Panel({ scope, edit }) {
               {learnersList.map(l => (
                 <div key={l.id} style={{ border: '1px solid #dde2ec', borderRadius: '8px', padding: '18px', background: 'var(--soft-bg)' }}>
                   <div style={{ display: 'flex', gap: '14px', alignItems: 'center', marginBottom: '12px' }}>
-                    <div style={{ width: '56px', height: '56px', borderRadius: '50%', overflow: 'hidden', backgroundImage: `url('${l.photo_url || '/images/girls_high_school3.webp'}')`, backgroundSize: 'cover', backgroundPosition: 'center', flexShrink: 0, border: '2px solid var(--gold-accent)' }} />
+                    <div style={{ width: '56px', height: '56px', borderRadius: '50%', overflow: 'hidden', backgroundImage: `url('${l.photo_url || '/images/campus/founder-students.jpg'}')`, backgroundSize: 'cover', backgroundPosition: 'center', flexShrink: 0, border: '2px solid var(--gold-accent)' }} />
                     <div>
                       <strong style={{ fontSize: '15px', color: 'var(--primary-navy)', display: 'block' }}>{l.name}</strong>
                       <span style={{ fontSize: '12px', color: 'var(--primary-red)', fontWeight: 700 }}>{l.grade_or_class}</span>
@@ -1043,7 +1047,7 @@ export default async function Panel({ scope, edit }) {
                 />
                 <div className="form-group">
                   <label>Or Image URL Path</label>
-                  <input name="image_url" placeholder="/images/girls_high_school3.webp" />
+                  <input name="image_url" placeholder="/images/campus/founder-students.jpg" />
                 </div>
                 <div className="form-group">
                   <label>Favorite Subject / Interest</label>
@@ -1055,7 +1059,7 @@ export default async function Panel({ scope, edit }) {
                 </div>
                 <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                   <label>Learner Comment / Perspective *</label>
-                  <textarea name="comment" rows="3" placeholder="Share what the scholar enjoys about studying, laboratory experiments, or boarding at Pleasant View..." required />
+                  <textarea name="comment" rows="3" placeholder="Share what the scholar enjoys about studying, laboratory experiments, or boarding at PAAV-Gitombo..." required />
                 </div>
                 <FormSubmitButton
                   label="Publish Student Voice"
@@ -1078,7 +1082,7 @@ export default async function Panel({ scope, edit }) {
                   Alumni Success Stories &amp; Videos
                 </h2>
                 <p style={{ color: '#666', fontSize: '14px', margin: '4px 0 0' }}>
-                  Highlight alumni who have graduated from Pleasant View, their university/career milestones, photos, and direct video testimonials.
+                  Highlight alumni who have graduated from PAAV-Gitombo, their university/career milestones, photos, and direct video testimonials.
                 </p>
               </div>
             </div>
@@ -1087,7 +1091,7 @@ export default async function Panel({ scope, edit }) {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px', marginBottom: '25px' }}>
               {alumniList.map(a => (
                 <div key={a.id} style={{ border: '1px solid #dde2ec', borderRadius: '8px', overflow: 'hidden', background: '#ffffff', boxShadow: '0 4px 15px rgba(0,0,0,0.04)' }}>
-                  <div style={{ height: '180px', backgroundImage: `url('${a.image_url || '/images/girls_high_school3.webp'}')`, backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative' }}>
+                  <div style={{ height: '180px', backgroundImage: `url('${a.image_url || '/images/campus/founder-students.jpg'}')`, backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative' }}>
                     <span style={{ position: 'absolute', top: '10px', left: '10px', background: 'var(--primary-red)', color: '#fff', padding: '3px 10px', borderRadius: '3px', fontSize: '11px', fontWeight: 800 }}>
                       {a.grad_year}
                     </span>
@@ -1166,7 +1170,7 @@ export default async function Panel({ scope, edit }) {
                             </div>
                             <div className="form-group">
                               <label style={{ fontSize: '10.5px', fontWeight: 700 }}>School Attended</label>
-                              <input name="campus_division" defaultValue={a.campus_division || 'Pleasant View Senior School'} style={{ fontSize: '11.5px', padding: '4px 6px' }} />
+                              <input name="campus_division" defaultValue={a.campus_division || 'PAAV-Gitombo Senior School & Sponsorship'} style={{ fontSize: '11.5px', padding: '4px 6px' }} />
                             </div>
                           </div>
                           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
@@ -1240,7 +1244,7 @@ export default async function Panel({ scope, edit }) {
                 </div>
                 <div className="form-group">
                   <label>School Attended</label>
-                  <input name="campus_division" defaultValue="Pleasant View Senior School" />
+                  <input name="campus_division" defaultValue="PAAV-Gitombo Senior School & Sponsorship" />
                 </div>
                 <div className="form-group">
                   <label>Current Profession / Title *</label>
@@ -1272,11 +1276,11 @@ export default async function Panel({ scope, edit }) {
                 </div>
                 <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                   <label>Impact Quote</label>
-                  <input name="quote" placeholder="e.g. Pleasant View instilled the discipline that shaped my medical career." />
+                  <input name="quote" placeholder="e.g. PAAV-Gitombo instilled the discipline that shaped my medical career." />
                 </div>
                 <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                   <label>Full Alumni Career &amp; Campus Story *</label>
-                  <textarea name="story" rows="3" placeholder="Describe their academic journey at Pleasant View, high school achievements, and subsequent professional impact..." required />
+                  <textarea name="story" rows="3" placeholder="Describe their academic journey at PAAV-Gitombo, high school achievements, and subsequent professional impact..." required />
                 </div>
                 <FormSubmitButton
                   label="Publish Alumni Story"
@@ -1413,7 +1417,7 @@ export default async function Panel({ scope, edit }) {
                 </div>
                 <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                   <label>Campus Venue / Location</label>
-                  <input name="location" defaultValue="Main Campus Pavilion, Githunguri" placeholder="e.g. Main Science Complex or Sports Pavilion" />
+                  <input name="location" defaultValue="Gitombo 'B' Campus, Kiambu" placeholder="e.g. Main Science Complex or Sports Pavilion" />
                 </div>
                 <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                   <label>Event Description / Parent Notes</label>
@@ -1448,7 +1452,7 @@ export default async function Panel({ scope, edit }) {
                     Editable &ldquo;At a Glance&rdquo; Distinction Numbers (Homepage Metrics)
                   </h2>
                   <p style={{ color: '#666', fontSize: '14px', margin: '4px 0 0' }}>
-                    Update the 6 key distinction cards displayed in the &ldquo;Pleasant View at a Glance&rdquo; section on the landing page.
+                    Update the 6 key distinction cards displayed in the &ldquo;PAAV-Gitombo at a Glance&rdquo; section on the landing page.
                   </p>
                 </div>
               </div>
@@ -1743,7 +1747,7 @@ export default async function Panel({ scope, edit }) {
                 />
                 <div className="form-group">
                   <label>Or Paste Image URL</label>
-                  <input name="image_url" placeholder="e.g. /images/hero_science_lab.jpg" />
+                  <input name="image_url" placeholder="e.g. /images/campus/club-computer.png" />
                 </div>
                 <FormSubmitButton
                   label="+ Publish Picture to School Pictorial"
@@ -1858,7 +1862,7 @@ export default async function Panel({ scope, edit }) {
                 <div className="form-group">
                   <label>Apply Fees Link To:</label>
                   <select name="school_id" defaultValue={scope || (es ? es.id : 0)} style={{ padding: '10px', fontSize: '14px', width: '100%', borderRadius: '4px', border: '1px solid #ccc', fontWeight: 600 }}>
-                    <option value="0">Institution-Wide (All Pleasant View Schools)</option>
+                    <option value="0">Institution-Wide (All PAAV-Gitombo Community School)</option>
                     {list.map(s => (
                       <option key={s.id} value={s.id}>
                         {s.name} ({s.category || 'School'})
@@ -1905,7 +1909,7 @@ export default async function Panel({ scope, edit }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px', flexWrap: 'wrap', gap: '10px' }}>
               <h2 style={{ fontSize: '22px', margin: 0, color: 'var(--primary-navy)' }}>
                 <i className="fa-solid fa-pen-to-square" style={{ color: 'var(--gold-accent)', marginRight: '8px' }} />
-                Editing Details: {es ? `${es.name} (${es.category || 'School'})` : 'Main Group Institution (PLEASANT VIEW SCHOOLS)'}
+                Editing Details: {es ? `${es.name} (${es.category || 'School'})` : 'Main Group Institution (PAAV-GITOMBO COMMUNITY SCHOOL)'}
               </h2>
               {!scope && es && (
                 <Link href="?" style={{ color: 'var(--medium-blue)', fontWeight: 700 }}>
@@ -1928,7 +1932,7 @@ export default async function Panel({ scope, edit }) {
                   />
                   <div className="form-group">
                     <label>Or School Cover Photo URL</label>
-                    <input name="image_url" defaultValue={es.image || ''} placeholder="e.g. /images/girls_high_school3.webp" />
+                    <input name="image_url" defaultValue={es.image || ''} placeholder="e.g. /images/campus/founder-students.jpg" />
                   </div>
                 </>
               )}
@@ -1953,7 +1957,7 @@ export default async function Panel({ scope, edit }) {
                       defaultValue={vals[k]}
                       placeholder={
                         k === 'location'
-                          ? 'e.g. Githunguri, Komothai Subcounty, Kiambu County'
+                          ? "e.g. Gitombo 'B', Komothai, Kiambu County"
                           : k === 'maps_url'
                             ? 'https://maps.app.goo.gl/... (leave blank to auto-map from location)'
                             : k === 'fees_url'
@@ -1965,7 +1969,7 @@ export default async function Panel({ scope, edit }) {
                 </div>
               ))}
               <FormSubmitButton
-                label={`Save Changes to ${es ? es.name : 'PLEASANT VIEW SCHOOLS'}`}
+                label={`Save Changes to ${es ? es.name : 'PAAV-GITOMBO COMMUNITY SCHOOL'}`}
                 pendingLabel="Saving & Syncing Live..."
                 successLabel={`✓ ${es ? es.name : 'School'} Details Saved & Synced Live!`}
                 variant="gold"
@@ -1994,7 +1998,7 @@ export default async function Panel({ scope, edit }) {
                 <div key={m.id} style={{ border: '1px solid #dde2ec', borderRadius: '6px', padding: '18px', background: 'var(--soft-bg)', borderLeft: '4px solid var(--primary-navy)' }}>
                   <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
                     <img
-                      src={m.image || '/images/banner_3_a.webp'}
+                      src={m.image || '/images/campus/page-header-students.png'}
                       alt={m.name}
                       style={{ width: '64px', height: '64px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--gold-accent)' }}
                     />
@@ -2211,7 +2215,7 @@ export default async function Panel({ scope, edit }) {
                 </div>
                 <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                   <label>Key Inspirational Quote</label>
-                  <input name="quote" placeholder="e.g. Our aim is victory — transforming hearts, minds, bodies, and souls." />
+                  <input name="quote" placeholder="e.g. More than academics — transforming hearts, minds, bodies, and souls." />
                 </div>
                 <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                   <label>Full Message Body *</label>
@@ -2227,7 +2231,7 @@ export default async function Panel({ scope, edit }) {
                 />
                 <div className="form-group">
                   <label>Or Preset / Photo URL</label>
-                  <input name="image_url" placeholder="/images/banner_3_a.webp" defaultValue="/images/banner_3_a.webp" />
+                  <input name="image_url" placeholder="/images/campus/page-header-students.png" defaultValue="/images/campus/page-header-students.png" />
                 </div>
                 <FormSubmitButton
                   label="+ Publish Leadership Message"
@@ -2358,14 +2362,14 @@ export default async function Panel({ scope, edit }) {
                     {v.youtube_url && (v.youtube_url.startsWith('/img/') || /\.(mp4|webm|ogg|mov|m4v)(\?|$)/i.test(v.youtube_url)) ? (
                       <video
                         src={v.youtube_url}
-                        poster={v.thumbnail || '/images/hero_science_lab.jpg'}
+                        poster={v.thumbnail || '/images/campus/club-computer.png'}
                         controls
                         playsInline
                         preload="metadata"
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />
                     ) : (
-                      <img src={v.thumbnail || '/images/hero_science_lab.jpg'} alt={v.title} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85 }} />
+                      <img src={v.thumbnail || '/images/campus/club-computer.png'} alt={v.title} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85 }} />
                     )}
                     <span style={{ position: 'absolute', top: '10px', left: '10px', background: 'var(--gold-accent)', color: '#000', padding: '2px 8px', borderRadius: '3px', fontSize: '11px', fontWeight: 800, pointerEvents: 'none' }}>
                       {v.category || 'Video'}
@@ -2532,7 +2536,7 @@ export default async function Panel({ scope, edit }) {
                 />
                 <div className="form-group">
                   <label>Or Thumbnail URL</label>
-                  <input name="thumbnail_url" placeholder="/images/hero_science_lab.jpg" defaultValue="/images/hero_science_lab.jpg" />
+                  <input name="thumbnail_url" placeholder="/images/campus/club-computer.png" defaultValue="/images/campus/club-computer.png" />
                 </div>
                 <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                   <label>Video Description</label>
@@ -2886,14 +2890,14 @@ export default async function Panel({ scope, edit }) {
                 />
                 <div className="form-group">
                   <label>Or Pick Campus Preset Photo</label>
-                  <select name="imageUrl" defaultValue="/images/banner_1_a.webp">
-                    <option value="/images/banner_1_a.webp">Campus Main Administration (banner_1_a)</option>
-                    <option value="/images/banner_2_a.webp">Academic Quadrangle &amp; Classrooms (banner_2_a)</option>
-                    <option value="/images/banner_3_a.webp">Learners in Assembly (banner_3_a)</option>
-                    <option value="/images/hero_sports_field.jpg">Sports &amp; Athletics Grounds</option>
-                    <option value="/images/hero_science_lab.jpg">Science &amp; Robotics Laboratory</option>
-                    <option value="/images/hero_library_learning.jpg">Library &amp; Digital Study</option>
-                    <option value="/images/girls_high_school3.webp">Girls High School Campus Block</option>
+                  <select name="imageUrl" defaultValue="/images/campus/hero-prayer.jpg">
+                    <option value="/images/campus/hero-prayer.jpg">Campus Prayer Assembly</option>
+                    <option value="/images/campus/our-school-1.png">Main Campus Aerial View</option>
+                    <option value="/images/campus/page-header-students.png">Learners in Assembly</option>
+                    <option value="/images/campus/sports-exercise.jpg">Sports &amp; Athletics Grounds</option>
+                    <option value="/images/campus/club-computer.png">Science &amp; Robotics Laboratory</option>
+                    <option value="/images/campus/library-reading.jpg">Library &amp; Digital Study</option>
+                    <option value="/images/campus/founder-students.jpg">Girls High School Campus Block</option>
                   </select>
                 </div>
                 <div className="form-group">
@@ -3078,7 +3082,7 @@ export default async function Panel({ scope, edit }) {
                 />
                 <div className="form-group">
                   <label>Or Preset / Photo URL</label>
-                  <input name="image_url" placeholder="/images/banner_2_a.webp" defaultValue="/images/banner_2_a.webp" />
+                  <input name="image_url" placeholder="/images/campus/our-school-1.png" defaultValue="/images/campus/our-school-1.png" />
                 </div>
                 <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                   <label>Article Content / Story Body *</label>
@@ -3214,7 +3218,7 @@ export default async function Panel({ scope, edit }) {
                                 <a href={`tel:${cleanTel}`} style={{ fontWeight: 600 }}>{v.phone}</a>
                                 {waNum.length >= 11 && (
                                   <a
-                                    href={`https://wa.me/${waNum}?text=${encodeURIComponent(`Hello ${v.name}, this is Pleasant View Schools Admissions confirming your campus tour request for ${v.visit_date}.`)}`}
+                                    href={`https://wa.me/${waNum}?text=${encodeURIComponent(`Hello ${v.name}, this is PAAV-Gitombo Community School Admissions confirming your campus tour request for ${v.visit_date}.`)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     title="Confirm via WhatsApp"
@@ -3403,7 +3407,7 @@ export default async function Panel({ scope, edit }) {
                                 <a href={`tel:${cleanTel}`} style={{ fontWeight: 600 }}>{e.phone}</a>
                                 {waNum.length >= 11 && (
                                   <a
-                                    href={`https://wa.me/${waNum}?text=${encodeURIComponent(`Hello ${e.name}, thank you for contacting Pleasant View Schools Admissions regarding your inquiry.`)}`}
+                                    href={`https://wa.me/${waNum}?text=${encodeURIComponent(`Hello ${e.name}, thank you for contacting PAAV-Gitombo Community School Admissions regarding your inquiry.`)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     title="Reply via WhatsApp"
@@ -3416,7 +3420,7 @@ export default async function Panel({ scope, edit }) {
                             ) : '—'}
                             {e.email && (
                               <div style={{ fontSize: '12px', marginTop: '2px' }}>
-                                <a href={`mailto:${e.email}?subject=${encodeURIComponent('Re: Pleasant View Schools Admissions Enquiry')}`}>{e.email}</a>
+                                <a href={`mailto:${e.email}?subject=${encodeURIComponent('Re: PAAV-Gitombo Community School Admissions Enquiry')}`}>{e.email}</a>
                               </div>
                             )}
                           </td>
@@ -3490,10 +3494,10 @@ export default async function Panel({ scope, edit }) {
           <section id="webmail" className="admin-section-panel" style={{ marginBottom: '45px', background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '6px' }}>
             <h2 style={{ fontSize: '22px', margin: '0 0 10px', color: 'var(--primary-navy)' }}>
               <i className="fa-solid fa-envelope-open-text" style={{ color: 'var(--primary-red)', marginRight: '8px' }} />
-              Pleasant View Webmail Hub (Resend Inbound &amp; Outbound Console)
+              PAAV-Gitombo Webmail Hub (Resend Inbound &amp; Outbound Console)
             </h2>
             <p style={{ color: '#666', fontSize: '14px', marginBottom: '20px' }}>
-              Gmail-inspired webmail client for <code>@pleasantviewschools.co.ke</code> accounts. Receive admissions inquiries, review parent messages, and compose outbound transactional correspondence.
+              Gmail-inspired webmail client for <code>@paavgitomboschool.com</code> accounts. Receive admissions inquiries, review parent messages, and compose outbound transactional correspondence.
             </p>
 
             {/* EMBEDDED GMAIL-STYLE WEBMAIL CLIENT */}
@@ -3503,8 +3507,178 @@ export default async function Panel({ scope, edit }) {
                 commLogs={commLogs}
                 emailAccounts={emailAccountsList}
                 schools={list}
-                currentAdminEmail="admin@pleasantviewschools.co.ke"
+                currentAdminEmail="admin@paavgitomboschool.com"
               />
+            </div>
+
+            {/* INTEGRATIONS & CLOUD PLATFORM STATUS (TURSO, RESEND, AFRICA'S TALKING) */}
+            <div id="integrations" style={{ marginBottom: '35px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '15px', flexWrap: 'wrap', gap: '10px' }}>
+                <h3 style={{ fontSize: '20px', margin: 0, color: 'var(--primary-navy)' }}>
+                  <i className="fa-solid fa-cloud-arrow-up" style={{ color: 'var(--primary-red)', marginRight: '10px' }} />
+                  Cloud Integrations: Turso, Resend &amp; Africa&apos;s Talking
+                </h3>
+                <span style={{ fontSize: '12px', background: 'rgba(137,0,7,0.08)', color: 'var(--primary-red)', padding: '4px 10px', borderRadius: '20px', fontWeight: 700 }}>
+                  Live Gateway Telemetry
+                </span>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '18px', marginBottom: '25px' }}>
+                {/* 1. TURSO DATABASE */}
+                <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${dbStatus.isTurso ? '#10B981' : '#3B82F6'}`, borderRadius: '8px', padding: '20px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <i className="fa-solid fa-database" style={{ color: dbStatus.isTurso ? '#10B981' : '#3B82F6', fontSize: '18px' }} />
+                      <strong style={{ fontSize: '15px' }}>Turso / LibSQL</strong>
+                    </div>
+                    <span style={{
+                      background: dbStatus.isTurso ? '#ECFDF5' : '#EFF6FF',
+                      color: dbStatus.isTurso ? '#065F46' : '#1E40AF',
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      padding: '2px 8px',
+                      borderRadius: '12px',
+                      textTransform: 'uppercase'
+                    }}>
+                      {dbStatus.isTurso ? 'Turso Cloud' : 'LibSQL Local'}
+                    </span>
+                  </div>
+                  <p style={{ fontSize: '12.5px', color: '#64748B', margin: '0 0 10px 0', lineHeight: 1.5 }}>
+                    {dbStatus.isTurso
+                      ? 'Connected to Turso distributed edge LibSQL database with automatic cloud replication.'
+                      : 'Running on local LibSQL engine. To connect to Turso Cloud, set TURSO_URL and TURSO_TOKEN.'}
+                  </p>
+                  <div style={{ fontSize: '11.5px', color: '#475569', background: '#F8FAFC', padding: '8px', borderRadius: '4px', fontFamily: 'monospace' }}>
+                    Endpoint: {dbStatus.urlMasked}
+                  </div>
+                </div>
+
+                {/* 2. RESEND EMAIL */}
+                <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${resendCreds?.apiKey ? '#10B981' : '#F59E0B'}`, borderRadius: '8px', padding: '20px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <i className="fa-solid fa-envelope-circle-check" style={{ color: resendCreds?.apiKey ? '#10B981' : '#F59E0B', fontSize: '18px' }} />
+                      <strong style={{ fontSize: '15px' }}>Resend Gateway</strong>
+                    </div>
+                    <span style={{
+                      background: resendCreds?.apiKey ? '#ECFDF5' : '#FEF3C7',
+                      color: resendCreds?.apiKey ? '#065F46' : '#92400E',
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      padding: '2px 8px',
+                      borderRadius: '12px',
+                      textTransform: 'uppercase'
+                    }}>
+                      {resendCreds?.apiKey ? 'Ready' : 'Pending Key'}
+                    </span>
+                  </div>
+                  <p style={{ fontSize: '12.5px', color: '#64748B', margin: '0 0 10px 0', lineHeight: 1.5 }}>
+                    Transactional email delivery for visit bookings, admission inquiries, and guardian alerts.
+                  </p>
+                  <div style={{ fontSize: '11.5px', color: '#475569', background: '#F8FAFC', padding: '8px', borderRadius: '4px' }}>
+                    Source: <strong>{resendCreds?.apiKeySource || 'Not Configured'}</strong> &bull; From: <code>{resendCreds?.customFromSetting || 'info@paavgitomboschool.com'}</code>
+                  </div>
+                </div>
+
+                {/* 3. AFRICA'S TALKING */}
+                <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${telecomCreds?.apiKey ? '#10B981' : '#F59E0B'}`, borderRadius: '8px', padding: '20px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <i className="fa-solid fa-sim-card" style={{ color: telecomCreds?.apiKey ? '#10B981' : '#F59E0B', fontSize: '18px' }} />
+                      <strong style={{ fontSize: '15px' }}>Africa&apos;s Talking</strong>
+                    </div>
+                    <span style={{
+                      background: telecomCreds?.apiKey ? '#ECFDF5' : '#FEF3C7',
+                      color: telecomCreds?.apiKey ? '#065F46' : '#92400E',
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      padding: '2px 8px',
+                      borderRadius: '12px',
+                      textTransform: 'uppercase'
+                    }}>
+                      {telecomCreds?.apiKey ? 'Active' : 'Pending Key'}
+                    </span>
+                  </div>
+                  <p style={{ fontSize: '12.5px', color: '#64748B', margin: '0 0 10px 0', lineHeight: 1.5 }}>
+                    High-throughput telecom SMS gateway for real-time mobile parent notifications across Kenya.
+                  </p>
+                  <div style={{ fontSize: '11.5px', color: '#475569', background: '#F8FAFC', padding: '8px', borderRadius: '4px' }}>
+                    User: <strong>{telecomCreds?.username || 'sandbox'}</strong> &bull; Sender: <code>{telecomCreds?.senderId || 'PAAV'}</code>
+                  </div>
+                </div>
+              </div>
+
+              {/* SOCIAL MEDIA & OUTREACH LINKS EDITOR */}
+              <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '24px', marginBottom: '25px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '15px', flexWrap: 'wrap', gap: '8px' }}>
+                  <h4 style={{ margin: 0, fontSize: '16px', color: 'var(--dark-grey)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <i className="fa-solid fa-share-nodes" style={{ color: 'var(--primary-red)' }} />
+                    Social Media &amp; Community Outreach Links
+                  </h4>
+                  <span style={{ fontSize: '12px', color: '#64748B' }}>Displayed in header, mobile navigation, and website footer</span>
+                </div>
+
+                <form action="/api/admin/action?action=saveSocialMediaLinks" method="POST" data-admin-action="saveSocialMediaLinks" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
+                  <div className="form-group">
+                    <label><i className="fa-brands fa-facebook" style={{ color: '#1877F2', marginRight: '6px' }} /> Facebook Page URL</label>
+                    <input name="social_facebook" defaultValue={settings.social_facebook || ''} placeholder="https://www.facebook.com/PAAVGitombo" />
+                  </div>
+
+                  <div className="form-group">
+                    <label><i className="fa-brands fa-instagram" style={{ color: '#E4405F', marginRight: '6px' }} /> Instagram Profile URL</label>
+                    <input name="social_instagram" defaultValue={settings.social_instagram || ''} placeholder="https://www.instagram.com/paavgitombo/" />
+                  </div>
+
+                  <div className="form-group">
+                    <label><i className="fa-brands fa-youtube" style={{ color: '#CD201F', marginRight: '6px' }} /> YouTube Channel / Video URL</label>
+                    <input name="social_youtube" defaultValue={settings.social_youtube || ''} placeholder="https://www.youtube.com/watch?v=..." />
+                  </div>
+
+                  <div className="form-group">
+                    <label><i className="fa-brands fa-whatsapp" style={{ color: '#25D366', marginRight: '6px' }} /> Official WhatsApp Phone</label>
+                    <input name="whatsapp_phone" defaultValue={settings.whatsapp_phone || '254758922915'} placeholder="254758922915" />
+                  </div>
+
+                  <div className="form-group">
+                    <label><i className="fa-brands fa-whatsapp" style={{ color: '#25D366', marginRight: '6px' }} /> WhatsApp Chat Direct Link</label>
+                    <input name="whatsapp_url" defaultValue={settings.whatsapp_url || ''} placeholder="https://wa.me/254758922915?text=..." />
+                  </div>
+
+                  <div className="form-group">
+                    <label><i className="fa-brands fa-x-twitter" style={{ color: '#000000', marginRight: '6px' }} /> X (Twitter) Profile URL</label>
+                    <input name="social_twitter" defaultValue={settings.social_twitter || ''} placeholder="https://twitter.com/paavgitombo" />
+                  </div>
+
+                  <div className="form-group">
+                    <label><i className="fa-brands fa-linkedin" style={{ color: '#0A66C2', marginRight: '6px' }} /> LinkedIn Page URL</label>
+                    <input name="social_linkedin" defaultValue={settings.social_linkedin || ''} placeholder="https://linkedin.com/company/paav-gitombo" />
+                  </div>
+
+                  <div className="form-group">
+                    <label><i className="fa-brands fa-tiktok" style={{ color: '#000000', marginRight: '6px' }} /> TikTok Profile URL</label>
+                    <input name="social_tiktok" defaultValue={settings.social_tiktok || ''} placeholder="https://tiktok.com/@paavgitombo" />
+                  </div>
+
+                  <div className="form-group">
+                    <label><i className="fa-solid fa-handshake" style={{ color: 'var(--primary-red)', marginRight: '6px' }} /> Hope Gitombo Partner Website</label>
+                    <input name="partner_url" defaultValue={settings.partner_url || 'https://www.hopegitombo.org/'} placeholder="https://www.hopegitombo.org/" />
+                  </div>
+
+                  <div className="form-group">
+                    <label><i className="fa-solid fa-hand-holding-dollar" style={{ color: 'var(--gold-accent)', marginRight: '6px' }} /> ColoradoGives US Donation URL</label>
+                    <input name="donate_international_url" defaultValue={settings.donate_international_url || 'https://www.coloradogives.org/donate/Paav-gitombo'} placeholder="https://www.coloradogives.org/donate/Paav-gitombo" />
+                  </div>
+
+                  <div style={{ gridColumn: '1 / -1', marginTop: '6px' }}>
+                    <FormSubmitButton
+                      label="Save Social Media &amp; Outreach Links"
+                      pendingLabel="Saving Links..."
+                      successLabel="✓ Social Media Links Saved &amp; Updated Live!"
+                      variant="gold"
+                    />
+                  </div>
+                </form>
+              </div>
             </div>
 
             <div id="inbound">
@@ -3540,7 +3714,7 @@ export default async function Panel({ scope, edit }) {
                 <h4 style={{ marginBottom: '8px' }}>Resend Email Gateway</h4>
                 <p style={{ fontSize: '13px', color: '#666', marginBottom: '10px' }}>Verify outbound transactional email delivery.</p>
                 <form action="/api/admin/action?action=testResend" method="POST" data-admin-action="testResend" style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                  <input name="email" type="email" defaultValue="info@pleasantviewschools.co.ke" style={{ padding: '8px', fontSize: '13px', flex: 1 }} required />
+                  <input name="email" type="email" defaultValue="info@paavgitomboschool.com" style={{ padding: '8px', fontSize: '13px', flex: 1 }} required />
                   <InlineActionButton
                     label="Send Test"
                     pendingLabel="Sending..."
@@ -3558,7 +3732,7 @@ export default async function Panel({ scope, edit }) {
                 at_api_key: telecomCreds?.apiKey || vals.at_api_key || '',
                 at_username: telecomCreds?.username || vals.at_username || '',
                 at_sender_id: telecomCreds?.senderId || vals.at_sender_id || '',
-                admin_sms_phone: vals.admin_sms_phone || '+254 711 689 913'
+                admin_sms_phone: vals.admin_sms_phone || '+254 758 922 915'
               }}
               hasEnvAtKey={telecomCreds?.apiKeySource === 'environment'}
               hasEnvAtUser={telecomCreds?.usernameSource === 'environment'}

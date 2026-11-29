@@ -21,8 +21,8 @@ export async function GET(req) {
     service: 'Resend Email Service',
     status: isConfigured ? 'configured' : 'missing_api_key',
     configured: isConfigured,
-    from: process.env.MAIL_FROM || 'Pleasant View Schools <info@pleasantviewschools.co.ke>',
-    defaultTo: process.env.SCHOOL_EMAIL || 'info@pleasantviewschools.co.ke',
+    from: process.env.MAIL_FROM || 'PAAV-Gitombo Community School <info@paavgitomboschool.com>',
+    defaultTo: process.env.SCHOOL_EMAIL || 'info@paavgitomboschool.com',
     inboundEmailCount: countRow ? Number(countRow.c) : 0,
     timestamp: new Date().toISOString()
   });
@@ -48,7 +48,7 @@ export async function POST(req) {
     ) {
       const sender = typeof body.from === 'object' ? (body.from.email || JSON.stringify(body.from)) : String(body.from || '');
       const senderName = body.name || (typeof body.from === 'object' ? body.from.name : '') || sender.split('@')[0];
-      const recipient = body.to || body.recipient || process.env.SCHOOL_EMAIL || 'info@pleasantviewschools.co.ke';
+      const recipient = body.to || body.recipient || process.env.SCHOOL_EMAIL || 'info@paavgitomboschool.com';
       const subject = body.subject || 'Inbound Inquiry';
       const text = body.text || body.body || '';
       const html = body.html || '';
@@ -103,8 +103,8 @@ export async function POST(req) {
 
     const result = await sendEmail({
       to: to || process.env.SCHOOL_EMAIL,
-      subject: subject || 'Pleasant View Schools Test Email',
-      text: text || `Hello ${name || 'Parent'}, this is a verified email from Pleasant View Schools via Resend.`,
+      subject: subject || 'PAAV-Gitombo Community School Test Email',
+      text: text || `Hello ${name || 'Parent'}, this is a verified email from PAAV-Gitombo Community School via Resend.`,
       html: html || undefined,
       name
     });

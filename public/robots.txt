@@ -6,4 +6,4 @@ Disallow: /staff-portal
 Disallow: /p/
 Disallow: /api/
 
-Sitemap: https://pleasantviewschools.co.ke/sitemap.xml
+Sitemap: https://paavgitomboschool.com/sitemap.xml

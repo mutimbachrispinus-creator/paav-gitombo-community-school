@@ -15,7 +15,7 @@ export default async function Post({ params }) {
   if (!p) notFound();
 
   return (
-    <Page title={p.title} subtitle={p.category || 'CAMPUS NEWS'} image={p.image || '/images/banner_2_a.webp'}>
+    <Page title={p.title} subtitle={p.category || 'CAMPUS NEWS'} image={p.image || '/images/campus/our-school-1.png'}>
       <div style={{ maxWidth: '850px', margin: '0 auto' }}>
         <p style={{ fontSize: '14px', color: '#888', marginBottom: '25px', display: 'flex', alignItems: 'center', gap: '8px' }}>
           <i className="fa-regular fa-calendar" /> Published: {p.created ? p.created.slice(0, 10) : '2026-11-01'}

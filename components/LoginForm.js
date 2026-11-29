@@ -153,8 +153,8 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
               justifyContent: 'center'
             }}>
               <img
-                src="/images/pvs_crest.png?v=20261107b"
-                alt="Pleasant View Schools Official Crest"
+                src="/images/paav_crest.svg"
+                alt="PAAV-Gitombo Community School Official Crest"
                 style={{
                   width: '100%',
                   height: '100%',
@@ -171,7 +171,7 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
               margin: '0 0 4px',
               fontWeight: 800
             }}>
-              PLEASANT VIEW SCHOOLS
+              PAAV-GITOMBO COMMUNITY SCHOOL
             </h1>
             <p style={{
               color: 'rgba(255,255,255,0.75)',
@@ -303,7 +303,7 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
                       type="text"
                       value={loginUsername}
                       onChange={(e) => setLoginUsername(e.target.value)}
-                      placeholder="e.g. admin or senior@pleasantviewschools.co.ke"
+                      placeholder="e.g. admin or senior@paavgitomboschool.com"
                       autoComplete="off"
                       data-lpignore="true"
                       data-1p-ignore="true"
@@ -433,7 +433,7 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
                 marginBottom: '18px'
               }}>
                 <i className="fa-solid fa-shield-halved" style={{ color: '#8B1E2D', marginRight: '6px' }} />
-                <strong>Institutional Security Protocol:</strong> One-Time Passwords (OTP) are dispatched directly to verified emails or phone numbers already registered in the Pleasant View portal database. Codes are never displayed in the browser.
+                <strong>Institutional Security Protocol:</strong> One-Time Passwords (OTP) are dispatched directly to verified emails or phone numbers already registered in the PAAV-Gitombo portal database. Codes are never displayed in the browser.
               </div>
 
               {otpStatus && (

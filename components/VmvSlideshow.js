@@ -9,22 +9,22 @@ export default function VmvSlideshow({ vision, mission, values, motto }) {
       label: 'Vision',
       heading: 'Our Vision',
       sub: 'OUR GUIDING PRINCIPLE',
-      text: vision || 'Develop and fully exploit the academic potential of learners.',
-      image: '/images/banner_4_a.webp'
+      text: vision || 'To have future godly and educated leaders guaranteeing healthy families that positively impact the Gitombo community.',
+      image: '/images/campus/hero-whole-school.jpg'
     },
     {
       label: 'Mission',
       heading: 'Our Mission',
-      sub: 'TRANSFORMING TOMORROW',
-      text: mission || 'Equip learners with relevant skills and attitudes that will enable them face future challenges.',
-      image: '/images/gallery_10.webp'
+      sub: 'ADOPT, EMPOWER & TRANSFORM',
+      text: mission || 'Bringing Hope and Opportunity to the children of Gitombo and surrounding areas through Christ-centered education and transformational ministries.',
+      image: '/images/campus/founder-wanjiru-class.jpg'
     },
     {
       label: 'Core Values',
       heading: 'Our Core Values',
-      sub: 'CHARACTER & EXCELLENCE',
-      text: `${values || 'Respect, Integrity, Empathy, Excellence, Accountability, Co-operation, Critical thinking, Appreciation.'} — “${motto || 'Our Aim is Victory'}”`,
-      image: '/images/gallery_8.webp'
+      sub: 'BUILDING CHARACTER • TRANSFORMING LIVES',
+      text: `${values || 'Christ-Centered Faith, Building Character, Transforming Lives, Integrity, Stewardship, Diligence, Compassion.'} — “${motto || 'More Than Academics'}”`,
+      image: '/images/campus/hero-prayer.jpg'
     }
   ];
 

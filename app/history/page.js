@@ -3,8 +3,8 @@ import Page from '@/components/Page';
 import { getYearsOfExistence } from '@/lib/db';
 
 export const metadata = {
-  title: 'Our 28-Year History & Heritage | Pleasant View Schools',
-  description: 'The story and heritage of Pleasant View Schools from its founding in 1998 to 28 years of academic excellence and Christian leadership in Githunguri, Kiambu County.'
+  title: 'Our Faith Journey & Heritage | PAAV-Gitombo Community School',
+  description: 'The story and heritage of PAAV-Gitombo Community School: from a 2003 vision and 2014 opening with 3 children to a flourishing school of 230+ learners in Gitombo, Kiambu County.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -14,58 +14,63 @@ export default async function HistoryPage() {
 
   const milestones = [
     {
-      year: '1998',
-      title: 'Founding & First Steps in Githunguri',
-      desc: 'Pleasant View was founded as a visionary primary school in Githunguri, Komothai Subcounty, Kiambu County. Driven by deep Christian faith and a conviction that quality education should transform character as well as intellect, the school began with a dedicated faculty and eager pupils.'
+      year: '2003',
+      title: 'The Vision Born in the Hills of Gitombo',
+      desc: 'While studying at Denver Seminary, founder Wanjiru "Wanji" Mukunga walked through her family\'s ancestral land in Gitombo and felt a profound calling to establish a Christ-centred educational sanctuary for children in rural Kiambu County.'
     },
     {
-      year: '2004',
-      title: 'Pastoral Boarding & Campus Expansion',
-      desc: 'To accommodate learners travelling from across Kiambu, Nairobi, and Central Kenya, Pleasant View introduced family-style boarding from Grade 4 upwards. Modern dormitories, dedicated houseparents, and evening prep routines established a strong tradition of pastoral care.'
-    },
-    {
-      year: '2010',
-      title: 'Transport Fleet & Modern Science Facilities',
-      desc: 'The school launched its dedicated yellow school bus transport network to serve day scholars across Githunguri, Ruiru, and Kiambu environs. Construction began on specialized science laboratories to provide practical experimental training.'
+      year: '2014',
+      title: 'Opening Day with Three Pioneer Learners',
+      desc: 'PAAV-Gitombo officially opened its gates with just three children in a modest wooden and mabati classroom, taught by pioneer teacher Margaret. Driven by deep Christian faith and community love, parents quickly witnessed the transformative care.'
     },
     {
       year: '2016',
-      title: 'Establishment of Pleasant View Senior School',
-      desc: 'Responding to the earnest, persistent appeals of parents whose primary pupils had excelled and desired continuous Christian high school education, Pleasant View Senior School was officially established with dedicated high school facilities.'
+      title: 'Community Building & The Pillars Program',
+      desc: 'With support from builder Njoroge and community members, permanent classrooms were erected. PAAV launched the Pillars Mentorship Program and established Baraka, Imani, and Soma Houses to nurture character and Christian brotherhood.'
     },
     {
-      year: '2020',
-      title: 'Historic Maiden B+ Senior School KCSE Mean Grade',
-      desc: 'The maiden Senior School graduating cohort made institutional history by achieving an extraordinary B+ mean grade in national examinations, securing direct degree placements in prestigious Kenyan and international universities.'
+      year: '2018',
+      title: 'Academic Excellence under Samuel Kivwalu',
+      desc: 'Samuel Kivwalu joined as Headteacher, elevating academic standards, establishing continuous teacher development, and laying the groundwork for exemplary performance in national assessments.'
+    },
+    {
+      year: '2021',
+      title: 'YWAD, Uniforms Craft & Community Impact',
+      desc: 'Community grandmothers Rachel and Miriam established the in-house uniform production centre. PAAV expanded Youth With A Destiny (YWAD), providing life skills, spiritual discipleship, and secondary transition guidance.'
     },
     {
       year: '2023',
-      title: 'Junior Secondary (JSS) & High-Tech STEM Launch',
-      desc: 'Pleasant View spearheaded the national Competency Based Education (CBE) transition, unveiling dedicated Junior Secondary School (JSS) facilities, modern Integrated Science wet labs, and a Digital Robotics hub.'
+      title: 'Junior Secondary (JSS) & Operational Growth',
+      desc: 'PAAV seamlessly implemented the Competency Based Education (CBE) transition, launching Junior Secondary School with Pre-Technical, Agriculture, and Integrated Science practical studies. James Macharia joined as Operations Manager and Jescah Chiteri as Executive PA.'
     },
     {
-      year: '2026',
-      title: `${years} Years of Academic Eminence`,
-      desc: `Celebrating ${years} years of existence, Pleasant View stands as a distinguished four-tier educational institution (Early Years, Primary, JSS, and Senior School) serving 600 boarding scholars and 450 day scholars across our 4 divisions (1,050 total enrolled scholars) with unyielding commitment to victory.`
+      year: '2024',
+      title: 'PAAV@10: A Decade of God\'s Faithfulness',
+      desc: 'The school celebrated 10 glorious years of service with 230+ learners, 20+ dedicated educators, 25+ fully sponsored scholars, and published the historic PAAV@10 commemorative report.'
+    },
+    {
+      year: '2025–2026',
+      title: 'Pioneer Grade 9 & Senior School Campaign',
+      desc: 'PAAV reaches full Junior Secondary completion with our Grade 9 cohort, while actively building the PAAV Senior School to provide continuous high school education right here in Gitombo.'
     }
   ];
 
   return (
     <Page
-      title="Our 28-Year History & Heritage"
-      subtitle="FOUNDED 1998 &bull; OUR AIM IS VICTORY"
-      image="/images/banner_3_a.webp"
+      title="Our Faith Journey &amp; Heritage"
+      subtitle="ENVISIONED 2003 &bull; FOUNDED 2014 &bull; MORE THAN ACADEMICS"
+      image="/images/campus/page-header-students.png"
     >
       <div style={{ width: '100%', padding: '0 0 60px' }}>
         {/* INTRODUCTORY SECTION */}
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 40px auto' }}>
-          <span className="lead-badge">A PROUD LEGACY</span>
+          <span className="lead-badge">A DECADE OF TRANSFORMATION</span>
           <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 44px)', margin: '8px 0 14px' }}>
-            Built on Faith, Vision &amp; Academic Distinction
+            Built on Faith, Community Love &amp; Academic Eminence
           </h2>
           <div className="gold-divider" style={{ margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '17px', color: '#4b5563', lineHeight: 1.8 }}>
-            Since 1998, Pleasant View Schools has evolved from humble beginnings into one of the most respected private educational groups in Kenya. Here is the remarkable journey of how our aim has continually been victory.
+            From three pioneer pupils in a humble classroom to over 230 learners thriving across ECDE, Primary, and Junior Secondary education, PAAV-Gitombo Community School is a living testament to what God can do through prayer, partnership, and dedicated community leadership.
           </p>
         </div>
 
@@ -99,10 +104,10 @@ export default async function HistoryPage() {
               OUR FOUNDING MOTTO
             </span>
             <h4 style={{ fontSize: '20px', color: 'var(--dark-grey)', margin: '6px 0 10px' }}>
-              &ldquo;Our Aim is Victory&rdquo;
+              &ldquo;More Than Academics&rdquo;
             </h4>
             <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.6, margin: 0 }}>
-              Chosen in 1998, our motto encapsulates our belief that every child is called to overcome adversity and achieve victory in their character, mind, body, and soul.
+              Chosen at our founding, our motto encapsulates our belief that education must transform the whole person — nurturing character, intellect, physical health, and spiritual resilience.
             </p>
           </div>
 
@@ -111,33 +116,41 @@ export default async function HistoryPage() {
               GEOGRAPHIC SANCTUARY
             </span>
             <h4 style={{ fontSize: '20px', color: 'var(--dark-grey)', margin: '6px 0 10px' }}>
-              Githunguri, Kiambu County
+              Gitombo &apos;B&apos;, Kiambu County
             </h4>
             <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.6, margin: 0 }}>
-              Surrounded by lush green tea farms and refreshing mountain air, our campus provides an environment free of metropolitan distractions where young minds can focus on deep learning.
+              Surrounded by lush green tea plantations and refreshing highland air, our campus provides a peaceful environment ~40km from Nairobi where young minds can focus on deep learning.
             </p>
           </div>
 
           <div>
             <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--primary-red)', textTransform: 'uppercase', letterSpacing: '1px' }}>
-              THE FUTURE
+              READ OUR STORY
             </span>
             <h4 style={{ fontSize: '20px', color: 'var(--dark-grey)', margin: '6px 0 10px' }}>
-              KSSEA &amp; Innovation
+              PAAV@10 Commemorative PDF
             </h4>
-            <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.6, margin: 0 }}>
-              As Kenya transitions into KSSEA, Pleasant View continues to pioneer cutting-edge STEM and digital robotics education, training future doctors, engineers, entrepreneurs, and global leaders.
+            <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.6, marginBottom: '12px' }}>
+              Explore the full 24-page archival report celebrating ten great years of God&apos;s faithfulness, learner testimonies, and teacher profiles.
             </p>
+            <a
+              href="/docs/PAAV-10-GREAT-YEARS-Gitombo.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--primary-red)', fontWeight: 700, fontSize: '13px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+              <i className="fa-solid fa-file-pdf" /> Download PAAV@10 Report &rarr;
+            </a>
           </div>
         </div>
 
-        {/* CTA */}
-        <div style={{ textAlign: 'center', marginTop: '30px' }}>
-          <Link href="/about" className="button button-tertiary" style={{ marginRight: '14px' }}>
-            About Our Mission &rarr;
+        {/* CTA TO VISIT OR DONATE */}
+        <div style={{ textAlign: 'center', marginTop: '40px' }}>
+          <Link href="/donate" className="btn-primary" style={{ marginRight: '15px' }}>
+            <i className="fa-solid fa-hand-holding-heart" style={{ marginRight: '8px' }} /> Support Our Senior School Campaign
           </Link>
-          <Link href="/admissions#visit" className="button button-gold">
-            Book a Campus Tour
+          <Link href="/contact" className="btn-secondary">
+            <i className="fa-solid fa-calendar-check" style={{ marginRight: '8px' }} /> Plan a Campus Visit
           </Link>
         </div>
       </div>

@@ -12,9 +12,9 @@ export default function TelecomGatewayTester({
   const [atUser, setAtUser] = useState(initialSettings.at_username || '');
   const [atKey, setAtKey] = useState(initialSettings.at_api_key || '');
   const [atSender, setAtSender] = useState(initialSettings.at_sender_id || '');
-  const [adminPhone, setAdminPhone] = useState(initialSettings.admin_sms_phone || '+254 711 689 913');
+  const [adminPhone, setAdminPhone] = useState(initialSettings.admin_sms_phone || '+254 758 922 915');
 
-  const [testPhone, setTestPhone] = useState(initialSettings.admin_sms_phone || '+254711689913');
+  const [testPhone, setTestPhone] = useState(initialSettings.admin_sms_phone || '+254 758 922 915');
   const [testStatus, setTestStatus] = useState(null);
   const [isTestPending, startTestTransition] = useTransition();
 
@@ -161,7 +161,7 @@ export default function TelecomGatewayTester({
               Your API key is active. However, unlike standard single-token APIs, Africa&apos;s Talking API keys are strictly tied to a specific account username. Mobile telecom carriers in Kenya require <strong>both</strong> the API Key and your Account Username:
             </p>
             <ul style={{ margin: '6px 0 6px 18px', padding: 0, fontSize: '12.5px', color: '#1e3a8a' }}>
-              <li><strong>Where to find it:</strong> Look at the very top-right corner of your <a href="https://account.africastalking.com" target="_blank" rel="noreferrer" style={{ textDecoration: 'underline', fontWeight: 700, color: '#1d4ed8' }}>Africa&apos;s Talking Console</a>. It is your account or app name (e.g. <code>pleasantviewschools</code>, or your login username, or <code>sandbox</code> for testing).</li>
+              <li><strong>Where to find it:</strong> Look at the very top-right corner of your <a href="https://account.africastalking.com" target="_blank" rel="noreferrer" style={{ textDecoration: 'underline', fontWeight: 700, color: '#1d4ed8' }}>Africa&apos;s Talking Console</a>. It is your account or app name (e.g. <code>paavgitombo</code>, or your login username, or <code>sandbox</code> for testing).</li>
               <li><strong>Instant Live Activation:</strong> Enter it into the <em>Africa&apos;s Talking Username</em> field below and click <strong>Save Telecom Credentials</strong>. It activates immediately with zero build wait time.</li>
             </ul>
           </div>
@@ -202,7 +202,7 @@ export default function TelecomGatewayTester({
             name="at_username"
             value={atUser}
             onChange={(e) => setAtUser(e.target.value)}
-            placeholder={hasEnvAtUser ? 'Configured via Environment' : (dbHasAtUser ? atUser : 'e.g. pleasantviewschools or your username')}
+            placeholder={hasEnvAtUser ? 'Configured via Environment' : (dbHasAtUser ? atUser : 'e.g. paavgitombo or your username')}
             required
             style={{ width: '100%', padding: '9px 12px', fontSize: '13px', border: '1px solid #cbd5e1', borderRadius: '4px', boxSizing: 'border-box' }}
           />
@@ -252,7 +252,7 @@ export default function TelecomGatewayTester({
             name="admin_sms_phone"
             value={adminPhone}
             onChange={(e) => setAdminPhone(e.target.value)}
-            placeholder="+254711689913, +254722000000"
+            placeholder="+254 758 922 915, +254722000000"
             required
             style={{ width: '100%', padding: '9px 12px', fontSize: '13px', border: '1px solid #cbd5e1', borderRadius: '4px', boxSizing: 'border-box' }}
           />
@@ -318,7 +318,7 @@ export default function TelecomGatewayTester({
             type="tel"
             value={testPhone}
             onChange={(e) => setTestPhone(e.target.value)}
-            placeholder="+254711689913"
+            placeholder="+254 758 922 915"
             required
             style={{ padding: '8px 12px', fontSize: '13px', border: '1px solid #cbd5e1', borderRadius: '4px', width: '220px' }}
           />

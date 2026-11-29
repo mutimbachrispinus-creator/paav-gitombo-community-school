@@ -3,8 +3,8 @@ import Page from '@/components/Page';
 import { S, getYearsOfExistence } from '@/lib/db';
 
 export const metadata = {
-  title: 'Campus Facilities & Grounds | Pleasant View Schools',
-  description: 'Explore the modern learning facilities, integrated science laboratories, digital library, sports grounds, boarding houses, and safe transport fleet at Pleasant View Schools in Githunguri, Kiambu County.'
+  title: 'Campus Facilities & Grounds | PAAV-Gitombo Community School',
+  description: 'Explore the modern learning facilities, integrated science laboratories, digital library, sports grounds, boarding houses, and safe transport fleet at PAAV-Gitombo Community School in Gitombo, Kiambu County.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -12,14 +12,14 @@ export const dynamic = 'force-dynamic';
 export default async function FacilitiesPage() {
   const years = getYearsOfExistence();
   const st = await S();
-  const mapsUrl = st.maps_url || 'https://maps.app.goo.gl/iBXf1M86VKxqAEft5';
+  const mapsUrl = st.maps_url || 'https://www.google.com/maps/search/?api=1&query=PAAV-Gitombo+community+school,+XR69%2BP2H,+Gitombo,+Kiambu+County';
 
   const facilities = [
     {
       id: 'laboratories',
       title: 'Modern Science & Digital Robotics Hub',
       tag: 'STEM & INNOVATION',
-      image: '/images/hero_science_lab.jpg',
+      image: '/images/campus/club-computer.png',
       desc: 'State-of-the-art physics, chemistry, biology, and pre-technical laboratories equipped with modern apparatus, digital microscopes, projector stations, and safety systems for interactive STEM inquiry.',
       features: [
         'Dedicated chemistry & biology wet benches',
@@ -32,7 +32,7 @@ export default async function FacilitiesPage() {
       id: 'library',
       title: 'Digital Resource Centre & Library',
       tag: 'RESEARCH & KNOWLEDGE',
-      image: '/images/hero_library_learning.jpg',
+      image: '/images/campus/library-reading.jpg',
       desc: 'An inspiring, quiet intellectual sanctuary stocked with thousands of contemporary curriculum textbooks, literary classics, research journals, and high-speed internet computer terminals.',
       features: [
         'Extensive CBE curriculum and reference collections',
@@ -45,8 +45,8 @@ export default async function FacilitiesPage() {
       id: 'sports',
       title: 'Athletics, Football & Highland Pitches',
       tag: 'SPORTS & PHYSICAL HEALTH',
-      image: '/images/hero_sports_field.jpg',
-      desc: 'Expansive, manicured green sports grounds set against the scenic Githunguri highlands, featuring full-size football pitches, athletics running tracks, volleyball courts, and recreational play fields.',
+      image: '/images/campus/sports-exercise.jpg',
+      desc: 'Expansive, manicured green sports grounds set against the scenic Gitombo highlands, featuring full-size football pitches, athletics running tracks, volleyball courts, and recreational play fields.',
       features: [
         'Championship football and rugby pitch',
         'Inter-house athletics track & cross-country trails',
@@ -58,7 +58,7 @@ export default async function FacilitiesPage() {
       id: 'boarding',
       title: 'Pastoral Boarding Dormitories',
       tag: 'RESIDENTIAL COMMUNITY',
-      image: '/images/gallery_2.webp',
+      image: '/images/campus/club-agriculture.jpg',
       desc: 'Spacious, well-ventilated, secure hostels for boys and girls from Grade 4 upwards, providing a loving home-away-from-home under the round-the-clock guidance of resident houseparents.',
       features: [
         'Individual comfortable beds and secure storage lockers',
@@ -71,8 +71,8 @@ export default async function FacilitiesPage() {
       id: 'transport',
       title: 'Safe Monitored Transport Fleet',
       tag: 'SAFE COMMUTE',
-      image: '/images/gallery_7.webp',
-      desc: 'A comprehensive fleet of yellow school buses and vans serving Githunguri, Komothai, Ruiru, Kiambu Town, and surrounding environs, providing punctual, safe door-to-door and zonal transit.',
+      image: '/images/campus/club-music.png',
+      desc: 'A comprehensive fleet of yellow school buses and vans serving Gitombo, Komothai, Ruiru, Kiambu Town, and surrounding environs, providing punctual, safe door-to-door and zonal transit.',
       features: [
         'Vetted, professionally licensed school drivers',
         'Trained bus wardens on every single route',
@@ -84,7 +84,7 @@ export default async function FacilitiesPage() {
       id: 'dining',
       title: 'Modern Dining Hall & Nutrition',
       tag: 'NUTRITION & FELLOWSHIP',
-      image: '/images/primary_school_1.webp',
+      image: '/images/campus/our-school-2.png',
       desc: 'A pristine dining complex serving 4 wholesome, nutritionally balanced meals daily prepared from fresh local highland produce under stringent hygiene and public health standards.',
       features: [
         'Balanced diet formulated by adolescent nutritionists',
@@ -99,7 +99,7 @@ export default async function FacilitiesPage() {
     <Page
       title="Campus Facilities & Grounds"
       subtitle="A WORLD-CLASS LEARNING ENVIRONMENT"
-      image="/images/hero_science_lab.jpg"
+      image="/images/campus/club-computer.png"
     >
       <div style={{ width: '100%', padding: '0 0 60px' }}>
         {/* INTRODUCTORY SECTION */}
@@ -110,7 +110,7 @@ export default async function FacilitiesPage() {
           </h2>
           <div className="gold-divider" style={{ margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '17px', color: '#4b5563', lineHeight: 1.8 }}>
-            Situated amidst the cool, pristine highlands of Githunguri in Kiambu County, Pleasant View Schools offers an idyllic campus setting where state-of-the-art educational infrastructure harmonizes with tranquil green nature.
+            Situated amidst the cool, pristine highlands of Gitombo in Kiambu County, PAAV-Gitombo Community School offers an idyllic campus setting where state-of-the-art educational infrastructure harmonizes with tranquil green nature.
           </p>
         </div>
 
@@ -160,10 +160,10 @@ export default async function FacilitiesPage() {
               SERENE HIGHLAND SANCTUARY
             </span>
             <h3 style={{ color: '#ffffff', fontSize: 'clamp(24px, 2.6vw, 34px)', margin: '8px 0 16px', fontFamily: 'var(--font-serif)' }}>
-              Visit Our Campuses in Githunguri
+              Visit Our Campuses in Gitombo
             </h3>
             <p style={{ color: '#cbd5e1', fontSize: '15px', lineHeight: 1.75, marginBottom: '20px' }}>
-              Pleasant View Schools is conveniently located just 40 minutes from Nairobi and 20 minutes from Kiambu Town, offering learners clean mountain air, expansive horizons, and freedom from metropolitan congestion.
+              PAAV-Gitombo Community School is conveniently located just 40 minutes from Nairobi and 20 minutes from Kiambu Town, offering learners clean mountain air, expansive horizons, and freedom from metropolitan congestion.
             </p>
             <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
               <a

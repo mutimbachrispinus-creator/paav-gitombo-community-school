@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="PAAV-Gitombo Community School Official Emblem">
+  <defs>
+    <path id="topArc" d="M 30,122 A 90,90 0 0,1 210,122" />
+    <path id="bottomArc" d="M 28,132 A 92,92 0 0,0 212,132" />
+  </defs>
+  <circle cx="120" cy="120" r="112" fill="#ffffff" fill-opacity="0.96" />
+  <!-- Left Golden Amber Swoosh -->
+  <path d="M 112,48 A 72,72 0 1,0 112,192 A 58,58 0 1,1 112,48 Z" fill="#f5941b" />
+  <!-- Right Deep Crimson Maroon Swoosh -->
+  <path d="M 128,48 A 72,72 0 1,1 128,192 A 58,58 0 1,0 128,48 Z" fill="#890007" />
+  <!-- Graduate Cap -->
+  <polygon points="120,66 150,79 120,92 90,79" fill="#890007" />
+  <line x1="145" y1="79" x2="148" y2="96" stroke="#f5941b" stroke-width="3.5" stroke-linecap="round" />
+  <!-- Graduate Head -->
+  <circle cx="120" cy="105" r="12" fill="#890007" />
+  <!-- Joyful Outstretched Arms -->
+  <path d="M 82,98 Q 112,124 114,170" fill="none" stroke="#f5941b" stroke-width="11" stroke-linecap="round" />
+  <path d="M 158,98 Q 128,124 126,170" fill="none" stroke="#890007" stroke-width="11" stroke-linecap="round" />
+  <!-- Arched School Name -->
+  <text font-family="Georgia, 'Cinzel', serif" font-size="16.5" font-weight="800" fill="#890007" letter-spacing="2">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">PAAV GITOMBO</textPath>
+  </text>
+  <text font-family="Georgia, 'Cinzel', serif" font-size="11.5" font-weight="700" fill="#d97706" letter-spacing="1.6">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">COMMUNITY SCHOOL</textPath>
+  </text>
+</svg>

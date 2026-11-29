@@ -7,7 +7,7 @@ export default async function P({ params, searchParams }) {
   const { school } = await params;
   const s = await getSchool(school);
   const st = await S();
-  const loc = s?.location || st.location || 'Githunguri, Komothai Subcounty, Kiambu County';
+  const loc = s?.location || st.location || "Gitombo 'B', Komothai, Kiambu County";
   const mapUrl = getSchoolMapsUrl(s, st.maps_url);
   return (
     <Form

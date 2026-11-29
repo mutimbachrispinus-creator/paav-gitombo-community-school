@@ -1,13 +1,13 @@
-const CACHE_NAME = 'pleasantview-v11';
+const CACHE_NAME = 'paav-gitombo-v1';
 const STATIC_ASSETS = [
   '/manifest.json',
-  '/favicon.ico?v=20261107b',
-  '/icon.png?v=20261107b',
-  '/images/pwa_icon_192.png?v=20261107b',
-  '/images/pwa_icon_512.png?v=20261107b',
-  '/images/pwa_maskable_192.png?v=20261107b',
-  '/images/pwa_maskable_512.png?v=20261107b',
-  '/images/pvs_crest.png?v=20261107b'
+  '/favicon.ico?v=20261129',
+  '/icon.png?v=20261129',
+  '/images/pwa_icon_192.png?v=20261129',
+  '/images/pwa_icon_512.png?v=20261129',
+  '/images/pwa_maskable_192.png?v=20261129',
+  '/images/pwa_maskable_512.png?v=20261129',
+  '/images/paav_crest.svg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -36,7 +36,6 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  // Bypass API routes, Staff Portal, Admin console, Next.js internal chunks, and page navigation
   if (
     url.pathname.startsWith('/api/') ||
     url.pathname.startsWith('/staff-portal') ||
@@ -49,8 +48,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for logo and crest to ensure never stale
-  if (url.pathname.includes('pvs_crest') || url.pathname.includes('logo') || url.pathname.includes('icon')) {
+  if (url.pathname.includes('paav_crest') || url.pathname.includes('logo') || url.pathname.includes('icon')) {
     event.respondWith(
       fetch(event.request)
         .then((networkResponse) => {
@@ -65,7 +63,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for general images
   if (url.pathname.startsWith('/images/')) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) => {

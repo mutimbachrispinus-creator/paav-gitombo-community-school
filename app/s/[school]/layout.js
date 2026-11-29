@@ -17,7 +17,7 @@ export default async function SchoolLayout({ children, params }) {
   const st = await S();
   const b = '/s/' + s.slug;
   const schoolMapUrl = getSchoolMapsUrl(s, st.maps_url);
-  const schoolLocation = s.location || st.location || 'Githunguri, Komothai Subcounty, Kiambu County';
+  const schoolLocation = s.location || st.location || "Gitombo 'B', Komothai, Kiambu County";
 
   return (
     <div>

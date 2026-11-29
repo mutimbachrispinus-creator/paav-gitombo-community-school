@@ -4,8 +4,8 @@ import AnimatedWordPlay from '@/components/AnimatedWordPlay';
 import { schools, S, getExamResults, getSeniorAssessmentInfo, getYearsOfExistence } from '@/lib/db';
 
 export const metadata = {
-  title: 'Academics & CBE Curriculum Eminence | Pleasant View Schools',
-  description: 'Discover the academic pathways, Competency Based Education (CBE) curriculum, Integrated Science laboratories, KPSEA & KJSEA honors, and Senior School KSSEA/KCSE transitions at Pleasant View Schools in Kiambu County.'
+  title: 'Academics & CBE Curriculum Eminence | PAAV-Gitombo Community School',
+  description: 'Discover the academic pathways, Competency Based Education (CBE) curriculum, Integrated Science laboratories, KPSEA & KJSEA honors, and Senior School KSSEA/KCSE transitions at PAAV-Gitombo Community School in Kiambu County.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -35,7 +35,7 @@ export default async function AcademicsPage() {
     <Page
       title="Academics & Curriculum Eminence"
       subtitle="ACADEMIC EXCELLENCE & SCHOLARSHIP"
-      image="/images/hero_library_learning.jpg"
+      image="/images/campus/library-reading.jpg"
     >
       <div style={{ width: '100%', padding: '0 0 60px' }}>
         {/* INTRODUCTORY SECTION */}
@@ -47,7 +47,7 @@ export default async function AcademicsPage() {
           </h2>
           <div className="gold-divider" style={{ margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '17px', color: '#4b5563', lineHeight: 1.8 }} className="scroll-word-reveal">
-            At Pleasant View Schools, academic excellence is anchored in deep intellectual curiosity, rigorous inquiry, and Christian integrity. Across our {years} years of existence, our scholars have consistently achieved top-tier distinctions in national assessments while cultivating lifelong problem-solving skills.
+            At PAAV-Gitombo Community School, academic excellence is anchored in deep intellectual curiosity, rigorous inquiry, and Christian integrity. Across our {years} years of existence, our scholars have consistently achieved top-tier distinctions in national assessments while cultivating lifelong problem-solving skills.
           </p>
         </div>
 
@@ -130,7 +130,7 @@ export default async function AcademicsPage() {
                 <li><i className="fa-solid fa-check" /> Caring, experienced kindergarten teachers</li>
                 <li><i className="fa-solid fa-check" /> Purpose-built secure play spaces</li>
               </ul>
-              <Link href="/s/pleasantview-early-learning" className="button button-tertiary" style={{ width: '100%', padding: '10px', fontSize: '13px' }}>
+              <Link href="/s/paav-ecde" className="button button-tertiary" style={{ width: '100%', padding: '10px', fontSize: '13px' }}>
                 Explore Early Learning &rarr;
               </Link>
             </div>
@@ -149,7 +149,7 @@ export default async function AcademicsPage() {
                 <li><i className="fa-solid fa-check" /> French, Music, Coding &amp; Robotics clubs</li>
                 <li><i className="fa-solid fa-check" /> Pastoral boarding option from Grade 4 upwards</li>
               </ul>
-              <Link href="/s/pleasantview-primary" className="button button-tertiary" style={{ width: '100%', padding: '10px', fontSize: '13px' }}>
+              <Link href="/s/paav-primary" className="button button-tertiary" style={{ width: '100%', padding: '10px', fontSize: '13px' }}>
                 Explore Primary School &rarr;
               </Link>
             </div>
@@ -168,7 +168,7 @@ export default async function AcademicsPage() {
                 <li><i className="fa-solid fa-check" /> Talent identification &amp; pathway counselling</li>
                 <li><i className="fa-solid fa-check" /> Both Day and Full Boarding placements</li>
               </ul>
-              <Link href="/s/pleasantview-jss" className="button button-tertiary" style={{ width: '100%', padding: '10px', fontSize: '13px' }}>
+              <Link href="/s/paav-junior" className="button button-tertiary" style={{ width: '100%', padding: '10px', fontSize: '13px' }}>
                 Explore Junior Secondary &rarr;
               </Link>
             </div>
@@ -187,7 +187,7 @@ export default async function AcademicsPage() {
                 <li><i className="fa-solid fa-check" /> Full university admissions mentorship</li>
                 <li><i className="fa-solid fa-check" /> Expansive highland boarding hostels</li>
               </ul>
-              <Link href="/s/pleasantview-senior" className="button button-tertiary" style={{ width: '100%', padding: '10px', fontSize: '13px' }}>
+              <Link href="/s/paav-senior" className="button button-tertiary" style={{ width: '100%', padding: '10px', fontSize: '13px' }}>
                 Explore Senior School &rarr;
               </Link>
             </div>
@@ -235,8 +235,8 @@ export default async function AcademicsPage() {
 
           <div style={{ position: 'relative' }}>
             <img
-              src="/images/hero_science_lab.jpg"
-              alt="Pleasant View Modern Science Laboratory"
+              src="/images/campus/club-computer.png"
+              alt="PAAV-Gitombo Modern Science Laboratory"
               style={{ width: '100%', borderRadius: '10px', boxShadow: '0 12px 36px rgba(0,0,0,0.4)', objectFit: 'cover', maxHeight: '380px' }}
             />
           </div>
@@ -267,18 +267,18 @@ export default async function AcademicsPage() {
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                     <span style={{ fontSize: '11px', fontWeight: 800, background: 'rgba(139,30,45,0.08)', color: 'var(--primary-red)', padding: '3px 8px', borderRadius: '4px' }}>
-                      {ex.year} ACADEMIC YEAR
+                      {ex.academic_year || ex.year} ACADEMIC YEAR
                     </span>
                     <strong style={{ color: 'var(--primary-red)', fontSize: '18px', fontFamily: 'var(--font-serif)' }}>
-                      {ex.mean_score}
+                      {ex.mean_grade || ex.mean_score}
                     </strong>
                   </div>
                   <h4 style={{ color: 'var(--dark-grey)', fontSize: '18px', margin: '4px 0 8px' }}>{ex.exam_name}</h4>
                   <p style={{ fontSize: '13.5px', color: '#64748b', lineHeight: 1.6, margin: '0 0 12px 0' }}>
-                    {ex.notes || 'Outstanding cohort performance across national assessment metrics.'}
+                    {ex.summary_notes || ex.notes || 'Outstanding cohort performance across national assessment metrics.'}
                   </p>
                   <div style={{ fontSize: '12px', color: '#94a3b8', borderTop: '1px solid #f1f5f9', paddingTop: '8px' }}>
-                    Candidates: <strong>{ex.candidates || 'Cohort'}</strong> &bull; Transition: <strong>100%</strong>
+                    Cohort: <strong>{ex.cohort_size || ex.candidates || 'All Learners'}</strong> &bull; Transition: <strong>100%</strong>
                   </div>
                 </div>
               ))}

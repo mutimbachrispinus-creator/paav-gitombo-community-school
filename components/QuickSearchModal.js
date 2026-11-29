@@ -18,41 +18,41 @@ const SEARCH_ITEMS = [
   // Academic Divisions
   {
     id: 'senior-school',
-    title: 'Pleasant View Senior School',
+    title: 'PAAV-Gitombo Senior School & Sponsorship',
     category: 'Academic Divisions',
     badge: 'Senior School',
     desc: 'KSSEA & KCSE pathways, STEM specialization, Pre-Technical labs, Day & Boarding options.',
-    url: '/s/pleasantview-senior',
+    url: '/s/paav-senior',
     icon: 'fa-solid fa-graduation-cap',
     tags: ['senior', 'high school', 'kcse', 'kssea', 'form 1', 'form 4', 'grade 10', 'grade 11', 'grade 12', 'stem']
   },
   {
     id: 'jss',
-    title: 'Pleasant View Junior Secondary (JSS)',
+    title: 'PAAV-Gitombo Junior School (JSS)',
     category: 'Academic Divisions',
     badge: 'Junior Secondary',
     desc: 'Grade 7, 8 & 9 CBE curriculum, Integrated Science, Agriculture, Robotics & Day/Boarding.',
-    url: '/s/pleasantview-jss',
+    url: '/s/paav-junior',
     icon: 'fa-solid fa-school',
     tags: ['junior', 'jss', 'grade 7', 'grade 8', 'grade 9', 'kjsea', 'cbe', 'cbc', 'boarding', 'day']
   },
   {
     id: 'primary-school',
-    title: 'Pleasant View Primary School',
+    title: 'PAAV-Gitombo Primary School',
     category: 'Academic Divisions',
     badge: 'Primary School',
     desc: 'Grade 1 through 6, outstanding KPSEA academic distinctions, nurturing boarding from Grade 4.',
-    url: '/s/pleasantview-primary',
+    url: '/s/paav-primary',
     icon: 'fa-solid fa-book-open-reader',
     tags: ['primary', 'grade 1', 'grade 2', 'grade 3', 'grade 4', 'grade 5', 'grade 6', 'kpsea', 'boarding']
   },
   {
     id: 'early-learning',
-    title: 'Pleasant View Early Learning Centre',
+    title: 'PAAV-Gitombo ECDE Centre',
     category: 'Academic Divisions',
     badge: 'Early Years',
     desc: 'Playgroup, PP1 and PP2 foundation stage, play-based CBE literacy, numeracy & Christian care.',
-    url: '/s/pleasantview-early-learning',
+    url: '/s/paav-ecde',
     icon: 'fa-solid fa-shapes',
     tags: ['kindergarten', 'early learning', 'pp1', 'pp2', 'playgroup', 'nursery', 'creche', 'day']
   },
@@ -115,10 +115,10 @@ const SEARCH_ITEMS = [
     title: 'School Transport & Monitored Bus Routes',
     category: 'Campus Life',
     badge: 'Transport',
-    desc: 'Reliable bus fleet covering Githunguri, Komothai, Ruiru, Kiambu Town, and surrounding environs.',
+    desc: 'Reliable bus fleet covering Gitombo, Komothai, Ruiru, Kiambu Town, and surrounding environs.',
     url: '/facilities#transport',
     icon: 'fa-solid fa-bus-simple',
-    tags: ['transport', 'bus', 'routes', 'pick up', 'drop off', 'van', 'githunguri', 'ruiru', 'kiambu']
+    tags: ['transport', 'bus', 'routes', 'pick up', 'drop off', 'van', 'gitombo', 'ruiru', 'kiambu']
   },
   {
     id: 'science-labs',
@@ -164,13 +164,13 @@ const SEARCH_ITEMS = [
   // Institutional Heritage & People
   {
     id: 'history-heritage',
-    title: 'Our 28-Year History & Heritage (Est. 1998)',
+    title: 'Our Faith Journey & Heritage (Est. 2014)',
     category: 'About Us',
     badge: 'Heritage',
-    desc: 'Founded in 1998 in Githunguri, tracing our growth from primary school into multi-division excellence.',
+    desc: 'Envisioned in 2003 and opened in 2014 in Gitombo, tracing our faith journey from 3 children in a mabati classroom to 230+ learners.',
     url: '/history',
     icon: 'fa-solid fa-clock-rotate-left',
-    tags: ['history', 'heritage', 'founded', '1998', 'founder', 'years', 'origin']
+    tags: ['history', 'heritage', 'founded', '2014', '2003', 'founder', 'years', 'origin', 'faith']
   },
   {
     id: 'leadership',
@@ -197,7 +197,7 @@ const SEARCH_ITEMS = [
     title: 'Alumni Network & Career Achievements',
     category: 'About Us',
     badge: 'Alumni',
-    desc: 'Inspiring stories of Pleasant View alumni excelling in universities and professional careers.',
+    desc: 'Inspiring stories of PAAV-Gitombo alumni excelling in universities and professional careers.',
     url: '/alumni',
     icon: 'fa-solid fa-user-graduate',
     tags: ['alumni', 'graduates', 'former students', 'success stories', 'careers']
@@ -249,8 +249,8 @@ const SEARCH_ITEMS = [
     title: 'Chat with Admissions on WhatsApp',
     category: 'Contact & Portals',
     badge: 'WhatsApp',
-    desc: 'Direct instant messaging with the Pleasant View Admissions Desk (+254 711 689 913).',
-    url: 'https://wa.me/254711689913?text=Hello%20Pleasant%20View%20Schools,%20I%20would%20like%20to%20inquire%20about%20admissions.',
+    desc: 'Direct instant messaging with the PAAV-Gitombo Admissions Desk (+254 758 922 915).',
+    url: 'https://wa.me/254758922915?text=Hello%20PAAV-Gitombo%20Community%20School%2C%20I%20would%20like%20to%20inquire.',
     icon: 'fa-brands fa-whatsapp',
     tags: ['whatsapp', 'chat', 'direct message', 'text', 'instant reply']
   },
@@ -259,8 +259,8 @@ const SEARCH_ITEMS = [
     title: 'Google Maps Driving Directions',
     category: 'Contact & Portals',
     badge: 'Map',
-    desc: 'GPS pin and driving directions to Pleasant View Schools campus in Githunguri, Kiambu.',
-    url: 'https://maps.app.goo.gl/iBXf1M86VKxqAEft5',
+    desc: 'GPS pin and driving directions to PAAV-Gitombo Community School campus in Gitombo, Kiambu.',
+    url: 'https://www.google.com/maps/search/?api=1&query=PAAV-Gitombo+community+school,+XR69%2BP2H,+Gitombo,+Kiambu+County',
     icon: 'fa-solid fa-location-dot',
     tags: ['directions', 'map', 'google maps', 'location', 'where', 'how to get there', 'gps']
   },
@@ -377,7 +377,7 @@ export default function QuickSearchModal() {
       onClick={() => setIsOpen(false)}
       role="dialog"
       aria-modal="true"
-      aria-label="Search Pleasant View Schools"
+      aria-label="Search PAAV-Gitombo Community School"
     >
       <div
         className="quick-search-dialog"
@@ -441,7 +441,7 @@ export default function QuickSearchModal() {
               <p>Try searching for <strong>fees</strong>, <strong>boarding</strong>, <strong>transport</strong>, <strong>admissions</strong>, or <strong>JSS</strong>.</p>
               <div style={{ marginTop: '16px' }}>
                 <a
-                  href="https://wa.me/254711689913?text=Hello%20Pleasant%20View%20Schools,%20I%20have%20an%20inquiry."
+                  href="https://wa.me/254758922915?text=Hello%20PAAV-Gitombo%20Community%20School%2C%20I%20would%20like%20to%20inquire."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="button button-gold"
@@ -488,7 +488,7 @@ export default function QuickSearchModal() {
             <span><kbd>Esc</kbd> Close</span>
           </div>
           <div className="search-footer-brand">
-            Pleasant View Schools &bull; Our Aim is Victory
+            PAAV-Gitombo Community School &bull; More Than Academics
           </div>
         </div>
       </div>

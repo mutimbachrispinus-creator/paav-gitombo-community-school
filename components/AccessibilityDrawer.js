@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-export default function AccessibilityDrawer({ phone = '+254 711 689 913', whatsappUrl = 'https://wa.me/254711689913' }) {
+export default function AccessibilityDrawer({ phone = '+254 758 922 915', whatsappUrl = 'https://wa.me/254758922915' }) {
   const [isOpen, setIsOpen] = useState(false);
   const [fontSize, setFontSize] = useState('normal'); // 'normal' | 'lg' | 'xl'
   const [highContrast, setHighContrast] = useState(false);
@@ -11,10 +11,10 @@ export default function AccessibilityDrawer({ phone = '+254 711 689 913', whatsa
   // Load preferences from localStorage on mount
   useEffect(() => {
     try {
-      const savedFs = localStorage.getItem('pvs_a11y_fs') || 'normal';
-      const savedHc = localStorage.getItem('pvs_a11y_hc') === 'true';
-      const savedDf = localStorage.getItem('pvs_a11y_df') === 'true';
-      const savedRm = localStorage.getItem('pvs_a11y_rm') === 'true';
+      const savedFs = localStorage.getItem('paav_a11y_fs') || 'normal';
+      const savedHc = localStorage.getItem('paav_a11y_hc') === 'true';
+      const savedDf = localStorage.getItem('paav_a11y_df') === 'true';
+      const savedRm = localStorage.getItem('paav_a11y_rm') === 'true';
 
       setFontSize(savedFs);
       setHighContrast(savedHc);
@@ -45,28 +45,28 @@ export default function AccessibilityDrawer({ phone = '+254 711 689 913', whatsa
 
   const updateFontSize = (size) => {
     setFontSize(size);
-    try { localStorage.setItem('pvs_a11y_fs', size); } catch (e) {}
+    try { localStorage.setItem('paav_a11y_fs', size); } catch (e) {}
     applyClasses(size, highContrast, dyslexicFont, reduceMotion);
   };
 
   const toggleHighContrast = () => {
     const next = !highContrast;
     setHighContrast(next);
-    try { localStorage.setItem('pvs_a11y_hc', String(next)); } catch (e) {}
+    try { localStorage.setItem('paav_a11y_hc', String(next)); } catch (e) {}
     applyClasses(fontSize, next, dyslexicFont, reduceMotion);
   };
 
   const toggleDyslexicFont = () => {
     const next = !dyslexicFont;
     setDyslexicFont(next);
-    try { localStorage.setItem('pvs_a11y_df', String(next)); } catch (e) {}
+    try { localStorage.setItem('paav_a11y_df', String(next)); } catch (e) {}
     applyClasses(fontSize, highContrast, next, reduceMotion);
   };
 
   const toggleReduceMotion = () => {
     const next = !reduceMotion;
     setReduceMotion(next);
-    try { localStorage.setItem('pvs_a11y_rm', String(next)); } catch (e) {}
+    try { localStorage.setItem('paav_a11y_rm', String(next)); } catch (e) {}
     applyClasses(fontSize, highContrast, dyslexicFont, next);
   };
 
@@ -76,10 +76,10 @@ export default function AccessibilityDrawer({ phone = '+254 711 689 913', whatsa
     setDyslexicFont(false);
     setReduceMotion(false);
     try {
-      localStorage.removeItem('pvs_a11y_fs');
-      localStorage.removeItem('pvs_a11y_hc');
-      localStorage.removeItem('pvs_a11y_df');
-      localStorage.removeItem('pvs_a11y_rm');
+      localStorage.removeItem('paav_a11y_fs');
+      localStorage.removeItem('paav_a11y_hc');
+      localStorage.removeItem('paav_a11y_df');
+      localStorage.removeItem('paav_a11y_rm');
     } catch (e) {}
     applyClasses('normal', false, false, false);
   };

@@ -8,7 +8,7 @@ export default function WebmailClient({
   commLogs = [],
   emailAccounts = [],
   schools = [],
-  currentAdminEmail = 'admin@pleasantviewschools.co.ke'
+  currentAdminEmail = 'admin@paavgitomboschool.com'
 }) {
   const [activeFolder, setActiveFolder] = useState('inbox'); // 'inbox' | 'sent' | 'starred' | 'all'
   const [selectedAccount, setSelectedAccount] = useState('all');
@@ -18,17 +18,17 @@ export default function WebmailClient({
   const [showSimulate, setShowSimulate] = useState(false);
   const [showResendInfo, setShowResendInfo] = useState(false);
   const [showAutoReplyModal, setShowAutoReplyModal] = useState(false);
-  const [activeAutoReplyTab, setActiveAutoReplyTab] = useState('admissions@pleasantviewschools.co.ke');
+  const [activeAutoReplyTab, setActiveAutoReplyTab] = useState('admissions@paavgitomboschool.com');
   const [toastMsg, setToastMsg] = useState('');
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
   // Pre-seed core accounts if empty
   const coreAccounts = [
-    { email: 'info@pleasantviewschools.co.ke', label: 'Information & General Desk', dept: 'General' },
-    { email: 'admissions@pleasantviewschools.co.ke', label: 'Admissions Office', dept: 'Admissions' },
-    { email: 'finance@pleasantviewschools.co.ke', label: 'Finance & Bursar', dept: 'Finance' },
-    { email: 'admin@pleasantviewschools.co.ke', label: 'Central Administration', dept: 'Admin' }
+    { email: 'info@paavgitomboschool.com', label: 'Information & General Desk', dept: 'General' },
+    { email: 'admissions@paavgitomboschool.com', label: 'Admissions Office', dept: 'Admissions' },
+    { email: 'finance@paavgitomboschool.com', label: 'Finance & Bursar', dept: 'Finance' },
+    { email: 'admin@paavgitomboschool.com', label: 'Central Administration', dept: 'Admin' }
   ];
 
   // Merge database email_accounts with core and school accounts
@@ -55,7 +55,7 @@ export default function WebmailClient({
     type: 'inbound',
     sender: m.sender_email || m.sender_name || 'Anonymous',
     sender_name: m.sender_name || m.sender_email || 'Prospective Parent',
-    recipient: m.recipient || 'info@pleasantviewschools.co.ke',
+    recipient: m.recipient || 'info@paavgitomboschool.com',
     subject: m.subject || '(No Subject)',
     body: m.body || m.html || '',
     date: m.created || '',
@@ -69,8 +69,8 @@ export default function WebmailClient({
     .map(c => ({
       id: c.id,
       type: 'outbound',
-      sender: c.sender || 'admin@pleasantviewschools.co.ke',
-      sender_name: 'Pleasant View Dispatch',
+      sender: c.sender || 'admin@paavgitomboschool.com',
+      sender_name: 'PAAV-Gitombo Dispatch',
       recipient: c.recipient || '',
       subject: c.subject || '(Outbound Notification)',
       body: c.content || '',
@@ -238,10 +238,10 @@ export default function WebmailClient({
           </div>
           <div>
             <h3 style={{ margin: 0, fontSize: '17px', color: '#ffffff', fontWeight: 800, letterSpacing: '0.5px' }}>
-              Pleasant View Official Webmail
+              PAAV-Gitombo Official Webmail
             </h3>
             <span style={{ fontSize: '11px', color: '#9CA3AF' }}>
-              Connected to @pleasantviewschools.co.ke &bull; Resend Gateway Ready
+              Connected to @paavgitomboschool.com &bull; Resend Gateway Ready
             </span>
           </div>
         </div>
@@ -398,16 +398,16 @@ export default function WebmailClient({
                 ✓ Outbound OTP codes, password resets, and visitor alerts are already 100% active via your RESEND_API_KEY.
               </p>
               <p style={{ margin: 0, color: '#64748b', lineHeight: 1.5, fontSize: '12px' }}>
-                You do NOT need this webhook for OTPs. It is only optional if you wish external visitor emails sent to <code>info@pleasantviewschools.co.ke</code> to land inside this webmail inbox:
+                You do NOT need this webhook for OTPs. It is only optional if you wish external visitor emails sent to <code>info@paavgitomboschool.com</code> to land inside this webmail inbox:
               </p>
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginTop: '8px' }}>
                 <code style={{ background: '#ffffff', border: '1px solid #cbd5e1', padding: '6px 10px', borderRadius: '4px', fontSize: '12px', color: '#1E232A', flex: 1 }}>
-                  https://pleasantview-schools.pages.dev/api/resend
+                  https://paav-gitombo-community-school.pages.dev/api/resend
                 </code>
                 <button
                   type="button"
                   onClick={() => {
-                    navigator.clipboard.writeText('https://pleasantview-schools.pages.dev/api/resend');
+                    navigator.clipboard.writeText('https://paav-gitombo-community-school.pages.dev/api/resend');
                     showToast('Webhook URL copied to clipboard!');
                   }}
                   style={{ background: '#1E232A', color: '#fff', border: 0, padding: '6px 12px', borderRadius: '4px', fontSize: '12px', cursor: 'pointer', fontWeight: 600 }}
@@ -417,7 +417,7 @@ export default function WebmailClient({
               </div>
             </div>
             <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', padding: '10px 14px', borderRadius: '6px', fontSize: '12px' }}>
-              <strong>Configured Domain:</strong> <span style={{ color: '#8B1E2D', fontWeight: 700 }}>pleasantviewschools.co.ke</span><br />
+              <strong>Configured Domain:</strong> <span style={{ color: '#8B1E2D', fontWeight: 700 }}>paavgitomboschool.com</span><br />
               <strong>Outbound Status:</strong> Verified via <code>RESEND_API_KEY</code><br />
               <strong>Inbound Capture:</strong> Live &bull; Active in database
             </div>
@@ -937,7 +937,7 @@ export default function WebmailClient({
                 </label>
                 <select
                   name="from"
-                  defaultValue={selectedAccount !== 'all' ? selectedAccount : 'admissions@pleasantviewschools.co.ke'}
+                  defaultValue={selectedAccount !== 'all' ? selectedAccount : 'admissions@paavgitomboschool.com'}
                   style={{ width: '100%', padding: '9px', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '13px', fontWeight: 600 }}
                 >
                   {accountList.map(a => (
@@ -967,7 +967,7 @@ export default function WebmailClient({
                 </label>
                 <input
                   name="subject"
-                  placeholder="Pleasant View Schools: Admission Confirmation & Details"
+                  placeholder="PAAV-Gitombo Community School: Admission Confirmation & Details"
                   required
                   style={{ width: '100%', padding: '9px', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '13px' }}
                 />
@@ -1069,7 +1069,7 @@ export default function WebmailClient({
                 </label>
                 <select
                   name="recipient"
-                  defaultValue="admissions@pleasantviewschools.co.ke"
+                  defaultValue="admissions@paavgitomboschool.com"
                   style={{ width: '100%', padding: '9px', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '13px', fontWeight: 600 }}
                 >
                   {accountList.map(a => (
@@ -1198,7 +1198,7 @@ export default function WebmailClient({
                   Departmental Automated Response Rules &amp; Auto-Replies
                 </strong>
                 <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: '#94a3b8' }}>
-                  Emails sent to any @pleasantviewschools.co.ke department automatically trigger relevant, branded acknowledgments to senders.
+                  Emails sent to any @paavgitomboschool.com department automatically trigger relevant, branded acknowledgments to senders.
                 </p>
               </div>
               <button
@@ -1301,7 +1301,7 @@ export default function WebmailClient({
                       }}
                     />
                     <small style={{ color: '#64748b', fontSize: '11.5px', display: 'block', marginTop: '4px' }}>
-                      This message is automatically formatted inside a branded Pleasant View Schools HTML acknowledgment letter with logo, crest, motto, and contact cards.
+                      This message is automatically formatted inside a branded PAAV-Gitombo Community School HTML acknowledgment letter with logo, crest, motto, and contact cards.
                     </small>
                   </div>
 

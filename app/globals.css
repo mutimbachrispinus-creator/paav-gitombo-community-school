@@ -1,21 +1,21 @@
 :root {
-  /* Official School Palette: Institutional Crimson Red & Slate Charcoal Grey */
-  --primary-red: #8B1E2D;      /* Institutional Crimson Red from official crest ribbon */
-  --dark-red: #5E121C;         /* Deep Rich Wine / Maroon */
-  --light-red: #A82837;        /* Crisp Scarlet Accent */
-  --red-hover: #731522;
+  /* Official PAAV-Gitombo Community School Palette: Signature Maroon, Warm Gold/Amber & Charcoal */
+  --primary-red: #890007;      /* Signature PAAV Maroon */
+  --dark-red: #5D0004;         /* Deep Rich Wine / Maroon */
+  --light-red: #AD121A;        /* Crisp Scarlet Accent */
+  --red-hover: #730006;
   
-  --dark-grey: #1E232A;        /* Slate Charcoal Grey (replaces dark blue backgrounds) */
-  --slate-grey: #2B303A;       /* Primary Neutral Charcoal */
-  --medium-grey: #4A5568;      /* Mid Slate Grey */
+  --dark-grey: #181C22;        /* Slate Charcoal Dark */
+  --slate-grey: #262D36;       /* Primary Neutral Charcoal */
+  --medium-grey: #4B5563;      /* Mid Slate Grey */
   --light-grey: #9CA3AF;       /* Soft Grey for subtle borders & subtext */
-  --soft-bg: #F4F5F7;          /* Clean Soft Grey card background */
+  --soft-bg: #F8F9FA;          /* Clean Soft Grey card background */
   --border-grey: #E5E7EB;      /* Clean neutral borders */
   
-  --gold-accent: #8B1E2D;      /* Replaced all yellow/orange with signature Crimson Red */
-  --gold-dark: #6D1421;        /* Deep Crimson Wine */
+  --gold-accent: #F5941B;      /* Warm Golden Amber from PAAV Crest */
+  --gold-dark: #C96F05;        /* Deep Amber / Burnished Gold */
   
-  /* Backward-compatible variables remapped to Red and Grey to eliminate blue backgrounds */
+  /* Backward-compatible variables */
   --primary-navy: var(--primary-red);
   --dark-navy: var(--dark-grey);
   --medium-blue: var(--primary-red);
@@ -3088,7 +3088,7 @@ body::before {
   transform: translate(-50%, -50%);
   width: min(760px, 88vw);
   height: min(900px, 90vh);
-  background-image: url('/images/pvs_crest.png?v=20261107b');
+  background-image: url('/images/paav_crest.svg');
   background-repeat: no-repeat;
   background-position: center center;
   background-size: contain;

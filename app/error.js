@@ -13,9 +13,9 @@ export default function ErrorBoundary({ error, reset }) {
       error?.message?.includes('Dynamically imported module');
 
     if (isChunkError && typeof window !== 'undefined') {
-      const lastReload = parseInt(sessionStorage.getItem('pvs_chunk_reload_time') || '0', 10);
+      const lastReload = parseInt(sessionStorage.getItem('paav_chunk_reload_time') || '0', 10);
       if (Date.now() - lastReload > 5000) {
-        sessionStorage.setItem('pvs_chunk_reload_time', String(Date.now()));
+        sessionStorage.setItem('paav_chunk_reload_time', String(Date.now()));
         // Force refresh service worker caches
         if ('caches' in window) {
           caches.keys().then(names => names.forEach(n => caches.delete(n)));
@@ -28,8 +28,8 @@ export default function ErrorBoundary({ error, reset }) {
   const handleHardRefresh = async () => {
     if (typeof window !== 'undefined') {
       try {
-        sessionStorage.removeItem('pvs_chunk_reloaded');
-        sessionStorage.removeItem('pvs_chunk_reload_time');
+        sessionStorage.removeItem('paav_chunk_reloaded');
+        sessionStorage.removeItem('paav_chunk_reload_time');
         if ('caches' in window) {
           const names = await caches.keys();
           await Promise.all(names.map(n => caches.delete(n)));

@@ -4,8 +4,8 @@ import PublicFormEnhancer from '@/components/PublicFormEnhancer';
 import { schools, S, getSchoolMapsUrl } from '@/lib/db';
 
 export const metadata = {
-  title: 'Admissions & Campus Visits | Pleasant View Schools',
-  description: 'Apply for admission, explore curriculum requirements, review official fee guidelines, and schedule a campus walking tour across our Early Learning, Primary, Junior Secondary (JSS), and Senior High Schools in Githunguri, Kiambu County.'
+  title: 'Admissions & Campus Visits | PAAV-Gitombo Community School',
+  description: 'Apply for admission, explore curriculum requirements, review official fee guidelines, and schedule a campus walking tour across our Early Learning, Primary, Junior Secondary (JSS), and Senior High Schools in Gitombo, Kiambu County.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -28,10 +28,10 @@ export default async function AdmissionsPage({ searchParams }) {
     st = {};
   }
 
-  const phone = st.phone || '+254 711 689 913';
-  const email = st.email || 'info@pleasantviewschools.co.ke';
-  const mapsUrl = st.maps_url || 'https://maps.app.goo.gl/iBXf1M86VKxqAEft5';
-  const whatsappUrl = st.whatsapp_url || 'https://wa.me/254711689913?text=Hello%20Pleasant%20View%20Schools,%20I%20would%20like%20to%20inquire%20about%20admissions.';
+  const phone = st.phone || '+254 758 922 915';
+  const email = st.email || 'info@paavgitomboschool.com';
+  const mapsUrl = st.maps_url || 'https://www.google.com/maps/search/?api=1&query=PAAV-Gitombo+community+school,+XR69%2BP2H,+Gitombo,+Kiambu+County';
+  const whatsappUrl = st.whatsapp_url || 'https://wa.me/254758922915?text=Hello%20PAAV-Gitombo%20Community%20School%2C%20I%20would%20like%20to%20inquire.';
   const feesUrl = st.fees_url || '/admissions#fees';
 
   const faqs = [
@@ -41,15 +41,15 @@ export default async function AdmissionsPage({ searchParams }) {
     },
     {
       q: 'What is the boarding admission policy and from what age?',
-      a: 'Pleasant View Schools offers nurturing, family-style boarding facilities for boys and girls from Grade 4 through Senior School. Our residential life is supervised by dedicated resident houseparents, mentors, and registered health personnel, with daily evening prep and morning Christian devotions.'
+      a: 'PAAV-Gitombo Community School offers nurturing, family-style boarding facilities for boys and girls from Grade 4 through Senior School. Our residential life is supervised by dedicated resident houseparents, mentors, and registered health personnel, with daily evening prep and morning Christian devotions.'
     },
     {
-      q: 'How does Pleasant View implement the Competency Based Education (CBE) curriculum?',
+      q: 'How does PAAV-Gitombo implement the Competency Based Education (CBE) curriculum?',
       a: 'Our curriculum strictly aligns with the Ministry of Education CBE framework. We emphasize practical competency mastery, digital literacy, critical thinking, values education, and STEM integration with fully equipped Integrated Science and Pre-Technical laboratories.'
     },
     {
-      q: 'What areas are covered by the Pleasant View school transport fleet?',
-      a: 'Our modern, monitored fleet of school buses serves routes across Githunguri, Komothai, Ruiru, Kiambu Town, and surrounding environs. Every bus is operated by a vetted professional driver accompanied by a trained bus warden.'
+      q: 'What areas are covered by the PAAV-Gitombo school transport fleet?',
+      a: 'Our modern, monitored fleet of school buses serves routes across Gitombo, Komothai, Ruiru, Kiambu Town, and surrounding environs. Every bus is operated by a vetted professional driver accompanied by a trained bus warden.'
     },
     {
       q: 'What documentation is required upon admission?',
@@ -60,8 +60,8 @@ export default async function AdmissionsPage({ searchParams }) {
   return (
     <Page
       title="Admissions & Campus Visits"
-      subtitle="JOIN PLEASANT VIEW SCHOOLS"
-      image="/images/banner_4_a.webp"
+      subtitle="JOIN PAAV-GITOMBO COMMUNITY SCHOOL"
+      image="/images/campus/hero-whole-school.jpg"
     >
       <PublicFormEnhancer />
 
@@ -98,7 +98,7 @@ export default async function AdmissionsPage({ searchParams }) {
             <i className="fa-solid fa-circle-check" style={{ fontSize: '44px', color: '#fda4af', marginBottom: '14px' }} />
             <h3 style={{ color: '#ffffff', marginBottom: '8px', fontSize: '26px' }}>Campus Tour Booking Received!</h3>
             <p style={{ fontSize: '16px', maxWidth: '650px', margin: '0 auto', color: 'rgba(255,255,255,0.92)' }}>
-              Thank you for scheduling a visit to Pleasant View Schools. Our admissions secretary will contact you via phone to confirm your itinerary and meet you at the campus reception.
+              Thank you for scheduling a visit to PAAV-Gitombo Community School. Our admissions secretary will contact you via phone to confirm your itinerary and meet you at the campus reception.
             </p>
           </div>
         )}
@@ -126,7 +126,7 @@ export default async function AdmissionsPage({ searchParams }) {
           <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 44px)', margin: '8px 0 14px' }}>Begin Your Child&apos;s Victory Journey</h2>
           <div className="gold-divider" style={{ margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '17px', color: '#4b5563', lineHeight: 1.8 }}>
-            Choosing the right school for your child is one of the most important investments you will make. At Pleasant View Schools, we welcome families into a warm Christian community committed to academic distinction, moral fortitude, and leadership excellence.
+            Choosing the right school for your child is one of the most important investments you will make. At PAAV-Gitombo Community School, we welcome families into a warm Christian community committed to academic distinction, moral fortitude, and leadership excellence.
           </p>
         </div>
 
@@ -144,7 +144,7 @@ export default async function AdmissionsPage({ searchParams }) {
             <div className="step-number-badge">2</div>
             <h4>Visit Our Campus</h4>
             <p>
-              Schedule a walking campus tour in Githunguri to inspect our modern science labs, boarding dormitories, dining halls, and expansive sports grounds firsthand.
+              Schedule a walking campus tour in Gitombo to inspect our modern science labs, boarding dormitories, dining halls, and expansive sports grounds firsthand.
             </p>
           </div>
 
@@ -160,7 +160,7 @@ export default async function AdmissionsPage({ searchParams }) {
             <div className="step-number-badge">4</div>
             <h4>Offer &amp; Enrolment</h4>
             <p>
-              Upon successful evaluation, an official letter of offer and admissions pack are issued. Once fees and documentation are completed, welcome to Pleasant View!
+              Upon successful evaluation, an official letter of offer and admissions pack are issued. Once fees and documentation are completed, welcome to PAAV-Gitombo!
             </p>
           </div>
         </div>
@@ -265,7 +265,7 @@ export default async function AdmissionsPage({ searchParams }) {
           </div>
           <h3 style={{ fontSize: '26px', marginBottom: '12px', color: 'var(--dark-grey)' }}>Official School Fees &amp; Guidelines</h3>
           <p style={{ fontSize: '15.5px', color: '#4b5563', lineHeight: 1.7, marginBottom: '22px' }}>
-            Pleasant View Schools is committed to providing outstanding, all-round international-caliber education at competitive, family-friendly rates. Our fees cover high-quality academic tuition, laboratory practicals, ICT and digital resources, co-curricular sports, and, for boarding scholars, nutritious balanced meals, secure boarding accommodation, and 24-hour pastoral care.
+            PAAV-Gitombo Community School is committed to providing outstanding, all-round international-caliber education at competitive, family-friendly rates. Our fees cover high-quality academic tuition, laboratory practicals, ICT and digital resources, co-curricular sports, and, for boarding scholars, nutritious balanced meals, secure boarding accommodation, and 24-hour pastoral care.
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '26px' }}>
@@ -290,7 +290,7 @@ export default async function AdmissionsPage({ searchParams }) {
                 Transport Fleet (Day Scholars)
               </strong>
               <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>
-                Zoned, door-to-door or central pickup points across Githunguri, Komothai, Ruiru, and Kiambu environs.
+                Zoned, door-to-door or central pickup points across Gitombo, Komothai, Ruiru, and Kiambu environs.
               </p>
             </div>
           </div>
@@ -347,7 +347,7 @@ export default async function AdmissionsPage({ searchParams }) {
 
               <div className="form-group">
                 <label>Mobile Telephone Number *</label>
-                <input name="phone" placeholder="+254 711 000 000" required />
+                <input name="phone" placeholder="+254 722 000 000" required />
               </div>
 
               <div className="form-group">
@@ -366,7 +366,7 @@ export default async function AdmissionsPage({ searchParams }) {
                   <option value="" disabled>-- Select School Campus --</option>
                   {schList.map(s => (
                     <option key={s.id} value={s.slug || s.name}>
-                      {String(s.name || '').replace(/pleasantview/gi, 'Pleasant View')} ({s.category || 'School'})
+                      {String(s.name || '')} ({s.category || 'School'})
                     </option>
                   ))}
                   <option value="All Campuses">Whole Campus Tour (All Divisions)</option>
@@ -421,7 +421,7 @@ export default async function AdmissionsPage({ searchParams }) {
 
               <div className="form-group">
                 <label>Phone Number *</label>
-                <input name="phone" placeholder="+254 711 000 000" required />
+                <input name="phone" placeholder="+254 722 000 000" required />
               </div>
 
               <div className="form-group">
@@ -435,7 +435,7 @@ export default async function AdmissionsPage({ searchParams }) {
                   <option value="" disabled>-- Select School Division --</option>
                   {schList.map(s => (
                     <option key={s.id} value={s.id}>
-                      {String(s.name || '').replace(/pleasantview/gi, 'Pleasant View')}
+                      {String(s.name || '')}
                     </option>
                   ))}
                   <option value="0">General Admissions Desk</option>
@@ -469,7 +469,7 @@ export default async function AdmissionsPage({ searchParams }) {
               Frequently Asked Questions
             </h3>
             <p style={{ color: '#64748b', fontSize: '15px' }}>
-              Common questions prospective parents ask about enrolling at Pleasant View Schools.
+              Common questions prospective parents ask about enrolling at PAAV-Gitombo Community School.
             </p>
           </div>
 

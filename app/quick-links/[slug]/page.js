@@ -28,7 +28,7 @@ export default async function QuickLinkPage({ params }) {
       <Page
         title="Term Dates & VISOs"
         subtitle="2026 ACADEMIC CALENDAR & VISITING SUNDAYS"
-        image="/images/banner_2_a.webp"
+        image="/images/campus/our-school-1.png"
       >
         <div className="quick-link-content">
           <span className="lead-badge">ACADEMIC SCHEDULE</span>
@@ -36,7 +36,7 @@ export default async function QuickLinkPage({ params }) {
           <div className="gold-divider" style={{ marginLeft: 0 }} />
 
           <p className="lead" style={{ fontSize: '17px', color: '#444', lineHeight: 1.7, marginBottom: '25px' }}>
-            Pleasant View Schools operates a structured Christian-ethos calendar balancing rigorous Competency Based Education (CBE) delivery, formative assessments, co-curricular adventures, and designated parent visiting days (VISOs).
+            PAAV-Gitombo Community School operates a structured Christian-ethos calendar balancing rigorous Competency Based Education (CBE) delivery, formative assessments, co-curricular adventures, and designated parent visiting days (VISOs).
           </p>
 
           <div style={{ display: 'grid', gap: '25px', margin: '30px 0' }}>
@@ -136,7 +136,7 @@ export default async function QuickLinkPage({ params }) {
           <div style={{ background: 'var(--soft-bg)', padding: '25px', borderRadius: '8px', borderLeft: '4px solid var(--gold-accent)', margin: '30px 0' }}>
             <h4 style={{ marginBottom: '8px' }}><i className="fa-solid fa-clock" style={{ color: 'var(--gold-dark)', marginRight: '8px' }} /> Daily Reporting Routine</h4>
             <p style={{ margin: 0, fontSize: '14.5px', color: '#555', lineHeight: 1.6 }}>
-              Day scholar buses pick up from 6:00 AM across monitored Githunguri, Ruiru, and Kiambu routes. Morning devotion starts promptly at 7:45 AM. Afternoon departures begin at 3:45 PM (Early Learning) and 4:45 PM (Primary, JSS &amp; High School).
+              Day scholar buses pick up from 6:00 AM across monitored Gitombo, Ruiru, and Kiambu routes. Morning devotion starts promptly at 7:45 AM. Afternoon departures begin at 3:45 PM (Early Learning) and 4:45 PM (Primary, JSS &amp; High School).
             </p>
           </div>
 
@@ -158,7 +158,7 @@ export default async function QuickLinkPage({ params }) {
       <Page
         title="Sports Fixtures & Co-Curricular"
         subtitle="ATHLETICS, TEAM SPORTS & ADVENTURE"
-        image="/images/hero_sports_field.jpg"
+        image="/images/campus/sports-exercise.jpg"
       >
         <div className="quick-link-content">
           <span className="lead-badge">PILLAR III: BODIES</span>
@@ -166,12 +166,12 @@ export default async function QuickLinkPage({ params }) {
           <div className="gold-divider" style={{ marginLeft: 0 }} />
 
           <p className="lead" style={{ fontSize: '17px', color: '#444', lineHeight: 1.7, marginBottom: '25px' }}>
-            At Pleasant View Schools, sportsmanship and physical resilience are integral to whole-child development. Our students train on standard football grounds, basketball and volleyball courts, track fields, and participate in Kiambu County and East African inter-school tournaments.
+            At PAAV-Gitombo Community School, sportsmanship and physical resilience are integral to whole-child development. Our students train on standard football grounds, basketball and volleyball courts, track fields, and participate in Kiambu County and East African inter-school tournaments.
           </p>
 
           <div style={{ display: 'grid', gap: '20px', margin: '30px 0' }}>
             <div style={{ background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '8px', padding: '22px', borderLeft: '4px solid var(--primary-navy)' }}>
-              <h4 style={{ color: 'var(--primary-navy)', marginBottom: '8px' }}>⚽ Pleasant View Invitational Football Derby</h4>
+              <h4 style={{ color: 'var(--primary-navy)', marginBottom: '8px' }}>⚽ PAAV-Gitombo Invitational Football Derby</h4>
               <p style={{ margin: '0 0 10px', color: '#555', fontSize: '14.5px' }}>Under-13 &amp; Under-16 Boys and Girls tournament hosting schools from across Kiambu and Nairobi.</p>
               <span style={{ fontSize: '13px', color: '#888' }}><i className="fa-regular fa-calendar" /> Bi-annual Tournament &bull; Main Sports Grounds</span>
             </div>
@@ -179,12 +179,12 @@ export default async function QuickLinkPage({ params }) {
             <div style={{ background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '8px', padding: '22px', borderLeft: '4px solid var(--gold-accent)' }}>
               <h4 style={{ color: 'var(--gold-dark)', marginBottom: '8px' }}>🏀 Basketball &amp; Volleyball League</h4>
               <p style={{ margin: '0 0 10px', color: '#555', fontSize: '14.5px' }}>Weekly inter-school matches for Junior Secondary and Senior School squads.</p>
-              <span style={{ fontSize: '13px', color: '#888' }}><i className="fa-regular fa-calendar" /> Saturdays 9:00 AM &bull; Pleasant View Sports Pavilion</span>
+              <span style={{ fontSize: '13px', color: '#888' }}><i className="fa-regular fa-calendar" /> Saturdays 9:00 AM &bull; PAAV-Gitombo Sports Pavilion</span>
             </div>
 
             <div style={{ background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '8px', padding: '22px', borderLeft: '4px solid #28a745' }}>
               <h4 style={{ color: '#155724', marginBottom: '8px' }}>🏃 Cross-Country &amp; Track Athletics Meet</h4>
-              <p style={{ margin: '0 0 10px', color: '#555', fontSize: '14.5px' }}>Endurance running through scenic Githunguri trails fostering cardiovascular health, discipline, and grit.</p>
+              <p style={{ margin: '0 0 10px', color: '#555', fontSize: '14.5px' }}>Endurance running through scenic Gitombo trails fostering cardiovascular health, discipline, and grit.</p>
               <span style={{ fontSize: '13px', color: '#888' }}><i className="fa-regular fa-calendar" /> Annual Term I Event &bull; Highlands Trail Course</span>
             </div>
           </div>
@@ -206,12 +206,12 @@ export default async function QuickLinkPage({ params }) {
   return (
     <Page
       title="Quick Links Hub"
-      subtitle="PLEASANT VIEW PORTAL GATEWAYS"
-      image="/images/banner_1_a.webp"
+      subtitle="PAAV-GITOMBO PORTAL GATEWAYS"
+      image="/images/campus/hero-prayer.jpg"
     >
       <div className="quick-link-content">
         <span className="lead-badge">ESSENTIAL RESOURCES</span>
-        <h2>Pleasant View Schools &ndash; Quick Links</h2>
+        <h2>PAAV-Gitombo Community School &ndash; Quick Links</h2>
         <div className="gold-divider" style={{ marginLeft: 0 }} />
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', margin: '30px 0' }}>

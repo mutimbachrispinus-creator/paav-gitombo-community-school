@@ -9,12 +9,12 @@ export default async function News() {
   const posts = await q('SELECT p.*, s.name sname FROM posts p LEFT JOIN schools s ON s.id=p.school_id ORDER BY p.id DESC');
 
   return (
-    <Page title="News & Updates" subtitle="CAMPUS HAPPENINGS" image="/images/banner_3_a.webp">
+    <Page title="News & Updates" subtitle="CAMPUS HAPPENINGS" image="/images/campus/page-header-students.png">
       <div className="news-grid">
         {posts.map(p => (
           <div key={p.id} className="single-news-item">
             <Link className="single-news-image" href={`/news/${p.slug}`}>
-              <img src={p.image || '/images/banner_2_a.webp'} alt={p.title} />
+              <img src={p.image || '/images/campus/our-school-1.png'} alt={p.title} />
               <div className="news-arrow-badge">
                 <i className="fa-solid fa-arrow-right-long" />
               </div>

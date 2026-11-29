@@ -10,41 +10,41 @@ export default function Slider({ slides = [], base = '' }) {
     return () => clearInterval(t);
   }, []);
   const defaultImages = [
-    '/images/banner_1_a.webp',
-    '/images/banner_2_a.webp',
-    '/images/banner_3_a.webp',
-    '/images/hero_science_lab.jpg',
-    '/images/hero_sports_field.jpg',
-    '/images/hero_library_learning.jpg'
+    '/images/campus/hero-prayer.jpg',
+    '/images/campus/hero-kindergarten.jpg',
+    '/images/campus/hero-whole-school.jpg',
+    '/images/campus/grade-9-2026.jpg',
+    '/images/campus/happy-field.jpg',
+    '/images/campus/library-reading.jpg'
   ];
 
   const safeSlides = slides.length > 0 ? slides : [
     {
-      image: '/images/hero_science_lab.jpg',
-      headline: 'PLEASANT VIEW SCHOOLS',
-      sub: 'Our Aim is Victory — Transforming Hearts, Minds, Bodies and Souls of Tomorrow’s Leaders',
-      button_text: 'Discover More',
-      button_link: '/#pillars',
-      button_alt_text: 'Book A Visit',
-      button_alt_link: '/contact#visit'
+      image: '/images/campus/hero-prayer.jpg',
+      headline: 'TRANSFORMING THE GITOMBO COMMUNITY: ONE CHILD, ONE FAMILY AT A TIME',
+      sub: 'Your support helps us equip over 230 learners with Christ-centered CBC skills, nutritious daily meals, hope, and opportunities for a brighter future.',
+      button_text: 'Donate & Support',
+      button_link: '/donate',
+      button_alt_text: 'Discover Our Story',
+      button_alt_link: '/about'
     },
     {
-      image: '/images/hero_sports_field.jpg',
-      headline: `${years} YEARS OF ACADEMIC EXCELLENCE`,
-      sub: 'Outstanding KPSEA (EE — Exceeding Expectations) and KJSEA (ME1) distinction, with maiden KCSE B+ university transition',
-      button_text: 'Our Academics',
-      button_link: '/about#academics',
-      button_alt_text: 'Admissions Desk',
-      button_alt_link: '/contact'
+      image: '/images/campus/hero-kindergarten.jpg',
+      headline: `${years} YEARS OF IMPACT IN GITOMBO (EST. 2014)`,
+      sub: 'Every Child Matters — from CBC ECDE, Primary & Junior School to ICT, 4K agriculture, music, Thursday debates, and 25+ sponsored high school & college scholars.',
+      button_text: 'Take a Photo Tour',
+      button_link: '/pictorial',
+      button_alt_text: 'Explore CBC Levels',
+      button_alt_link: '/academics'
     },
     {
-      image: '/images/hero_library_learning.jpg',
-      headline: 'HOLISTIC CHARACTER & MENTORSHIP',
-      sub: 'Cultivating sportsmanship, physical resilience, teamwork, and Christian leadership on expansive green grounds',
-      button_text: 'Campus Life',
-      button_link: '/about#life',
-      button_alt_text: 'Book a Campus Tour',
-      button_alt_link: '/contact#visit'
+      image: '/images/campus/hero-whole-school.jpg',
+      headline: 'EMPOWERING THE FUTURE THROUGH CHRIST-CENTERED EDUCATION',
+      sub: 'Building Gitombo Village’s first Senior School while nurturing over 1,500 community members through Sunday School, Pillars micro-loans, and clean water.',
+      button_text: 'Build Senior School',
+      button_link: '/donate#senior-school',
+      button_alt_text: 'Visit Gitombo Campus',
+      button_alt_link: '/admissions#visit'
     }
   ];
 
@@ -99,14 +99,10 @@ export default function Slider({ slides = [], base = '' }) {
   const secondaryText = active?.button_alt_text || 'Book a Campus Tour';
   const secondaryLink = active?.button_alt_link || (base ? base + '/visit' : '/contact#visit');
 
-  // Clean, robust headline strictly splitting PLEASANT VIEW
+  // Clean, robust headline strictly splitting PAAV-GITOMBO
   const rawHeadline = String(active?.headline || '').trim();
-  const activeHeadline = syncHeritageYearsText(rawHeadline || `${years} YEARS OF ACADEMIC EXCELLENCE`)
-    .replace(/PLEASANTVIEW/g, 'PLEASANT VIEW')
-    .replace(/Pleasantview/g, 'Pleasant View');
-  const activeSub = syncHeritageYearsText(String(active?.sub || ''))
-    .replace(/PLEASANTVIEW/g, 'PLEASANT VIEW')
-    .replace(/Pleasantview/g, 'Pleasant View');
+  const activeHeadline = syncHeritageYearsText(rawHeadline || `MORE THAN ACADEMICS — SINCE 2014`);
+  const activeSub = syncHeritageYearsText(String(active?.sub || ''));
 
   return (
     <header
@@ -137,9 +133,9 @@ export default function Slider({ slides = [], base = '' }) {
       <div className="wrapper" style={{ position: 'relative', zIndex: 12 }}>
         <div className="hero-content">
           <div className="hero-eyebrow">
-            <span>ESTABLISHED 1998</span>
+            <span>ESTABLISHED 2014</span>
             <span className="hero-eyebrow-sep">&bull;</span>
-            <span>GITHUNGURI, KIAMBU</span>
+            <span>GITOMBO, KIAMBU COUNTY</span>
           </div>
 
           <h1 className="hero-main-title">
@@ -147,7 +143,7 @@ export default function Slider({ slides = [], base = '' }) {
           </h1>
 
           <p className="hero-sub-text">
-            {activeSub || 'Our Aim is Victory — Transforming Hearts, Minds, Bodies and Souls of Tomorrow’s Leaders.'}
+            {activeSub || 'More Than Academics — Transforming Hearts, Minds, Bodies and Souls of Tomorrow’s Leaders.'}
           </p>
 
           <div className="hero-actions">

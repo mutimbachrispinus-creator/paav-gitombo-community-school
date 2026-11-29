@@ -1,5 +1,5 @@
 {
-  "name": "pleasantview-academy",
+  "name": "paav-gitombo-community-school",
   "private": true,
   "scripts": {
     "postinstall": "node scripts/patch-next-bin.mjs",

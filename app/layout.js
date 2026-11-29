@@ -11,12 +11,12 @@ import QuickSearchModal from '@/components/QuickSearchModal';
 import AccessibilityDrawer from '@/components/AccessibilityDrawer';
 
 export const metadata = {
-  metadataBase: new URL('https://pleasantviewschools.co.ke'),
+  metadataBase: new URL('https://paavgitomboschool.com'),
   title: {
-    default: 'PLEASANT VIEW SCHOOLS | OUR AIM IS VICTORY',
-    template: '%s | PLEASANT VIEW SCHOOLS'
+    default: 'PAAV-GITOMBO COMMUNITY SCHOOL | MORE THAN ACADEMICS',
+    template: '%s | PAAV-GITOMBO COMMUNITY SCHOOL'
   },
-  description: 'Pleasant View Schools — Our Aim is Victory. Leading Christian Day and Boarding Schools in Githunguri, Kiambu County.',
+  description: 'PAAV-Gitombo Community School — More Than Academics. Leading Christian Day and Boarding Schools in Gitombo, Kiambu County.',
   manifest: '/manifest.json',
   icons: {
     icon: [
@@ -30,16 +30,16 @@ export const metadata = {
     ]
   },
   openGraph: {
-    title: 'PLEASANT VIEW SCHOOLS | OUR AIM IS VICTORY',
-    description: 'Pleasant View Schools — Our Aim is Victory. Leading Christian Day and Boarding Schools in Githunguri, Kiambu County.',
-    url: 'https://pleasantviewschools.co.ke',
-    siteName: 'Pleasant View Schools',
+    title: 'PAAV-GITOMBO COMMUNITY SCHOOL | MORE THAN ACADEMICS',
+    description: 'PAAV-Gitombo Community School — More Than Academics. Leading Christian Day and Boarding Schools in Gitombo, Kiambu County.',
+    url: 'https://paavgitomboschool.com',
+    siteName: 'PAAV-Gitombo Community School',
     images: [
       {
-        url: 'https://pleasantviewschools.co.ke/logo.png',
+        url: 'https://paavgitomboschool.com/logo.png',
         width: 512,
         height: 512,
-        alt: 'Pleasant View Schools Logo'
+        alt: 'PAAV-Gitombo Community School Logo'
       }
     ],
     locale: 'en_KE',
@@ -47,9 +47,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PLEASANT VIEW SCHOOLS | OUR AIM IS VICTORY',
-    description: 'Leading Christian Day and Boarding Schools in Githunguri, Kiambu County.',
-    images: ['https://pleasantviewschools.co.ke/logo.png']
+    title: 'PAAV-GITOMBO COMMUNITY SCHOOL | MORE THAN ACADEMICS',
+    description: 'Leading Christian Day and Boarding Schools in Gitombo, Kiambu County.',
+    images: ['https://paavgitomboschool.com/logo.png']
   }
 };
 
@@ -74,20 +74,20 @@ export default async function RootLayout({ children }) {
     quickLinks = [];
   }
 
-  const phone = settings.phone || process.env.SCHOOL_PHONE || '+254 711 689 913';
-  const email = settings.email || process.env.SCHOOL_EMAIL || 'info@pleasantviewschools.co.ke';
-  const mapsUrl = settings.maps_url || 'https://maps.app.goo.gl/iBXf1M86VKxqAEft5';
-  const whatsappUrl = settings.whatsapp_url || 'https://wa.me/254711689913?text=Hello%20Pleasant%20View%20Schools,%20I%20would%20like%20to%20inquire%20about%20admissions.';
+  const phone = settings.phone || process.env.SCHOOL_PHONE || '+254 758 922 915';
+  const email = settings.email || process.env.SCHOOL_EMAIL || 'info@paavgitomboschool.com';
+  const mapsUrl = settings.maps_url || 'https://www.google.com/maps/search/?api=1&query=PAAV-Gitombo+community+school,+XR69%2BP2H,+Gitombo,+Kiambu+County';
+  const whatsappUrl = settings.whatsapp_url || 'https://wa.me/254758922915?text=Hello%20PAAV-Gitombo%20Community%20School%2C%20I%20would%20like%20to%20inquire.';
   const adminPath = '/staff-portal';
 
   const socials = [
-    { icon: 'fa-brands fa-whatsapp', url: whatsappUrl, label: 'WhatsApp (+254 711 689 913)' },
-    { icon: 'fa-brands fa-facebook-f', url: settings.social_facebook || 'https://www.facebook.com/PleasantViewSchools98', label: 'Facebook' },
-    { icon: 'fa-brands fa-instagram', url: settings.social_instagram || 'https://www.instagram.com/pleasant_view_schools?mdxt=MWM2eDZvZGxhOTBlZA==', label: 'Instagram' },
-    { icon: 'fa-brands fa-youtube', url: settings.social_youtube || 'https://youtube.com/@pleasantviewschools?si=ot3wZjmIo517hyZm', label: 'YouTube' },
-    { icon: 'fa-brands fa-x-twitter', url: settings.social_twitter || 'https://x.com/pleasantview_ke', label: 'Twitter/X' },
-    { icon: 'fa-brands fa-linkedin-in', url: settings.social_linkedin || 'https://linkedin.com/company/pleasantview-schools', label: 'LinkedIn' },
-    { icon: 'fa-brands fa-tiktok', url: settings.social_tiktok || 'https://tiktok.com/@pleasantviewschools', label: 'TikTok' }
+    { icon: 'fa-brands fa-whatsapp', url: whatsappUrl, label: 'WhatsApp (+254 758 922 915)' },
+    { icon: 'fa-brands fa-facebook-f', url: settings.social_facebook || 'https://www.facebook.com/PAAVGitombo', label: 'Facebook' },
+    { icon: 'fa-brands fa-instagram', url: settings.social_instagram || 'https://www.instagram.com/paavgitombo/', label: 'Instagram' },
+    { icon: 'fa-brands fa-youtube', url: settings.social_youtube || 'https://www.youtube.com/watch?v=EuZuPsMAtvE', label: 'YouTube' },
+    { icon: 'fa-brands fa-x-twitter', url: settings.social_twitter || 'https://www.hopegitombo.org/', label: 'Twitter/X' },
+    { icon: 'fa-brands fa-linkedin-in', url: settings.social_linkedin || 'https://www.coloradogives.org/donate/Paav-gitombo', label: 'LinkedIn' },
+    { icon: 'fa-brands fa-tiktok', url: settings.social_tiktok || 'https://www.facebook.com/PAAVGitombo', label: 'TikTok' }
   ].filter(s => Boolean(s.url));
 
   return (
@@ -109,12 +109,12 @@ export default async function RootLayout({ children }) {
         <link rel="icon" href="/images/pwa_icon_512.png" type="image/png" sizes="512x512" />
         <link rel="apple-touch-icon" href="/logo.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-        <meta property="og:image" content="https://pleasantviewschools.co.ke/logo.png" />
+        <meta property="og:image" content="https://paavgitomboschool.com/logo.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="512" />
         <meta property="og:image:height" content="512" />
-        <meta property="og:image:alt" content="Pleasant View Schools Logo" />
-        <meta name="twitter:image" content="https://pleasantviewschools.co.ke/logo.png" />
+        <meta property="og:image:alt" content="PAAV-Gitombo Community School Logo" />
+        <meta name="twitter:image" content="https://paavgitomboschool.com/logo.png" />
         <meta name="theme-color" content="#1E232A" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -125,18 +125,18 @@ export default async function RootLayout({ children }) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'EducationalOrganization',
-              name: 'Pleasant View Schools',
-              alternateName: ['Pleasant View Academy', 'Pleasant View Senior School', 'Pleasant View JSS'],
-              url: 'https://pleasantviewschools.co.ke',
-              logo: 'https://pleasantviewschools.co.ke/logo.png',
-              image: 'https://pleasantviewschools.co.ke/images/hero_science_lab.jpg',
-              description: 'Leading Christian day and boarding schools in Githunguri, Kiambu County offering Early Learning, Primary, Junior Secondary (JSS), and Senior High School education.',
-              foundingDate: '1998',
-              slogan: 'Our Aim is Victory',
+              name: 'PAAV-Gitombo Community School',
+              alternateName: ['PAAV-Gitombo Academy', 'PAAV-Gitombo Senior School & Sponsorship', 'PAAV-Gitombo JSS'],
+              url: 'https://paavgitomboschool.com',
+              logo: 'https://paavgitomboschool.com/logo.png',
+              image: 'https://paavgitomboschool.com/images/campus/club-computer.png',
+              description: 'Leading Christian day and boarding schools in Gitombo, Kiambu County offering Early Learning, Primary, Junior Secondary (JSS), and Senior High School education.',
+              foundingDate: '2014',
+              slogan: 'More Than Academics',
               address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'Githunguri, Komothai Subcounty',
-                addressLocality: 'Githunguri',
+                streetAddress: 'Gitombo, Komothai Subcounty',
+                addressLocality: 'Gitombo',
                 addressRegion: 'Kiambu County',
                 addressCountry: 'KE'
               },
@@ -171,33 +171,33 @@ export default async function RootLayout({ children }) {
           target="_blank"
           rel="noopener noreferrer"
           className="floating-whatsapp-btn"
-          aria-label="Chat with Pleasant View Schools on WhatsApp"
-          title="Chat on WhatsApp (0711 689 913)"
+          aria-label="Chat with PAAV-Gitombo Community School on WhatsApp"
+          title="Chat on WhatsApp (0758 922 915)"
         >
           <i className="fa-brands fa-whatsapp" />
         </a>
 
         {children}
 
-        {/* FOOTER (Exact St Andrew's Turi Styling & Pleasant View Branding) */}
+        {/* FOOTER (Exact St Andrew's Turi Styling & PAAV-Gitombo Branding) */}
         <footer>
           <div className="wrapper">
             <div className="footer-col logo">
               <Link href="/" className="brand-logo" style={{ color: 'var(--primary-navy)' }}>
                 <div className="brand-crest-container">
                   <img
-                    src="/images/pvs_crest.png?v=20261107b"
-                    alt="Pleasant View Schools Official Crest"
+                    src="/images/paav_crest.svg"
+                    alt="PAAV-Gitombo Community School Official Crest"
                     className="brand-crest-img"
                   />
                 </div>
                 <div className="brand-text">
-                  <h1 style={{ color: 'var(--primary-navy)' }}>PLEASANT VIEW SCHOOLS</h1>
-                  <small style={{ color: 'var(--gold-accent)', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>OUR AIM IS VICTORY &bull; Est. 1998</small>
+                  <h1 style={{ color: 'var(--primary-navy)' }}>PAAV-GITOMBO COMMUNITY SCHOOL</h1>
+                  <small style={{ color: 'var(--gold-accent)', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>MORE THAN ACADEMICS &bull; Est. 2014</small>
                 </div>
               </Link>
               <p style={{ marginTop: '18px' }}>
-                A leading Christian-ethos group of day and boarding schools offering Competency Based Education (CBE) and senior academic pathways. Founded in 1998 in Githunguri, Komothai Subcounty, Kiambu County.
+                A Christ-centred community school offering ECDE, Primary, Junior Secondary, and Senior School education. Founded in 2014 in Gitombo &apos;B&apos;, Komothai, Kiambu County — More Than Academics.
               </p>
               <div className="footer-socials">
                 {socials.map((s, idx) => (
@@ -218,8 +218,8 @@ export default async function RootLayout({ children }) {
             <div className="footer-col contact">
               <h5 className="column-title">Contact Us</h5>
               <p>
-                <strong>Pleasant View Schools Main Campus</strong><br />
-                Githunguri, Komothai Subcounty<br />
+                <strong>PAAV-Gitombo Community School Main Campus</strong><br />
+                Gitombo, Komothai Subcounty<br />
                 Kiambu County, Kenya<br /><br />
                 <a
                   href={mapsUrl}
@@ -255,7 +255,7 @@ export default async function RootLayout({ children }) {
               <h5 className="column-title">Our Schools &amp; Portals</h5>
               <ul>
                 {schList.map(s => {
-                  const cleanName = String(s.name || '').replace(/pleasantview/gi, 'Pleasant View');
+                  const cleanName = String(s.name || '');
                   const cleanCat = String(s.category || 'School').replace(/CBC/g, 'CBE');
                   return (
                     <li key={s.id}>
@@ -266,7 +266,7 @@ export default async function RootLayout({ children }) {
                 <li><Link href="/pictorial">School Pictorial &amp; Gallery</Link></li>
                 <li><Link href="/news">Latest News &amp; Notices</Link></li>
                 <li><Link href="/admissions#visit">Book Campus Tour</Link></li>
-                <li><Link href="/careers">Working at Pleasant View</Link></li>
+                <li><Link href="/careers">Working at PAAV-Gitombo</Link></li>
                 <li><Link href={adminPath}>Staff Portal</Link></li>
               </ul>
             </div>
@@ -284,7 +284,7 @@ export default async function RootLayout({ children }) {
         <div className="copyright-bar">
           <div className="wrapper">
             <div className="copy">
-              &copy; {new Date().getFullYear()} Pleasant View Schools. All Rights Reserved. &ldquo;Our Aim is Victory&rdquo;
+              &copy; {new Date().getFullYear()} PAAV-Gitombo Community School. All Rights Reserved. &ldquo;More Than Academics&rdquo;
             </div>
             <ul className="copyright-links">
               <li><Link href="/privacy">Privacy Policy</Link></li>

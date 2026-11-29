@@ -3,8 +3,8 @@ import Page from '@/components/Page';
 import { getLeadershipMessages, getYearsOfExistence } from '@/lib/db';
 
 export const metadata = {
-  title: 'Leadership & Governance | Pleasant View Schools',
-  description: 'Meet the Board of Directors, Executive Principal, Heads of Institutions, and academic leadership team guiding Pleasant View Schools in Githunguri, Kiambu County.'
+  title: 'Leadership & Governance | PAAV-Gitombo Community School',
+  description: 'Meet the Board of Directors, Executive Principal, Heads of Institutions, and academic leadership team guiding PAAV-Gitombo Community School in Gitombo, Kiambu County.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -17,7 +17,7 @@ export default async function LeadershipPage() {
     <Page
       title="Leadership & Governance"
       subtitle="STEWARDSHIP & VISION"
-      image="/images/banner_3_a.webp"
+      image="/images/campus/page-header-students.png"
     >
       <div style={{ width: '100%', padding: '0 0 60px' }}>
         {/* INTRODUCTORY SECTION */}
@@ -28,7 +28,7 @@ export default async function LeadershipPage() {
           </h2>
           <div className="gold-divider" style={{ margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '17px', color: '#4b5563', lineHeight: 1.8 }}>
-            At Pleasant View Schools, leadership is servant leadership. Our Board of Directors, Executive Principal, and Heads of Institutions bring decades of educational expertise and an unwavering commitment to the academic and spiritual flourishing of every scholar.
+            At PAAV-Gitombo Community School, leadership is servant leadership. Our Board of Directors, Executive Principal, and Heads of Institutions bring decades of educational expertise and an unwavering commitment to the academic and spiritual flourishing of every scholar.
           </p>
         </div>
 
@@ -54,7 +54,7 @@ export default async function LeadershipPage() {
               <div key={lm.id || idx} className="leadership-profile-card">
                 <div
                   className="profile-img-header"
-                  style={{ backgroundImage: `url('${lm.image || '/images/banner_3_a.webp'}')` }}
+                  style={{ backgroundImage: `url('${lm.image || '/images/campus/page-header-students.png'}')` }}
                 >
                   <span className="profile-role-badge">
                     {lm.role || 'Leadership'}

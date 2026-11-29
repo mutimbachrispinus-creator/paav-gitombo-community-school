@@ -7,7 +7,7 @@
   <xsl:template match="/">
     <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
       <head>
-        <title>XML Sitemap | Pleasant View Schools</title>
+        <title>XML Sitemap | PAAV-Gitombo Community School</title>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <style type="text/css">
@@ -138,12 +138,12 @@
       <body>
         <div class="container">
           <div class="header">
-            <h1>Pleasant View Schools — XML Sitemap</h1>
-            <p>This is an XML sitemap generated for search engines (Google, Bing, Yahoo) to crawl and index pleasantviewschools.co.ke. Formatted with XSL styling for human browser preview.</p>
+            <h1>PAAV-Gitombo Community School — XML Sitemap</h1>
+            <p>This is an XML sitemap generated for search engines (Google, Bing, Yahoo) to crawl and index paavgitomboschool.com. Formatted with XSL styling for human browser preview.</p>
           </div>
           <div class="info-bar">
             <div>This sitemap indexes <strong><xsl:value-of select="count(sitemap:urlset/sitemap:url)"/></strong> canonical URLs.</div>
-            <div>Domain: <strong>https://pleasantviewschools.co.ke</strong></div>
+            <div>Domain: <strong>https://paavgitomboschool.com</strong></div>
           </div>
           <div class="table-wrapper">
             <table>
@@ -192,8 +192,8 @@
             </table>
           </div>
           <div class="footer">
-            <span>Pleasant View Schools, Kiambu County • All Rights Reserved</span>
-            <span><a href="https://pleasantviewschools.co.ke/">Back to Website →</a></span>
+            <span>PAAV-Gitombo Community School, Gitombo ‘B’, Kiambu County • All Rights Reserved</span>
+            <span><a href="https://paavgitomboschool.com/">Back to Website →</a></span>
           </div>
         </div>
       </body>

@@ -7,7 +7,7 @@ export default function CookieConsent() {
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem('pvs_cookie_consent');
+      const stored = localStorage.getItem('paav_cookie_consent');
       if (!stored) {
         // Small delay so page renders gracefully first
         const t = setTimeout(() => setVisible(true), 1200);
@@ -18,8 +18,8 @@ export default function CookieConsent() {
 
   const handleChoice = type => {
     try {
-      localStorage.setItem('pvs_cookie_consent', type);
-      localStorage.setItem('pvs_cookie_consent_date', new Date().toISOString());
+      localStorage.setItem('paav_cookie_consent', type);
+      localStorage.setItem('paav_cookie_consent_date', new Date().toISOString());
     } catch {}
     setVisible(false);
   };
@@ -67,7 +67,7 @@ export default function CookieConsent() {
             Cookie &amp; Privacy Consent
           </h4>
           <p style={{ margin: '0 0 16px', fontSize: '13.5px', color: 'rgba(255, 255, 255, 0.85)', lineHeight: 1.55 }}>
-            Pleasant View Schools uses essential cookies to ensure safe portal logins and anonymous analytics to improve our campus web services in accordance with Kenya&apos;s Data Protection Act 2019.
+            PAAV-Gitombo Community School uses essential cookies to ensure safe portal logins and anonymous analytics to improve our campus web services in accordance with Kenya&apos;s Data Protection Act 2019.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>

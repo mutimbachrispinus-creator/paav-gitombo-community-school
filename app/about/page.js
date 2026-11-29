@@ -20,16 +20,16 @@ export default async function About() {
 
   return (
     <Page
-      title="About Pleasant View Schools"
+      title="About PAAV-Gitombo Community School"
       subtitle="OUR HERITAGE & VISION"
-      image="/images/banner_3_a.webp"
+      image="/images/campus/page-header-students.png"
     >
-      <span className="lead-badge" id="why-pleasantview">OUR FOUNDATION</span>
-      <h2>A Legacy of Educational Eminence</h2>
+      <span className="lead-badge" id="our-foundation">OUR FOUNDATION</span>
+      <h2>A Legacy of Educational Eminence &amp; Faith</h2>
       <div className="gold-divider" style={{ marginLeft: 0 }} />
 
       <p style={{ fontSize: '18px', lineHeight: 1.8, marginBottom: '25px', color: '#333' }}>
-        Founded in 1998, Pleasant View Schools has grown from a visionary primary institution into one of the most respected private Christian-ethos day and boarding school networks in Kenya. Situated amidst the scenic, peaceful highlands of Githunguri, Komothai Subcounty, Kiambu County, our campuses provide a serene sanctuary where learners thrive intellectually, spiritually, and socially.
+        Envisioned in 2003 and opened in 2014, PAAV-Gitombo Community School has grown from a modest mabati classroom with just three children into a flourishing, holistic Christian community school in Gitombo &apos;B&apos;, Kiambu County. Our campus provides a serene, nurturing environment where 230+ learners thrive intellectually, spiritually, and socially.
       </p>
 
       <div style={{ background: 'var(--soft-bg)', padding: '30px', borderRadius: '6px', borderLeft: '4px solid var(--primary-navy)', margin: '30px 0' }}>
@@ -62,7 +62,7 @@ export default async function About() {
             <li><strong>Appreciation</strong></li>
           </ul>
           <p style={{ fontSize: '14px', color: '#666', margin: 0, fontStyle: 'italic' }}>
-            Motto: &ldquo;{s.motto || 'Our Aim is Victory'}&rdquo;
+            Motto: &ldquo;{s.motto || 'More Than Academics'}&rdquo;
           </p>
         </div>
       </div>
@@ -87,7 +87,7 @@ export default async function About() {
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '14px' }}>
                   <img
-                    src={lm.image || '/images/banner_3_a.webp'}
+                    src={lm.image || '/images/campus/page-header-students.png'}
                     alt={lm.name}
                     style={{ width: '68px', height: '68px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--gold-accent)', flexShrink: 0 }}
                   />
@@ -116,13 +116,13 @@ export default async function About() {
       {/* YEARS OF EXISTENCE & ACADEMIC EMINENCE */}
       <h3 id="legacy" style={{ marginTop: '45px', marginBottom: '15px' }}>{years} Years of Existence &amp; Institutional Population (1000+)</h3>
       <p style={{ lineHeight: 1.85, fontSize: '16px', marginBottom: '20px', color: '#444' }}>
-        Across our {years} years of existence, Pleasant View has consistently maintained distinguished scholastic performance with a mathematically tallied institutional population of <strong>1,050 scholars (1,000+)</strong>&mdash;comprising <strong>600 boarding scholars</strong> and <strong>450 day scholars</strong> across our Early Learning, Primary, Junior Secondary (JSS), and Senior High School divisions. Our scholars achieve an institutional average of <strong>EE (Exceeding Expectations)</strong> in KPSEA and <strong>ME1 (Meeting Expectations &ndash; Top Tier)</strong> in KJSEA, positioning our scholars permanently among the top 10 academic institutions across Kiambu County. In 2016, answering the earnest appeal of our parent community, we established our celebrated Senior School, which achieved a historic maiden mean grade of <strong>B+</strong> in KCSE examinations. As the 8-4-4 system concludes at the end of next year, our Senior School is dynamically transitioning into the <strong>Kenya Senior School Education Assessment (KSSEA)</strong>.
+        Across our {years} years of existence, PAAV-Gitombo has consistently maintained distinguished scholastic performance with a mathematically tallied institutional population of <strong>1,050 scholars (1,000+)</strong>&mdash;comprising <strong>600 boarding scholars</strong> and <strong>450 day scholars</strong> across our Early Learning, Primary, Junior Secondary (JSS), and Senior High School divisions. Our scholars achieve an institutional average of <strong>EE (Exceeding Expectations)</strong> in KPSEA and <strong>ME1 (Meeting Expectations &ndash; Top Tier)</strong> in KJSEA, positioning our scholars permanently among the top 10 academic institutions across Kiambu County. In 2016, answering the earnest appeal of our parent community, we established our celebrated Senior School, which achieved a historic maiden mean grade of <strong>B+</strong> in KCSE examinations. As the 8-4-4 system concludes at the end of next year, our Senior School is dynamically transitioning into the <strong>Kenya Senior School Education Assessment (KSSEA)</strong>.
       </p>
 
       {/* CBE TRANSITION & STEM */}
       <h3 id="cbc" style={{ marginTop: '45px', marginBottom: '15px' }}>Competency Based Education (CBE Pathways &amp; STEM)</h3>
       <p style={{ lineHeight: 1.85, fontSize: '16px', marginBottom: '20px', color: '#444' }}>
-        Pleasant View has seamlessly pioneered Kenya’s Competency Based Education framework across Early Years, Primary, and Junior Secondary (JSS) levels. With fully equipped Pre-Technical, Integrated Science, Agriculture, and Digital STEM hubs, our learners transition from theoretical rote memorization into real-world innovation, scientific inquiry, and ethical problem solving.
+        PAAV-Gitombo has seamlessly pioneered Kenya’s Competency Based Education framework across Early Years, Primary, and Junior Secondary (JSS) levels. With fully equipped Pre-Technical, Integrated Science, Agriculture, and Digital STEM hubs, our learners transition from theoretical rote memorization into real-world innovation, scientific inquiry, and ethical problem solving.
       </p>
 
       {/* CHRISTIAN ETHOS */}
@@ -135,7 +135,7 @@ export default async function About() {
       <h3 id="grounds-accommodation" style={{ marginTop: '45px', marginBottom: '15px' }}>Grounds, Boarding &amp; Modern Accommodation</h3>
       <div id="boarding">
         <p style={{ lineHeight: 1.85, fontSize: '16px', marginBottom: '20px', color: '#444' }}>
-          Spread across scenic, serene acreage in Githunguri, Pleasant View offers modern boarding dormitories from Grade 4 upwards. Resident houseparents, dedicated matrons, 24/7 security, hot water showers, and nutritious dining ensure every child feels secure, comfortable, and cherished in a home-away-from-home setting.
+          Spread across scenic, serene acreage in Gitombo, PAAV-Gitombo offers modern boarding dormitories from Grade 4 upwards. Resident houseparents, dedicated matrons, 24/7 security, hot water showers, and nutritious dining ensure every child feels secure, comfortable, and cherished in a home-away-from-home setting.
         </p>
       </div>
 
@@ -151,7 +151,7 @@ export default async function About() {
           </Link>
         </div>
         <p style={{ lineHeight: 1.8, fontSize: '15.5px', color: '#555', marginBottom: '22px' }}>
-          Explore daily moments of science laboratory discovery, sports, classroom excellence, pastoral boarding care, and vibrant community life across Pleasant View Schools.
+          Explore daily moments of science laboratory discovery, sports, classroom excellence, pastoral boarding care, and vibrant community life across PAAV-Gitombo Community School.
         </p>
         {Array.isArray(photos) && photos.length > 0 && (
           <PictorialGallery
@@ -168,7 +168,7 @@ export default async function About() {
       <h3 id="policies" style={{ marginTop: '45px', marginBottom: '15px' }}>School Policies, Inspection Reports &amp; Safeguarding</h3>
       <div style={{ background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '6px', padding: '24px', margin: '20px 0 35px' }}>
         <p style={{ fontSize: '15px', color: '#555', lineHeight: 1.7, margin: '0 0 15px' }}>
-          Pleasant View maintains strict adherence to Ministry of Education guidelines and international best practices for child safeguarding, health, sanitation, and data protection.
+          PAAV-Gitombo maintains strict adherence to Ministry of Education guidelines and international best practices for child safeguarding, health, sanitation, and data protection.
         </p>
         <ul style={{ lineHeight: 2, color: '#444', paddingLeft: '20px' }}>
           <li><i className="fa-solid fa-file-pdf" style={{ color: 'var(--gold-accent)', marginRight: '8px' }} /> <strong>Ministry Quality Assurance &amp; Standards Report:</strong> Rated Exemplary</li>
@@ -184,7 +184,7 @@ export default async function About() {
           Academic Assessment &amp; Examination Distinctions
         </h3>
         <p style={{ lineHeight: 1.8, fontSize: '15.5px', color: '#555', marginBottom: '24px' }}>
-          Pleasant View Schools maintains exemplary assessment benchmarks managed directly by our academic administration. Below are the verified results for both external national examinations (KPSEA, KJSEA, Senior KCSE) and our continuous in-school formative evaluations.
+          PAAV-Gitombo Community School maintains exemplary assessment benchmarks managed directly by our academic administration. Below are the verified results for both external national examinations (KPSEA, KJSEA, Senior KCSE) and our continuous in-school formative evaluations.
         </p>
 
         {/* NATIONAL EXTERNAL EXAMS */}

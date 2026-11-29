@@ -21,9 +21,9 @@ export default function HeaderNav({
     return () => clearInterval(t);
   }, []);
 
-  const phone = settings.phone || '+254 711 689 913';
-  const mapsUrl = settings.maps_url || 'https://maps.app.goo.gl/iBXf1M86VKxqAEft5';
-  const whatsappUrl = settings.whatsapp_url || 'https://wa.me/254711689913?text=Hello%20Pleasant%20View%20Schools,%20I%20would%20like%20to%20inquire%20about%20admissions.';
+  const phone = settings.phone || '+254 758 922 915';
+  const mapsUrl = settings.maps_url || 'https://www.google.com/maps/search/?api=1&query=PAAV-Gitombo+community+school,+XR69%2BP2H,+Gitombo,+Kiambu+County';
+  const whatsappUrl = settings.whatsapp_url || 'https://wa.me/254758922915?text=Hello%20PAAV-Gitombo%20Community%20School%2C%20I%20would%20like%20to%20inquire.';
 
   // Sticky header background transition on scroll
   useEffect(() => {
@@ -61,18 +61,18 @@ export default function HeaderNav({
       <nav className={`main-nav ${isScrolled ? 'scrolled' : ''}`} id="mainNav" aria-label="Main Navigation">
         <div className="wrapper">
           {/* THE OFFICIAL CREST LOGO (Occupies Proud Space like St Andrew's Turi) */}
-          <Link href="/" className="brand-logo" title="Pleasant View Schools - Our Aim is Victory">
+          <Link href="/" className="brand-logo" title="PAAV-Gitombo Community School - More Than Academics">
             <div className="brand-crest-container">
               <img
-                src="/images/pvs_crest.png?v=20261107b"
-                alt="Pleasant View Schools Official Crest"
+                src="/images/paav_crest.svg"
+                alt="PAAV-Gitombo Community School Official Crest"
                 className="brand-crest-img"
               />
             </div>
             {/* TEXT BRANDING FOR SCREEN READERS AND EXPANDED CONTEXT */}
             <div className="brand-text header-brand-text">
-              <h1>PLEASANT VIEW SCHOOLS</h1>
-              <small>OUR AIM IS VICTORY &bull; EST. 1998</small>
+              <h1>PAAV-GITOMBO COMMUNITY SCHOOL</h1>
+              <small>MORE THAN ACADEMICS &bull; EST. 2014</small>
             </div>
           </Link>
 
@@ -99,9 +99,9 @@ export default function HeaderNav({
                   </button>
                 </li>
                 <li>
-                  <Link href="/about#academics" className="top-honors-chip" title="View CBE & KPSEA Distinction Reports">
-                    <i className="fa-solid fa-award" />
-                    <span>Academic Honors</span>
+                  <Link href="/donate" className="top-honors-chip" title="Support PAAV-Gitombo & Senior School Campaign">
+                    <i className="fa-solid fa-heart" />
+                    <span>Donate &amp; Sponsor</span>
                   </Link>
                 </li>
                 <li>
@@ -110,7 +110,7 @@ export default function HeaderNav({
                     target="_blank"
                     rel="noopener noreferrer"
                     className="top-wa-link"
-                    title="Admissions WhatsApp: 0711 689 913"
+                    title="Admissions WhatsApp: 0758 922 915"
                   >
                     <i className="fa-brands fa-whatsapp" /> WhatsApp
                   </a>
@@ -146,25 +146,26 @@ export default function HeaderNav({
                 <li className="has-dropdown">
                   <Link href="/about">About Us <i className="fa-solid fa-angle-down nav-arrow" /></Link>
                   <ul className="sub-menu">
-                    <li><Link href="/about"><strong>About Pleasant View</strong></Link></li>
-                    <li><Link href="/history">Our 28-Year History &amp; Heritage</Link></li>
+                    <li><Link href="/about"><strong>About PAAV-Gitombo</strong></Link></li>
+                    <li><Link href="/history">Our Faith Journey (Est. 2014)</Link></li>
                     <li><Link href="/leadership">Leadership &amp; Governance</Link></li>
                     <li><Link href="/about#vision">Vision, Mission &amp; Values</Link></li>
-                    <li><Link href="/about#christian">Christian Ethos &amp; Mentorship</Link></li>
-                    <li><Link href="/student-life">Student Life &amp; Pastoral Care</Link></li>
-                    <li><Link href="/facilities">Campus Facilities &amp; Grounds</Link></li>
-                    <li><Link href="/#parent-reviews">Parent Reviews &amp; Testimonials</Link></li>
+                    <li><Link href="/about#christian">Christian Ethos &amp; Ministries</Link></li>
+                    <li><Link href="/student-life">Student Life, Meals &amp; Care</Link></li>
+                    <li><Link href="/facilities">Campus Facilities &amp; Labs</Link></li>
+                    <li><Link href="/alumni">Alumni &amp; Sponsorship Cohort</Link></li>
+                    <li><Link href="/#parent-reviews">Community &amp; Parent Voices</Link></li>
                   </ul>
                 </li>
 
                 {/* 2. OUR SCHOOLS */}
                 <li className="has-dropdown">
-                  <Link href="/#schools">Our Schools <i className="fa-solid fa-angle-down nav-arrow" /></Link>
+                  <Link href="/#schools">Our Levels <i className="fa-solid fa-angle-down nav-arrow" /></Link>
                   <ul className="sub-menu">
                     {schools.length > 0 ? (
                       schools.map(s => {
-                        const cleanName = String(s.name || '').replace(/pleasantview/gi, 'Pleasant View');
-                        const cleanLevel = String(s.level || s.category || '').replace(/CBC/g, 'CBE').replace(/pleasantview/gi, 'Pleasant View');
+                        const cleanName = String(s.name || '');
+                        const cleanLevel = String(s.level || s.category || '');
                         return (
                           <li key={s.id}>
                             <Link href={`/s/${s.slug}`}>
@@ -178,10 +179,10 @@ export default function HeaderNav({
                       })
                     ) : (
                       <>
-                        <li><Link href="/s/pleasantview-senior">Pleasant View Senior School</Link></li>
-                        <li><Link href="/s/pleasantview-jss">Pleasant View Junior Secondary</Link></li>
-                        <li><Link href="/s/pleasantview-primary">Pleasant View Primary School</Link></li>
-                        <li><Link href="/s/pleasantview-early-learning">Pleasant View Early Learning Centre</Link></li>
+                        <li><Link href="/s/paav-ecde">PAAV-Gitombo ECDE Centre</Link></li>
+                        <li><Link href="/s/paav-primary">PAAV-Gitombo Primary School</Link></li>
+                        <li><Link href="/s/paav-junior">PAAV-Gitombo Junior School</Link></li>
+                        <li><Link href="/s/paav-senior">Senior School &amp; Sponsorship</Link></li>
                       </>
                     )}
                   </ul>
@@ -191,11 +192,11 @@ export default function HeaderNav({
                 <li className="has-dropdown">
                   <Link href="/academics">Academics <i className="fa-solid fa-angle-down nav-arrow" /></Link>
                   <ul className="sub-menu">
-                    <li><Link href="/academics"><strong>Curriculum &amp; Academic Eminence</strong></Link></li>
-                    <li><Link href="/s/pleasantview-jss">Junior Secondary (JSS) &amp; STEM</Link></li>
-                    <li><Link href="/s/pleasantview-senior">Senior School &amp; KSSEA / KCSE</Link></li>
-                    <li><Link href="/facilities#laboratories">Science Laboratories &amp; Robotics</Link></li>
-                    <li><Link href="/academics#honors">National Examination Distinctions</Link></li>
+                    <li><Link href="/academics"><strong>CBC Curriculum &amp; Excellence</strong></Link></li>
+                    <li><Link href="/s/paav-ecde">ECDE Level (Playgroup – PP2)</Link></li>
+                    <li><Link href="/s/paav-primary">Primary Level (Grades 1–6 &amp; KPSEA)</Link></li>
+                    <li><Link href="/s/paav-junior">Junior School (Grades 7–9 &amp; KJSEA)</Link></li>
+                    <li><Link href="/facilities#laboratories">Science &amp; Computer Laboratories</Link></li>
                   </ul>
                 </li>
 
@@ -203,12 +204,11 @@ export default function HeaderNav({
                 <li className="has-dropdown">
                   <Link href="/student-life">School Life <i className="fa-solid fa-angle-down nav-arrow" /></Link>
                   <ul className="sub-menu">
-                    <li><Link href="/student-life"><strong>Student Life &amp; Pastoral Care</strong></Link></li>
-                    <li><Link href="/facilities">Campus Grounds &amp; Facilities</Link></li>
-                    <li><Link href="/co-curricular">Sports, Arts &amp; Co-Curricular</Link></li>
-                    <li><Link href="/pictorial">School Pictorial &amp; Gallery</Link></li>
-                    <li><Link href="/facilities#transport">Monitored Transport Fleet</Link></li>
-                    <li><Link href="/quick-links/term-dates">Term Dates &amp; VISOs</Link></li>
+                    <li><Link href="/student-life"><strong>Ministries, Meals &amp; Student Care</strong></Link></li>
+                    <li><Link href="/co-curricular">4K Club, Debate, Music, Chess &amp; ICT</Link></li>
+                    <li><Link href="/facilities">Baraka, Imani &amp; Soma Houses</Link></li>
+                    <li><Link href="/pictorial">Our Story in Pictures (Gallery)</Link></li>
+                    <li><Link href="/quick-links/term-dates">Calendar &amp; PAAV Events</Link></li>
                   </ul>
                 </li>
 
@@ -216,18 +216,17 @@ export default function HeaderNav({
                 <li className="has-dropdown">
                   <Link href="/admissions">Admissions <i className="fa-solid fa-angle-down nav-arrow" /></Link>
                   <ul className="sub-menu">
-                    <li><Link href="/admissions"><strong>Admissions Hub &amp; How to Apply</strong></Link></li>
-                    <li><Link href="/admissions#requirements">Entry Requirements by Stage</Link></li>
-                    <li><Link href={settings.fees_url || '/admissions#fees'}>Tuition &amp; Fee Schedule Guidelines</Link></li>
-                    <li><Link href="/admissions#visit">Book a Walking Campus Tour</Link></li>
-                    <li><Link href="/admissions#prospectus">Download Information Prospectus</Link></li>
-                    <li><Link href="/admissions#faqs">Frequently Asked Questions</Link></li>
+                    <li><Link href="/admissions"><strong>Admissions Hub &amp; Enrolment</strong></Link></li>
+                    <li><Link href="/admissions#requirements">Entry Stages (ECDE – Grade 9)</Link></li>
+                    <li><Link href="/donate">Donate, Fees &amp; Sponsorships</Link></li>
+                    <li><Link href="/admissions#visit">Visit Gitombo Campus</Link></li>
+                    <li><Link href="/docs/PAAV-10-GREAT-YEARS-Gitombo.pdf" target="_blank">PAAV@10 Impact Report (PDF)</Link></li>
                   </ul>
                 </li>
 
-                {/* 6. ALUMNI */}
+                {/* 6. DONATE */}
                 <li>
-                  <Link href="/alumni">Alumni</Link>
+                  <Link href="/donate">Donate</Link>
                 </li>
 
                 {/* 7. CONTACT */}
@@ -237,9 +236,9 @@ export default function HeaderNav({
 
                 {/* PROMINENT GOLD CTA BUTTON */}
                 <li className="nav-cta-item">
-                  <Link href="/admissions#visit" className="button button-gold nav-cta-btn">
-                    <i className="fa-regular fa-calendar-check" style={{ marginRight: '6px' }} />
-                    Book Campus Tour
+                  <Link href="/donate#senior-school" className="button button-gold nav-cta-btn">
+                    <i className="fa-solid fa-heart" style={{ marginRight: '6px' }} />
+                    Donate Now
                   </Link>
                 </li>
               </ul>
@@ -257,7 +256,7 @@ export default function HeaderNav({
                 }
               }}
               title="Quick Search"
-              aria-label="Search Pleasant View"
+              aria-label="Search PAAV-Gitombo"
             >
               <i className="fa-solid fa-magnifying-glass" />
             </button>
@@ -303,13 +302,13 @@ export default function HeaderNav({
         <div className="drawer-top">
           <div className="drawer-brand">
             <img
-              src="/images/pvs_crest.png?v=20261107b"
-              alt="Pleasant View Schools Crest"
+              src="/images/paav_crest.svg"
+              alt="PAAV-Gitombo Community School Crest"
               className="drawer-crest"
             />
             <div>
-              <h3>PLEASANT VIEW SCHOOLS</h3>
-              <small>OUR AIM IS VICTORY &bull; EST. 1998</small>
+              <h3>PAAV-GITOMBO COMMUNITY SCHOOL</h3>
+              <small>MORE THAN ACADEMICS &bull; EST. 2014</small>
             </div>
           </div>
           <button
@@ -349,10 +348,10 @@ export default function HeaderNav({
                   className="accordion-item"
                 >
                   <div style={{ fontWeight: 700, color: '#ffffff' }}>
-                    {String(s.name || '').replace(/pleasantview/gi, 'Pleasant View')}
+                    {String(s.name || '')}
                   </div>
                   <small style={{ color: 'rgba(255,255,255,0.82)', fontSize: '11.5px', display: 'block' }}>
-                    {s.category} &bull; {String(s.level || '').replace(/CBC/g, 'CBE').replace(/pleasantview/gi, 'Pleasant View')}
+                    {s.category} &bull; {String(s.level || '')}
                   </small>
                   {s.location && (
                     <small style={{ color: '#fda4af', fontSize: '11px', display: 'block', marginTop: '2px' }}>
@@ -365,19 +364,19 @@ export default function HeaderNav({
             </div>
           </div>
 
-          {/* ACCORDION: ABOUT PLEASANT VIEW */}
+          {/* ACCORDION: ABOUT PAAV-GITOMBO */}
           <div className="drawer-accordion">
             <button
               type="button"
               className={`accordion-trigger ${openAccordion === 'about' ? 'active' : ''}`}
               onClick={() => toggleAccordion('about')}
             >
-              <span><i className="fa-solid fa-landmark" style={{ color: '#fda4af', marginRight: '10px' }} /> About Pleasant View</span>
+              <span><i className="fa-solid fa-landmark" style={{ color: '#fda4af', marginRight: '10px' }} /> About PAAV-Gitombo</span>
               <i className={`fa-solid fa-chevron-down acc-icon ${openAccordion === 'about' ? 'rotated' : ''}`} />
             </button>
             <div className={`accordion-panel ${openAccordion === 'about' ? 'expanded' : ''}`}>
               <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                About Pleasant View Schools
+                About PAAV-Gitombo Community School
               </Link>
               <Link href="/history" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
                 Our 28-Year History &amp; Heritage
@@ -420,10 +419,10 @@ export default function HeaderNav({
               <Link href="/academics" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
                 Curriculum &amp; Academic Eminence
               </Link>
-              <Link href="/s/pleasantview-jss" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
+              <Link href="/s/paav-junior" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
                 Junior Secondary (JSS) &amp; STEM
               </Link>
-              <Link href="/s/pleasantview-senior" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
+              <Link href="/s/paav-senior" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
                 Senior School &amp; KSSEA / KCSE
               </Link>
               <Link href="/facilities#laboratories" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
@@ -517,7 +516,7 @@ export default function HeaderNav({
                 </Link>
               ))}
               <Link href="/careers" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Working at Pleasant View
+                Working at PAAV-Gitombo
               </Link>
               <Link href="/careers#tenders" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
                 Tenders and Bids
@@ -569,25 +568,25 @@ export default function HeaderNav({
           {/* SOCIAL MEDIA CHANNELS IN MOBILE NAV DRAWER */}
           <div style={{ padding: '18px 20px 30px', borderTop: '1px solid rgba(255,255,255,0.1)', background: '#14181E' }}>
             <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1.5px', color: 'rgba(255,255,255,0.85)', fontWeight: 800, display: 'block', marginBottom: '12px' }}>
-              Follow Pleasant View Schools
+              Follow PAAV-Gitombo Community School
             </span>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
-              <a href={settings.social_facebook || 'https://www.facebook.com/PleasantViewSchools98'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="Facebook">
+              <a href={settings.social_facebook || 'https://www.facebook.com/PAAVGitombo'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="Facebook">
                 <i className="fa-brands fa-facebook-f" />
               </a>
-              <a href={settings.social_instagram || 'https://www.instagram.com/pleasant_view_schools?mdxt=MWM2eDZvZGxhOTBlZA=='} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="Instagram">
+              <a href={settings.social_instagram || 'https://www.instagram.com/paavgitombo/'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="Instagram">
                 <i className="fa-brands fa-instagram" />
               </a>
-              <a href={settings.social_youtube || 'https://youtube.com/@pleasantviewschools?si=ot3wZjmIo517hyZm'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="YouTube">
+              <a href={settings.social_youtube || 'https://www.youtube.com/watch?v=EuZuPsMAtvE'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="YouTube">
                 <i className="fa-brands fa-youtube" />
               </a>
-              <a href={settings.social_twitter || 'https://x.com/pleasantview_ke'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="Twitter / X">
+              <a href={settings.social_twitter || 'https://www.hopegitombo.org/'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="Twitter / X">
                 <i className="fa-brands fa-x-twitter" />
               </a>
-              <a href={settings.social_tiktok || 'https://tiktok.com/@pleasantviewschools'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="TikTok">
+              <a href={settings.social_tiktok || 'https://www.facebook.com/PAAVGitombo'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="TikTok">
                 <i className="fa-brands fa-tiktok" />
               </a>
-              <a href={settings.social_linkedin || 'https://linkedin.com/company/pleasantview-schools'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="LinkedIn">
+              <a href={settings.social_linkedin || 'https://www.coloradogives.org/donate/Paav-gitombo'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="LinkedIn">
                 <i className="fa-brands fa-linkedin-in" />
               </a>
             </div>
