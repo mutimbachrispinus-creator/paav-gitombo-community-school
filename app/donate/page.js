@@ -62,10 +62,10 @@ export default async function DonatePage() {
               In line with Kenya&apos;s Competency Based Education (CBE) transition, our learners need equipped classrooms, STEM laboratories, and creative arts facilities right here in Gitombo. Your contribution directly funds bricks, roofing, lab apparatus, and student bursaries.
             </p>
             <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
-              <a href="#giving-channels" className="btn-primary" style={{ background: '#ffffff', color: 'var(--primary-red)', fontWeight: 800 }}>
+              <a href="#giving-channels" className="btn-primary" style={{ background: '#ffffff', color: 'var(--primary-red)', fontWeight: 800, padding: '12px 24px' }}>
                 <i className="fa-solid fa-hand-holding-heart" style={{ marginRight: '8px' }} /> Give via M-Pesa / Bank
               </a>
-              <a href={s.social_partner || 'https://www.coloradogives.org/organization/HopeGitombo'} target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ borderColor: 'rgba(255,255,255,0.7)', color: '#ffffff' }}>
+              <a href={s.social_partner || 'https://www.coloradogives.org/organization/HopeGitombo'} target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ borderColor: 'rgba(255,255,255,0.7)', color: '#ffffff', padding: '12px 24px' }}>
                 <i className="fa-solid fa-globe" style={{ marginRight: '8px' }} /> International 501(c)(3) Giving
               </a>
             </div>
