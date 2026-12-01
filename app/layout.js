@@ -9,6 +9,7 @@ import CookieConsent from '@/components/CookieConsent';
 import ScrollReveal from '@/components/ScrollReveal';
 import QuickSearchModal from '@/components/QuickSearchModal';
 import AccessibilityDrawer from '@/components/AccessibilityDrawer';
+import QuickActionSpeedDial from '@/components/QuickActionSpeedDial';
 
 export const metadata = {
   metadataBase: new URL('https://paavgitomboschool.com'),
@@ -177,6 +178,12 @@ export default async function RootLayout({ children }) {
           <i className="fa-brands fa-whatsapp" />
         </a>
 
+        {/* FLOATING QUICK-ACTION HUB */}
+        <QuickActionSpeedDial
+          whatsappUrl={whatsappUrl}
+          pdfUrl="/docs/PAAV-10-GREAT-YEARS-Gitombo.pdf"
+        />
+
         {children}
 
         {/* FOOTER (Exact St Andrew's Turi Styling & PAAV-Gitombo Branding) */}
@@ -285,6 +292,18 @@ export default async function RootLayout({ children }) {
           <div className="wrapper">
             <div className="copy">
               &copy; {new Date().getFullYear()} PAAV-Gitombo Community School. All Rights Reserved. &ldquo;More Than Academics&rdquo;
+              <span style={{ display: 'inline-block', marginLeft: '14px', color: 'rgba(255,255,255,0.5)', fontSize: '11.5px', fontWeight: 400 }}>
+                | <i className="fa-solid fa-code" style={{ margin: '0 4px' }} />
+                Developed by{' '}
+                <a
+                  href="https://eduvantageafrica.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#D4A843', fontWeight: 600, textDecoration: 'none' }}
+                >
+                  Eduvantage Africa Ltd
+                </a>
+              </span>
             </div>
             <ul className="copyright-links">
               <li><Link href="/privacy">Privacy Policy</Link></li>

@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import Page from '@/components/Page';
+import CampusExplorer from '@/components/CampusExplorer';
 import { S, getYearsOfExistence } from '@/lib/db';
 
 export const metadata = {
-  title: 'Campus Facilities & Grounds | PAAV-Gitombo Community School',
-  description: 'Explore the modern learning facilities, integrated science laboratories, digital library, sports grounds, boarding houses, and safe transport fleet at PAAV-Gitombo Community School in Gitombo, Kiambu County.'
+  title: 'Campus Facilities & Interactive Tour | PAAV-Gitombo Community School',
+  description: 'Explore Soma House Library, Integrated Science & ICT labs, Baraka & Imani pastoral wings, 4K agriculture gardens, and the Future Senior School wing in Gitombo, Kiambu County.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -17,104 +18,114 @@ export default async function FacilitiesPage() {
   const facilities = [
     {
       id: 'laboratories',
-      title: 'Modern Science & Digital Robotics Hub',
-      tag: 'STEM & INNOVATION',
+      title: 'ICT, Computer & Integrated Science Hub',
+      tag: 'STEM & DIGITAL LITERACY',
       image: '/images/campus/club-computer.png',
-      desc: 'State-of-the-art physics, chemistry, biology, and pre-technical laboratories equipped with modern apparatus, digital microscopes, projector stations, and safety systems for interactive STEM inquiry.',
+      desc: 'Dedicated Junior School computer lab and hands-on Integrated Science apparatus equipping Gitombo learners with digital literacy, coding, and empirical experimentation.',
       features: [
-        'Dedicated chemistry & biology wet benches',
-        'Pre-technical & robotics assembly benches',
-        'Strict safety protocols and emergency showers',
-        'Supervised experimental research for JSS and Senior School'
+        'Digital learning workstations bridging the rural technology gap',
+        'Pre-Technical, Physics, Chemistry & Biology practical kits',
+        'Structured safety protocols and supervised practicals',
+        'Individualized preparation for Grade 9 KJSEA & Senior STEM pathways'
       ]
     },
     {
       id: 'library',
-      title: 'Digital Resource Centre & Library',
-      tag: 'RESEARCH & KNOWLEDGE',
+      title: 'Soma House Library & Reading Sanctuary',
+      tag: 'LITERACY & RESEARCH',
       image: '/images/campus/library-reading.jpg',
-      desc: 'An inspiring, quiet intellectual sanctuary stocked with thousands of contemporary curriculum textbooks, literary classics, research journals, and high-speed internet computer terminals.',
+      desc: 'Named after the Swahili word "Soma" (Read), our community library ensures every learner enjoys uninterrupted access to CBE textbooks, storybooks, and revision resources.',
       features: [
-        'Extensive CBE curriculum and reference collections',
-        'Monitored digital e-learning stations',
-        'Collaborative study tables & quiet individual carrels',
-        'Reading culture mentorship for all year groups'
+        '100% curriculum textbook and workbook availability for scholars',
+        'Quiet individual reading tables & guided literacy sessions',
+        'Storybook lending supporting reading culture from ECDE to Grade 9',
+        'Dedicated academic mentoring spaces for small groups'
       ]
     },
     {
       id: 'sports',
-      title: 'Athletics, Football & Highland Pitches',
-      tag: 'SPORTS & PHYSICAL HEALTH',
+      title: 'Highland Sports Grounds & Chess Pavilion',
+      tag: 'ATHLETICS & STRATEGY',
       image: '/images/campus/sports-exercise.jpg',
-      desc: 'Expansive, manicured green sports grounds set against the scenic Gitombo highlands, featuring full-size football pitches, athletics running tracks, volleyball courts, and recreational play fields.',
+      desc: 'Refreshing open-air highland grounds nestled amidst Gitombo tea plantations, featuring football pitches, athletics lanes, morning physical exercises, and Chess Club stations.',
       features: [
-        'Championship football and rugby pitch',
-        'Inter-house athletics track & cross-country trails',
-        'Volleyball, basketball, and netball courts',
-        'Coaching by certified physical education masters'
+        'Open-air football field and morning group fitness routines',
+        'Competitive Chess & Debate Clubs building analytical thinking',
+        'Inter-house athletics nurturing Baraka, Imani & Soma House spirit',
+        'Safe, fenced playground zones specifically for ECDE children'
       ]
     },
     {
       id: 'boarding',
-      title: 'Pastoral Boarding Dormitories',
-      tag: 'RESIDENTIAL COMMUNITY',
+      title: 'Baraka & Imani Pastoral Support Wings',
+      tag: 'SPONSORSHIP & CARE',
+      image: '/images/campus/pillars-study.jpg',
+      desc: 'Dedicated pastoral care wings ensuring our 25+ fully sponsored scholars and vulnerable boarders enjoy warm beds, loving houseparents, evening prep tutoring, and full security.',
+      features: [
+        'Warm family-style accommodation & 100% High School mentorship',
+        'Supervised evening prep sessions led by resident educators',
+        'Weekly Youth With A Destiny (YWAD) character discipleship',
+        'Clean sanitary blocks, hot water & regular health checkups'
+      ]
+    },
+    {
+      id: 'nutrition',
+      title: 'School Kitchen & 4K Agriculture Farm',
+      tag: 'DAILY NUTRITION',
       image: '/images/campus/club-agriculture.jpg',
-      desc: 'Spacious, well-ventilated, secure hostels for boys and girls from Grade 4 upwards, providing a loving home-away-from-home under the round-the-clock guidance of resident houseparents.',
+      desc: 'Our on-campus kitchen and student-tended 4K Club gardens work hand-in-hand to ensure every learner receives nutritious porridge and hot lunches every school day.',
       features: [
-        'Individual comfortable beds and secure storage lockers',
-        'Hot water showers and modern hygienic washrooms',
-        'Supervised evening prep and morning devotions',
-        'Resident sanitarium nurses and on-call medical doctors'
+        'Daily hot meals served to all 230+ learners — zero hunger barriers',
+        'Hands-on organic horticulture tended by the 4K Agriculture Club',
+        'Clean filtered drinking water stations across campus blocks',
+        'Community hospitality led by dedicated kitchen staff like Joseph'
       ]
     },
     {
-      id: 'transport',
-      title: 'Safe Monitored Transport Fleet',
-      tag: 'SAFE COMMUTE',
+      id: 'uniforms',
+      title: 'Grandmothers Uniform Workshop & Arts Room',
+      tag: 'COMMUNITY EMPOWERMENT',
       image: '/images/campus/club-music.png',
-      desc: 'A comprehensive fleet of yellow school buses and vans serving Gitombo, Komothai, Ruiru, Kiambu Town, and surrounding environs, providing punctual, safe door-to-door and zonal transit.',
+      desc: 'An extraordinary multi-generational hub where grandmothers Rachel & Miriam craft dignified maroon uniforms in-house alongside music choir and recorder studios.',
       features: [
-        'Vetted, professionally licensed school drivers',
-        'Trained bus wardens on every single route',
-        'Real-time GPS tracking and strict speed governors',
-        'Comfortable safety-belted seating for all ages'
-      ]
-    },
-    {
-      id: 'dining',
-      title: 'Modern Dining Hall & Nutrition',
-      tag: 'NUTRITION & FELLOWSHIP',
-      image: '/images/campus/our-school-2.png',
-      desc: 'A pristine dining complex serving 4 wholesome, nutritionally balanced meals daily prepared from fresh local highland produce under stringent hygiene and public health standards.',
-      features: [
-        'Balanced diet formulated by adolescent nutritionists',
-        'Hot tea, cocoa, milk, fresh fruit, and whole grains daily',
-        'Special dietary accommodation for allergies and medical needs',
-        'Family-style dining promoting manners and table etiquette'
+        'In-house uniform tailoring empowering local Gitombo grandmothers',
+        'Music room equipped with recorders, keyboards & choir rehearsal space',
+        'Pillars parent entrepreneurship workshops hosted on campus',
+        'Direct partnership connecting community artisans with learners'
       ]
     }
   ];
 
   return (
     <Page
-      title="Campus Facilities & Grounds"
-      subtitle="A WORLD-CLASS LEARNING ENVIRONMENT"
+      title="Campus Facilities &amp; Grounds"
+      subtitle="A CHRIST-CENTRED LEARNING SANCTUARY"
       image="/images/campus/club-computer.png"
     >
       <div style={{ width: '100%', padding: '0 0 60px' }}>
         {/* INTRODUCTORY SECTION */}
-        <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 40px auto' }}>
-          <span className="lead-badge">MODERN INFRASTRUCTURE</span>
+        <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 30px auto' }}>
+          <span className="lead-badge">PURPOSE-BUILT FOR HOLISTIC GROWTH</span>
           <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 44px)', margin: '8px 0 14px' }}>
-            Inspiring Excellence Across Every Acre
+            Transforming Every Acre into Opportunity
           </h2>
           <div className="gold-divider" style={{ margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '17px', color: '#4b5563', lineHeight: 1.8 }}>
-            Situated amidst the cool, pristine highlands of Gitombo in Kiambu County, PAAV-Gitombo Community School offers an idyllic campus setting where state-of-the-art educational infrastructure harmonizes with tranquil green nature.
+            Over {years} years in the green highlands of Gitombo &apos;B&apos;, Kiambu County, our school has grown from a single wooden mabati classroom into a vibrant community ecosystem featuring Soma House Library, digital labs, active 4K gardens, and our upcoming Senior School wing.
           </p>
         </div>
 
-        {/* FACILITIES GRID */}
+        {/* INTERACTIVE CAMPUS EXPLORER */}
+        <CampusExplorer />
+
+        {/* DETAILED FACILITIES GRID */}
+        <div style={{ textAlign: 'center', margin: '45px 0 25px' }}>
+          <span className="lead-badge">FACILITIES DIRECTORY</span>
+          <h3 style={{ fontSize: 'clamp(24px, 2.5vw, 34px)', color: 'var(--primary-navy)', margin: '6px 0' }}>
+            Campus Infrastructure &amp; Community Hubs
+          </h3>
+        </div>
+
         <div className="facilities-grid">
           {facilities.map(f => (
             <div key={f.id} id={f.id} className="facility-card">
@@ -160,10 +171,10 @@ export default async function FacilitiesPage() {
               SERENE HIGHLAND SANCTUARY
             </span>
             <h3 style={{ color: '#ffffff', fontSize: 'clamp(24px, 2.6vw, 34px)', margin: '8px 0 16px', fontFamily: 'var(--font-serif)' }}>
-              Visit Our Campuses in Gitombo
+              Visit Our Campus in Gitombo &apos;B&apos;
             </h3>
             <p style={{ color: '#cbd5e1', fontSize: '15px', lineHeight: 1.75, marginBottom: '20px' }}>
-              PAAV-Gitombo Community School is conveniently located just 40 minutes from Nairobi and 20 minutes from Kiambu Town, offering learners clean mountain air, expansive horizons, and freedom from metropolitan congestion.
+              PAAV-Gitombo Community School sits approximately 40 km from Nairobi in Komothai, Kiambu County — offering learners clean mountain air, caring Christian mentorship, and freedom from urban distractions.
             </p>
             <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
               <a
@@ -185,12 +196,12 @@ export default async function FacilitiesPage() {
               <i className="fa-solid fa-clock" style={{ color: '#fda4af', marginRight: '8px' }} /> Visiting Hours
             </h4>
             <p style={{ fontSize: '14px', color: '#cbd5e1', lineHeight: 1.6, margin: '0 0 14px 0' }}>
-              <strong>Monday &ndash; Friday:</strong> 8:00 AM &ndash; 5:00 PM<br />
+              <strong>Monday &ndash; Friday:</strong> 8:00 AM &ndash; 6:00 PM<br />
               <strong>Saturdays:</strong> 9:00 AM &ndash; 1:00 PM<br />
-              <strong>Sundays:</strong> By prior appointment or scheduled VISO
+              <strong>Sunday Fellowships / Visits:</strong> By prior arrangement
             </p>
             <p style={{ fontSize: '13px', color: '#94a3b8', margin: 0 }}>
-              * Security sign-in required at main campus gate. Escorted walking tours conducted by admissions officers.
+              * Visitors welcome! Call +254 758 922 915 or book online so our Headteacher Samuel Kivwalu or Operations Manager James Macharia can host you.
             </p>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import Page from '@/components/Page';
 import Image from 'next/image';
 import Link from 'next/link';
+import DonateInteractiveHub from '@/components/DonateInteractiveHub';
 import { S } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -80,6 +81,9 @@ export default async function DonatePage() {
             />
           </div>
         </div>
+
+        {/* INTERACTIVE DONATE & SPONSORSHIP HUB */}
+        <DonateInteractiveHub partnerUrl={s.social_partner || 'https://www.coloradogives.org/organization/HopeGitombo'} />
 
         {/* GIVING CHANNELS */}
         <h3 id="giving-channels" style={{ marginBottom: '10px' }}>Convenient Ways to Give</h3>

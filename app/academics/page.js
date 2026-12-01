@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Page from '@/components/Page';
 import AnimatedWordPlay from '@/components/AnimatedWordPlay';
+import AcademicPathwayNavigator from '@/components/AcademicPathwayNavigator';
 import { schools, S, getExamResults, getSeniorAssessmentInfo, getYearsOfExistence } from '@/lib/db';
 
 export const metadata = {
@@ -193,6 +194,9 @@ export default async function AcademicsPage() {
             </div>
           </div>
         </div>
+
+        {/* INTERACTIVE ACADEMIC PATHWAY NAVIGATOR */}
+        <AcademicPathwayNavigator />
 
         {/* SCIENCE LABORATORIES & STEM SHOWCASE */}
         <div style={{

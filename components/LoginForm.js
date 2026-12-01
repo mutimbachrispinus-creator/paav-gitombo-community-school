@@ -691,6 +691,28 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
               </div>
             </div>
           )}
+
+          {/* LOGIN PANEL FOOTER CREDIT */}
+          <div style={{
+            background: '#f8fafc',
+            borderTop: '1px solid #e2e8f0',
+            padding: '12px 20px',
+            textAlign: 'center',
+            fontSize: '12px',
+            color: '#64748b',
+            letterSpacing: '0.3px'
+          }}>
+            <i className="fa-solid fa-code" style={{ marginRight: '6px', color: '#8B1E2D', fontSize: '11px' }} />
+            Developed by{' '}
+            <a
+              href="https://eduvantageafrica.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: '#8B1E2D', fontWeight: 700, textDecoration: 'none' }}
+            >
+              Eduvantage Africa Ltd
+            </a>
+          </div>
         </div>
       </div>
     </main>
