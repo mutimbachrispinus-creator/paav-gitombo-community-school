@@ -3,12 +3,11 @@ import { useState, useEffect } from 'react';
 
 /**
  * AnimatedWordPlay
- * High-class animated rotating word component for institutional school headlines.
- * Cycles smoothly through inspirational words with kinetic vertical slide & fade.
+ * Editorial high-contrast rotating word pill for institutional headlines.
  */
 export default function AnimatedWordPlay({
   words = ['Leaders', 'Innovators', 'Scholars', 'Champions', 'Visionaries'],
-  interval = 2600,
+  interval = 2800,
   className = ''
 }) {
   const [index, setIndex] = useState(0);
@@ -22,7 +21,7 @@ export default function AnimatedWordPlay({
       setTimeout(() => {
         setIndex(prev => (prev + 1) % words.length);
         setAnimating(false);
-      }, 350); // halfway transition
+      }, 240);
     }, interval);
 
     return () => clearInterval(timer);
@@ -38,29 +37,30 @@ export default function AnimatedWordPlay({
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        verticalAlign: 'middle',
+        verticalAlign: 'baseline',
         position: 'relative',
         overflow: 'hidden',
-        minWidth: '120px',
+        minWidth: '132px',
         textAlign: 'center',
-        padding: '3px 14px',
-        borderRadius: '6px',
-        background: 'linear-gradient(135deg, rgba(139,30,45,0.08), rgba(30,35,42,0.05))',
-        border: '1px solid rgba(139,30,45,0.22)',
-        boxShadow: '0 2px 10px rgba(139,30,45,0.05)',
+        padding: '2px 18px 4px',
+        borderRadius: '12px',
+        background: 'linear-gradient(135deg, var(--primary-red, #801020) 0%, var(--dark-red, #520813) 100%)',
+        border: '1px solid rgba(223, 155, 40, 0.55)',
+        boxShadow: '0 6px 18px rgba(128, 16, 32, 0.22)',
         margin: '0 4px'
       }}
     >
       <span
         style={{
           display: 'inline-block',
-          fontFamily: 'var(--font-serif, Cinzel, serif)',
-          fontWeight: 800,
-          letterSpacing: '1px',
-          color: 'var(--primary-red, #8B1E2D)',
-          transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
-          transform: animating ? 'translateY(-14px) scale(0.95)' : 'translateY(0) scale(1)',
-          opacity: animating ? 0 : 1,
+          fontFamily: 'var(--font-display, Georgia, serif)',
+          fontStyle: 'italic',
+          fontWeight: 700,
+          letterSpacing: '0.2px',
+          color: '#FFFFFF',
+          transition: 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease',
+          transform: animating ? 'translateY(-10px) scale(0.97)' : 'translateY(0) scale(1)',
+          opacity: animating ? 0.15 : 1,
           whiteSpace: 'nowrap'
         }}
       >
