@@ -97,7 +97,7 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
         <link
@@ -186,11 +186,11 @@ export default async function RootLayout({ children }) {
 
         {children}
 
-        {/* FOOTER (Exact St Andrew's Turi Styling & PAAV-Gitombo Branding) */}
-        <footer>
+        {/* FOOTER (Highland Sanctuary Dark Architectural Footer) */}
+        <footer className="site-footer">
           <div className="wrapper">
             <div className="footer-col logo">
-              <Link href="/" className="brand-logo" style={{ color: 'var(--primary-navy)' }}>
+              <Link href="/" className="brand-logo" style={{ color: '#ffffff' }}>
                 <div className="brand-crest-container">
                   <img
                     src="/images/paav_crest.svg"
@@ -199,13 +199,20 @@ export default async function RootLayout({ children }) {
                   />
                 </div>
                 <div className="brand-text">
-                  <h1 style={{ color: 'var(--primary-navy)' }}>PAAV-GITOMBO COMMUNITY SCHOOL</h1>
-                  <small style={{ color: 'var(--gold-accent)', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>MORE THAN ACADEMICS &bull; Est. 2014</small>
+                  <h1 style={{ color: '#ffffff' }}>PAAV-GITOMBO COMMUNITY SCHOOL</h1>
+                  <small style={{ color: 'var(--gold-accent)', textTransform: 'uppercase', letterSpacing: '1.5px', fontWeight: 700 }}>MORE THAN ACADEMICS &bull; Est. 2014</small>
                 </div>
               </Link>
               <p style={{ marginTop: '18px' }}>
                 A Christ-centred community school offering ECDE, Primary, Junior Secondary, and Senior School education. Founded in 2014 in Gitombo &apos;B&apos;, Komothai, Kiambu County — More Than Academics.
               </p>
+
+              {/* QUICK GIVING CALLOUT PILL */}
+              <Link href="/donate" className="footer-giving-pill">
+                <span className="footer-giving-badge"><i className="fa-solid fa-hand-holding-heart" /> Give</span>
+                <span>M-Pesa Paybill: <strong>644700</strong> &bull; Acc: <strong>005003818401</strong></span>
+              </Link>
+
               <div className="footer-socials">
                 {socials.map((s, idx) => (
                   <a
@@ -223,24 +230,24 @@ export default async function RootLayout({ children }) {
             </div>
 
             <div className="footer-col contact">
-              <h5 className="column-title">Contact Us</h5>
+              <h5 className="column-title">Campus &amp; Admissions</h5>
               <p>
-                <strong>PAAV-Gitombo Community School Main Campus</strong><br />
-                Gitombo, Komothai Subcounty<br />
+                <strong style={{ color: '#ffffff' }}>PAAV-Gitombo Community School Main Campus</strong><br />
+                Gitombo &apos;B&apos;, Komothai Subcounty<br />
                 Kiambu County, Kenya<br /><br />
                 <a
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: 'var(--gold-accent)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}
+                  className="footer-map-link"
                 >
                   <i className="fa-solid fa-location-dot" /> Open Google Maps Directions
                 </a>
                 <br /><br />
-                <strong>Admissions Desk:</strong><br />
-                <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a><br /><br />
-                <strong>Email:</strong><br />
-                <a href={`mailto:${email}`}>{email}</a>
+                <strong style={{ color: '#ffffff' }}>Admissions Desk:</strong><br />
+                <a href={`tel:${phone.replace(/\s+/g, '')}`} className="footer-contact-link">{phone}</a><br /><br />
+                <strong style={{ color: '#ffffff' }}>Official Email:</strong><br />
+                <a href={`mailto:${email}`} className="footer-contact-link">{email}</a>
               </p>
             </div>
 
@@ -249,10 +256,11 @@ export default async function RootLayout({ children }) {
               <ul>
                 <li><Link href="/academics"><strong>Academics &amp; CBE Eminence</strong></Link></li>
                 <li><Link href="/admissions"><strong>Admissions &amp; How to Apply</strong></Link></li>
-                <li><Link href="/facilities">Campus Facilities &amp; Labs</Link></li>
+                <li><Link href="/donate"><strong>Donate &amp; Sponsor a Child</strong></Link></li>
+                <li><Link href="/facilities">Campus Facilities &amp; Virtual Tour</Link></li>
                 <li><Link href="/student-life">Student Life &amp; Boarding</Link></li>
-                <li><Link href="/co-curricular">Sports, Arts &amp; Clubs</Link></li>
-                <li><Link href="/alumni">Alumni Success Stories</Link></li>
+                <li><Link href="/co-curricular">Sports, Arts &amp; 4K Clubs</Link></li>
+                <li><Link href="/alumni">Alumni &amp; Sponsored Cohort</Link></li>
                 <li><Link href="/history">{years} Years of History &amp; Heritage</Link></li>
                 <li><Link href="/leadership">Leadership &amp; Governance</Link></li>
               </ul>
@@ -280,7 +288,9 @@ export default async function RootLayout({ children }) {
 
             <div className="footer-col top">
               <a href="#" className="top-scroll-btn" title="Back to top of page">
-                <i className="fa-solid fa-arrow-up-long" />
+                <span className="top-scroll-circle">
+                  <i className="fa-solid fa-arrow-up-long" />
+                </span>
                 <span>Top</span>
               </a>
             </div>

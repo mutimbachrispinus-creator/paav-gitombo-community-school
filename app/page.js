@@ -155,9 +155,9 @@ export default async function Home({ searchParams }) {
     <>
       <Slider slides={slides} base="" />
 
-      {/* QUICK OVERVIEW GATEWAY BAR (St Andrew's Turi Match) */}
+      {/* FLOATING ARCHITECTURAL GATEWAY DOCK */}
       <section className="quick-overview-bar" aria-label="Key Gateways">
-        <div className="wrapper" style={{ padding: 0 }}>
+        <div className="wrapper">
           <div className="overview-grid">
             <Link href="/academics" className="overview-card">
               <div className="overview-icon-box">
@@ -165,8 +165,9 @@ export default async function Home({ searchParams }) {
               </div>
               <div className="overview-meta">
                 <h4>Academic Pathways</h4>
-                <p>Early Years &bull; Primary &bull; JSS &bull; High School</p>
+                <p>ECDE &bull; Primary &bull; JSS &bull; Senior Pathways</p>
               </div>
+              <span className="overview-arrow" aria-hidden="true"><i className="fa-solid fa-arrow-up-right-from-square" /></span>
             </Link>
 
             <Link href="/student-life#boarding" className="overview-card">
@@ -174,19 +175,21 @@ export default async function Home({ searchParams }) {
                 <i className="fa-solid fa-house-chimney-window" />
               </div>
               <div className="overview-meta">
-                <h4>Boarding Life</h4>
-                <p>Nurturing home-away-from-home from Grade 4</p>
+                <h4>Pastoral &amp; Care</h4>
+                <p>Daily hot meals, mentorship &amp; boarding care</p>
               </div>
+              <span className="overview-arrow" aria-hidden="true"><i className="fa-solid fa-arrow-up-right-from-square" /></span>
             </Link>
 
-            <Link href="/facilities#transport" className="overview-card">
+            <Link href="/donate" className="overview-card">
               <div className="overview-icon-box">
-                <i className="fa-solid fa-bus-simple" />
+                <i className="fa-solid fa-hand-holding-heart" />
               </div>
               <div className="overview-meta">
-                <h4>School Transport</h4>
-                <p>Safe monitored routes across Kiambu &amp; Nairobi</p>
+                <h4>Sponsor &amp; Give</h4>
+                <p>Senior School Fund &amp; Scholar Sponsorships</p>
               </div>
+              <span className="overview-arrow" aria-hidden="true"><i className="fa-solid fa-arrow-up-right-from-square" /></span>
             </Link>
 
             <Link href="/admissions#visit" className="overview-card">
@@ -195,215 +198,82 @@ export default async function Home({ searchParams }) {
               </div>
               <div className="overview-meta">
                 <h4>Book Campus Visit</h4>
-                <p>Personalized walking tour &amp; admissions consult</p>
+                <p>Guided tour in Gitombo &apos;B&apos;, Kiambu County</p>
               </div>
+              <span className="overview-arrow" aria-hidden="true"><i className="fa-solid fa-arrow-up-right-from-square" /></span>
             </Link>
           </div>
         </div>
       </section>
 
       {/* COMMUNITY VOICES & PERSPECTIVES FAST-NAV RIBBON */}
-      <section className="voices-nav-ribbon" aria-label="Community Perspectives Directory" style={{ background: '#ffffff', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0', padding: '36px 0' }}>
+      <section className="voices-nav-ribbon" aria-label="Community Perspectives Directory">
         <div className="wrapper">
-          <div style={{ textAlign: 'center', marginBottom: '22px' }}>
-            <span style={{ color: 'var(--primary-red)', fontSize: '11.5px', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase' }}>
-              VOICES OF OUR SCHOOL COMMUNITY
-            </span>
-            <h3 style={{ fontSize: 'clamp(20px, 2.4vw, 28px)', color: 'var(--primary-navy)', margin: '4px 0 8px', fontFamily: 'Cinzel, serif' }}>
-              Comments &amp; Remarks from School Heads, Parents &amp; Alumni
+          <div style={{ textAlign: 'center', marginBottom: '28px' }}>
+            <span className="lead-badge">VOICES OF OUR SCHOOL COMMUNITY</span>
+            <h3 style={{ fontSize: 'clamp(22px, 2.5vw, 32px)', color: 'var(--heading-ink)', margin: '4px 0 8px', fontFamily: 'var(--font-display)' }}>
+              Reflections from School Heads, Parents, Scholars &amp; Alumni
             </h3>
-            <p style={{ fontSize: '14.5px', color: '#64748b', maxWidth: '640px', margin: '0 auto' }}>
-              Direct access to reflections, endorsements, and firsthand accounts from our leadership, families, graduates, and scholars.
+            <p style={{ fontSize: '15px', color: 'var(--text-muted)', maxWidth: '640px', margin: '0 auto' }}>
+              Explore firsthand accounts, governance insights, and transformation stories across our Gitombo community.
             </p>
           </div>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '16px'
-          }}>
-            {/* 1. SCHOOL HEADS / DIRECTORS */}
-            <Link
-              href="/leadership"
-              className="voice-link-card panel-reveal"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '14px',
-                padding: '16px 20px',
-                background: 'var(--soft-bg, #f4f5f7)',
-                borderRadius: '8px',
-                borderLeft: '4px solid var(--primary-red)',
-                textDecoration: 'none',
-                color: 'inherit',
-                boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
-                transition: 'all 0.15s ease'
-              }}
-            >
-              <div style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '50%',
-                background: 'rgba(139, 30, 45, 0.1)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--primary-red)',
-                fontSize: '18px',
-                flexShrink: 0
-              }}>
+          <div className="voices-directory-grid">
+            <Link href="/leadership" className="voice-link-card panel-reveal">
+              <div className="voice-link-icon crimson">
                 <i className="fa-solid fa-user-tie" />
               </div>
               <div>
-                <strong style={{ display: 'block', fontSize: '15px', color: 'var(--primary-navy)', fontWeight: 700 }}>
-                  School Heads &amp; Leadership
-                </strong>
-                <small style={{ color: '#64748b', fontSize: '12.5px' }}>
-                  Governance &amp; Remarks &rarr;
-                </small>
+                <strong>School Heads &amp; Leadership</strong>
+                <small>Governance &amp; Remarks &rarr;</small>
               </div>
             </Link>
 
-            {/* 2. PARENT TESTIMONIALS */}
-            <Link
-              href="#parent-reviews"
-              className="voice-link-card panel-reveal"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '14px',
-                padding: '16px 20px',
-                background: 'var(--soft-bg, #f4f5f7)',
-                borderRadius: '8px',
-                borderLeft: '4px solid #1E232A',
-                textDecoration: 'none',
-                color: 'inherit',
-                boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
-                transition: 'all 0.15s ease'
-              }}
-            >
-              <div style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '50%',
-                background: 'rgba(30, 35, 42, 0.1)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#1E232A',
-                fontSize: '18px',
-                flexShrink: 0
-              }}>
+            <Link href="#parent-reviews" className="voice-link-card panel-reveal">
+              <div className="voice-link-icon gold">
                 <i className="fa-solid fa-comments" />
               </div>
               <div>
-                <strong style={{ display: 'block', fontSize: '15px', color: 'var(--primary-navy)', fontWeight: 700 }}>
-                  Parent Endorsements
-                </strong>
-                <small style={{ color: '#64748b', fontSize: '12.5px' }}>
-                  Verified Parent Reviews &rarr;
-                </small>
+                <strong>Parent Endorsements</strong>
+                <small>Verified Parent Reviews &rarr;</small>
               </div>
             </Link>
 
-            {/* 3. ALUMNI SUCCESS STORIES */}
-            <Link
-              href="/alumni"
-              className="voice-link-card panel-reveal"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '14px',
-                padding: '16px 20px',
-                background: 'var(--soft-bg, #f4f5f7)',
-                borderRadius: '8px',
-                borderLeft: '4px solid var(--primary-red)',
-                textDecoration: 'none',
-                color: 'inherit',
-                boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
-                transition: 'all 0.15s ease'
-              }}
-            >
-              <div style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '50%',
-                background: 'rgba(139, 30, 45, 0.1)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--primary-red)',
-                fontSize: '18px',
-                flexShrink: 0
-              }}>
+            <Link href="/alumni" className="voice-link-card panel-reveal">
+              <div className="voice-link-icon crimson">
                 <i className="fa-solid fa-graduation-cap" />
               </div>
               <div>
-                <strong style={{ display: 'block', fontSize: '15px', color: 'var(--primary-navy)', fontWeight: 700 }}>
-                  Alumni Stories &amp; Impact
-                </strong>
-                <small style={{ color: '#64748b', fontSize: '12.5px' }}>
-                  Where Our Alumni Lead &rarr;
-                </small>
+                <strong>Alumni Stories &amp; Impact</strong>
+                <small>Where Our Alumni Lead &rarr;</small>
               </div>
             </Link>
 
-            {/* 4. LEARNER VOICES */}
-            <Link
-              href="/student-life"
-              className="voice-link-card panel-reveal"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '14px',
-                padding: '16px 20px',
-                background: 'var(--soft-bg, #f4f5f7)',
-                borderRadius: '8px',
-                borderLeft: '4px solid #1E232A',
-                textDecoration: 'none',
-                color: 'inherit',
-                boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
-                transition: 'all 0.15s ease'
-              }}
-            >
-              <div style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '50%',
-                background: 'rgba(30, 35, 42, 0.1)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#1E232A',
-                fontSize: '18px',
-                flexShrink: 0
-              }}>
+            <Link href="/student-life" className="voice-link-card panel-reveal">
+              <div className="voice-link-icon obsidian">
                 <i className="fa-solid fa-book-open-reader" />
               </div>
               <div>
-                <strong style={{ display: 'block', fontSize: '15px', color: 'var(--primary-navy)', fontWeight: 700 }}>
-                  Learner Perspectives
-                </strong>
-                <small style={{ color: '#64748b', fontSize: '12.5px' }}>
-                  Student Life &amp; Voices &rarr;
-                </small>
+                <strong>Learner Perspectives</strong>
+                <small>Student Life &amp; Voices &rarr;</small>
               </div>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* PAAV-GITOMBO AT A GLANCE (The Dunham School & The Walker School Signature Metrics) */}
+      {/* PAAV-GITOMBO AT A GLANCE */}
       <section className="at-a-glance-section" aria-label="PAAV-Gitombo at a Glance">
         <div className="wrapper">
-          <div style={{ textAlign: 'center', marginBottom: '35px' }}>
-            <span style={{ color: '#fda4af', fontSize: '12px', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase' }}>
+          <div style={{ textAlign: 'center', marginBottom: '38px' }}>
+            <span style={{ color: 'var(--gold-accent)', fontSize: '12px', fontWeight: 800, letterSpacing: '2.5px', textTransform: 'uppercase' }}>
               DISTINCTION BY NUMBERS
             </span>
-            <h2 style={{ color: '#ffffff', fontSize: 'clamp(26px, 2.8vw, 36px)', fontFamily: 'Cinzel, serif', margin: '6px 0 0', textTransform: 'uppercase' }}>
-              PAAV-GITOMBO AT A GLANCE
+            <h2 style={{ color: '#ffffff', fontSize: 'clamp(28px, 3vw, 40px)', fontFamily: 'var(--font-display)', margin: '8px 0 0' }}>
+              PAAV-Gitombo at a Glance
             </h2>
-            <div className="gold-divider" style={{ margin: '12px auto' }} />
+            <div className="gold-divider" style={{ margin: '14px auto 0' }} />
           </div>
 
           <div className="at-a-glance-grid">
@@ -419,35 +289,36 @@ export default async function Home({ searchParams }) {
           {/* INSTITUTIONAL POPULATION COHORT TALLY */}
           <div className="population-tally-container" style={{
             marginTop: '36px',
-            background: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
-            borderRadius: '10px',
-            padding: '24px 28px',
+            background: 'rgba(255, 255, 255, 0.045)',
+            backdropFilter: 'blur(12px)',
+            border: '1px solid rgba(223, 155, 40, 0.24)',
+            borderRadius: '18px',
+            padding: '28px 30px',
             color: '#ffffff'
           }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', marginBottom: '18px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', marginBottom: '20px' }}>
               <div>
-                <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--gold-accent)', letterSpacing: '1.5px', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--gold-accent)', letterSpacing: '1.8px', textTransform: 'uppercase' }}>
                   OUR VIBRANT LEARNER COMMUNITY
                 </span>
-                <h3 style={{ margin: '4px 0', fontSize: 'clamp(18px, 2vw, 24px)', color: '#ffffff', fontFamily: 'var(--font-serif)' }}>
+                <h3 style={{ margin: '4px 0', fontSize: 'clamp(19px, 2.1vw, 25px)', color: '#ffffff', fontFamily: 'var(--font-display)' }}>
                   Total Enrolment: {popSummary.totalPopulation.toLocaleString()}+ Scholars Across 4 Specialized Divisions
                 </h3>
-                <p style={{ margin: 0, fontSize: '13.5px', color: '#cbd5e1' }}>
-                  A flourishing community of <strong>{popSummary.totalBoarders.toLocaleString()} Boarding Scholars</strong> and <strong>{popSummary.totalDayScholars.toLocaleString()} Day Scholars</strong> growing together in Christian character and academic excellence.
+                <p style={{ margin: 0, fontSize: '14px', color: 'rgba(255,255,255,0.78)' }}>
+                  A flourishing community of <strong>{popSummary.totalBoarders.toLocaleString()} Boarding &amp; Sponsored Scholars</strong> and <strong>{popSummary.totalDayScholars.toLocaleString()} Day Scholars</strong> growing together in Christian character and academic excellence.
                 </p>
               </div>
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                <div style={{ background: 'rgba(139, 30, 45, 0.35)', border: '1px solid rgba(253, 164, 175, 0.3)', padding: '8px 16px', borderRadius: '6px', textAlign: 'center' }}>
-                  <span className="stat-num" style={{ display: 'block', fontSize: '20px', fontWeight: 800, color: '#fda4af' }}>{popSummary.totalBoarders}</span>
-                  <small style={{ fontSize: '11px', color: '#f1f5f9' }}>Boarding Scholars</small>
+                <div style={{ background: 'rgba(128, 16, 32, 0.45)', border: '1px solid rgba(223, 155, 40, 0.3)', padding: '10px 18px', borderRadius: '12px', textAlign: 'center' }}>
+                  <span className="stat-num" style={{ display: 'block', fontSize: '21px', fontWeight: 800, color: '#F7C97E' }}>{popSummary.totalBoarders}</span>
+                  <small style={{ fontSize: '11px', color: '#f1f5f9' }}>Boarding / Sponsored</small>
                 </div>
-                <div style={{ background: 'rgba(30, 35, 42, 0.45)', border: '1px solid rgba(203, 213, 225, 0.3)', padding: '8px 16px', borderRadius: '6px', textAlign: 'center' }}>
-                  <span className="stat-num" style={{ display: 'block', fontSize: '20px', fontWeight: 800, color: '#93c5fd' }}>{popSummary.totalDayScholars}</span>
+                <div style={{ background: 'rgba(255, 255, 255, 0.07)', border: '1px solid rgba(255, 255, 255, 0.16)', padding: '10px 18px', borderRadius: '12px', textAlign: 'center' }}>
+                  <span className="stat-num" style={{ display: 'block', fontSize: '21px', fontWeight: 800, color: '#ffffff' }}>{popSummary.totalDayScholars}</span>
                   <small style={{ fontSize: '11px', color: '#f1f5f9' }}>Day Scholars</small>
                 </div>
-                <div style={{ background: 'rgba(212, 175, 55, 0.25)', border: '1px solid rgba(212, 175, 55, 0.4)', padding: '8px 16px', borderRadius: '6px', textAlign: 'center' }}>
-                  <span className="stat-num" style={{ display: 'block', fontSize: '20px', fontWeight: 800, color: 'var(--gold-accent)' }}>{popSummary.totalPopulation}+</span>
+                <div style={{ background: 'rgba(223, 155, 40, 0.2)', border: '1px solid rgba(223, 155, 40, 0.45)', padding: '10px 18px', borderRadius: '12px', textAlign: 'center' }}>
+                  <span className="stat-num" style={{ display: 'block', fontSize: '21px', fontWeight: 800, color: 'var(--gold-accent)' }}>{popSummary.totalPopulation}+</span>
                   <small style={{ fontSize: '11px', color: '#f1f5f9' }}>Total Enrolment</small>
                 </div>
               </div>
@@ -458,7 +329,7 @@ export default async function Home({ searchParams }) {
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
               gap: '14px',
-              paddingTop: '16px',
+              paddingTop: '18px',
               borderTop: '1px solid rgba(255, 255, 255, 0.1)'
             }}>
               {popSummary.schools.map((ps, idx) => (
@@ -467,28 +338,28 @@ export default async function Home({ searchParams }) {
                   href={`/s/${ps.slug}`}
                   style={{
                     display: 'block',
-                    background: 'rgba(0, 0, 0, 0.22)',
-                    borderRadius: '8px',
-                    padding: '14px 16px',
+                    background: 'rgba(10, 14, 22, 0.45)',
+                    borderRadius: '12px',
+                    padding: '16px 18px',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
                     borderLeft: `4px solid ${ps.color || 'var(--gold-accent)'}`,
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
-                    transition: 'all 0.2s ease',
+                    transition: 'all 0.25s ease',
                     textDecoration: 'none',
                     color: 'inherit'
                   }}
                   className="population-division-card"
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                    <strong style={{ fontSize: '14px', color: '#ffffff' }}>
+                    <strong style={{ fontSize: '14.5px', color: '#ffffff' }}>
                       {ps.name.replace(/PAAV-Gitombo /i, '')}
                     </strong>
-                    <span style={{ fontSize: '11px', color: 'var(--gold-accent)', fontWeight: 700 }}>
+                    <span style={{ fontSize: '11.5px', color: 'var(--gold-accent)', fontWeight: 700 }}>
                       Explore &rarr;
                     </span>
                   </div>
-                  <div style={{ fontSize: '12px', color: '#cbd5e1', display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                    <span>&bull; Day Scholars: <strong style={{ color: '#93c5fd' }}>{ps.dayScholars}</strong></span>
-                    <span>&bull; Boarders: <strong style={{ color: '#fda4af' }}>{ps.boarders > 0 ? ps.boarders : 'Day Only'}</strong></span>
+                  <div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.75)', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <span>&bull; Day Scholars: <strong style={{ color: '#ffffff' }}>{ps.dayScholars}</strong></span>
+                    <span>&bull; Boarders: <strong style={{ color: '#F7C97E' }}>{ps.boarders > 0 ? ps.boarders : 'Day Only'}</strong></span>
                     <span style={{ borderTop: '1px dashed rgba(255,255,255,0.15)', paddingTop: '5px', marginTop: '3px' }}>
                       &bull; Enrolled: <strong style={{ color: 'var(--gold-accent)' }}>{ps.totalLearners} {ps.unit}</strong> (Ratio {ps.ratio})
                     </span>
@@ -500,21 +371,51 @@ export default async function Home({ searchParams }) {
         </div>
       </section>
 
-      {/* TEXT INTRODUCTION (PAAV-GITOMBO COMMUNITY SCHOOL – MORE THAN ACADEMICS) */}
+      {/* TEXT INTRODUCTION & SENIOR SCHOOL CAMPAIGN SPOTLIGHT */}
       <section className="text-component">
         <div className="wrapper">
           <span className="lead-badge reveal-on-scroll">{years} YEARS OF EXISTENCE &amp; ACADEMIC EMINENCE</span>
           <h2 className="reveal-on-scroll">
-            PAAV-GITOMBO COMMUNITY SCHOOL &ndash; NURTURING TOMORROW&apos;S{' '}
-            <AnimatedWordPlay words={['LEADERS', 'INNOVATORS', 'SCHOLARS', 'CHAMPIONS', 'VISIONARIES']} />
+            PAAV-Gitombo Community School &ndash; Nurturing Tomorrow&apos;s{' '}
+            <AnimatedWordPlay words={['Leaders', 'Innovators', 'Scholars', 'Champions', 'Visionaries']} />
           </h2>
           <div className="gold-divider reveal-on-scroll" />
           <p className="lead scroll-word-reveal">
             Envisioned in 2003 and opened in 2014, PAAV-Gitombo Community School has grown from three learners in a modest mabati classroom into a thriving Christian community school serving over 230+ learners across Early Childhood, Primary, and Junior Secondary education in Gitombo &apos;B&apos;, Kiambu County.
           </p>
-          <p className="body-text scroll-word-reveal" style={{ fontSize: '16.5px', lineHeight: 1.85, color: '#444' }}>
-            Across our {years} years of existence, PAAV-Gitombo has consistently maintained distinguished performance, achieving an institutional average of <strong>EE (Exceeding Expectations)</strong> in KPSEA and <strong>ME1 (Meeting Expectations &ndash; Top Tier)</strong> in KJSEA, positioning our scholars permanently among the top 10 academic institutions across Kiambu County. In 2016, answering the earnest appeal of our parent community, we established our celebrated Senior School, which achieved a historic maiden mean grade of <strong>B+</strong> in KCSE examinations. As the 8-4-4 system concludes at the end of next year, our Senior School is dynamically transitioning into the <strong>Kenya Senior School Education Assessment (KSSEA)</strong>, supported by state-of-the-art Pre-Technical, Integrated Science, Agriculture, and Digital STEM hubs designed to nurture each child&apos;s pathway into top university distinction and ethical global leadership.
+          <p className="body-text scroll-word-reveal" style={{ fontSize: '16.5px', lineHeight: 1.85, color: '#475569' }}>
+            Across our {years} years of existence, PAAV-Gitombo has consistently maintained distinguished performance, achieving an institutional average of <strong>EE (Exceeding Expectations)</strong> in KPSEA and <strong>ME1 (Meeting Expectations &ndash; Top Tier)</strong> in KJSEA, positioning our scholars permanently among the top academic institutions across Kiambu County. In 2016, answering the earnest appeal of our parent community, we established our Senior School sponsorship pathway, and today we are dynamically transitioning into the <strong>Kenya Senior School Education Assessment (KSSEA)</strong>, supported by modern Pre-Technical, Integrated Science, Agriculture, and Digital STEM hubs designed to nurture each child&apos;s pathway into university distinction and ethical servant leadership.
           </p>
+
+          {/* SENIOR SCHOOL CAPITAL CAMPAIGN SPOTLIGHT CARD */}
+          <div className="home-campaign-spotlight reveal-on-scroll">
+            <div className="hcs-left">
+              <span className="hcs-eyebrow">
+                <i className="fa-solid fa-seedling" /> FLAGSHIP CAPITAL CAMPAIGN
+              </span>
+              <h3>Help Build Gitombo Village&apos;s First Senior School</h3>
+              <p>
+                Join friends and partners worldwide to ensure zero Grade 9 graduates drop out for lack of fees. Support classroom construction, STEM labs, or sponsor a scholar directly via M-Pesa (<strong>644700</strong>) or US 501(c)(3).
+              </p>
+            </div>
+            <div className="hcs-right">
+              <div className="hcs-progress-head">
+                <strong>KES 6,850,000 Raised</strong>
+                <span>46% of KES 15M Goal</span>
+              </div>
+              <div className="hcs-progress-track" role="progressbar" aria-valuenow={46} aria-valuemin={0} aria-valuemax={100}>
+                <div className="hcs-progress-fill" style={{ width: '46%' }} />
+              </div>
+              <div className="hcs-actions">
+                <Link href="/donate" className="button button-gold" style={{ padding: '11px 22px', fontSize: '13px', borderRadius: '999px' }}>
+                  <i className="fa-solid fa-hand-holding-heart" /> Donate or Sponsor
+                </Link>
+                <Link href="/facilities#virtual-campus-tour" className="hcs-tour-link">
+                  Explore Future Wing &rarr;
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -733,7 +634,7 @@ export default async function Home({ searchParams }) {
                   className="director-portrait"
                 />
                 <div className="director-frame-badge">
-                  <i className="fa-solid fa-award" style={{ marginRight: '8px', color: '#fda4af' }} />
+                  <i className="fa-solid fa-award" style={{ marginRight: '8px', color: 'var(--gold-accent)' }} />
                   {years} Years of Existence
                 </div>
               </div>
@@ -1396,22 +1297,22 @@ export default async function Home({ searchParams }) {
         </div>
       </section>
 
-      {/* GRAND ADMISSIONS CALL-TO-ACTION BANNER (St Andrew's Turi & Elite International School Standard) */}
+      {/* GRAND ADMISSIONS CALL-TO-ACTION BANNER */}
       <section className="admissions-cta-strip" style={{
-        background: 'linear-gradient(135deg, var(--dark-grey) 0%, #111419 60%, var(--dark-red) 100%)',
+        background: 'linear-gradient(135deg, #0E131C 0%, #151B26 55%, var(--dark-red) 100%)',
         color: '#ffffff',
-        padding: '85px 0',
+        padding: '90px 0',
         position: 'relative',
         overflow: 'hidden',
-        borderTop: '4px solid var(--primary-red)'
+        borderTop: '4px solid var(--gold-accent)'
       }}>
         <div className="wrapper" style={{ position: 'relative', zIndex: 2, textAlign: 'center' }}>
           <span style={{
-            fontSize: '12.5px',
+            fontSize: '12px',
             fontWeight: 800,
             letterSpacing: '2.5px',
             textTransform: 'uppercase',
-            color: '#fda4af',
+            color: 'var(--gold-accent)',
             display: 'inline-block',
             marginBottom: '12px'
           }}>
@@ -1420,16 +1321,16 @@ export default async function Home({ searchParams }) {
           <h2 style={{
             color: '#ffffff',
             fontSize: 'clamp(28px, 3.4vw, 46px)',
-            fontFamily: 'var(--font-serif)',
+            fontFamily: 'var(--font-display)',
             margin: '0 0 16px',
-            letterSpacing: '0.5px'
+            letterSpacing: '-0.01em'
           }}>
             Admissions Open for {new Date().getFullYear()} – {new Date().getFullYear() + 1}
           </h2>
           <div className="gold-divider" style={{ margin: '0 auto 24px auto' }} />
           <p style={{
-            fontSize: 'clamp(16px, 1.8vw, 18px)',
-            color: '#cbd5e1',
+            fontSize: 'clamp(16px, 1.6vw, 18px)',
+            color: 'rgba(255,255,255,0.82)',
             maxWidth: '720px',
             margin: '0 auto 36px auto',
             lineHeight: 1.8
@@ -1437,10 +1338,10 @@ export default async function Home({ searchParams }) {
             Give your child the lifelong foundation of Christian character, rigorous academic scholarship, and holistic leadership. Applications are accepted for Playgroup through Senior High School.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
-            <Link href="/admissions#visit" className="button button-gold" style={{ padding: '16px 36px', fontSize: '15px' }}>
+            <Link href="/admissions#visit" className="button button-gold" style={{ padding: '15px 34px', fontSize: '14.5px', borderRadius: '999px' }}>
               <i className="fa-regular fa-calendar-check" style={{ marginRight: '8px' }} /> Book a Campus Walking Tour
             </Link>
-            <Link href="/admissions" className="button button-primary" style={{ padding: '16px 36px', fontSize: '15px' }}>
+            <Link href="/admissions" className="button button-primary" style={{ padding: '15px 34px', fontSize: '14.5px', borderRadius: '999px' }}>
               Explore Admissions Journey &rarr;
             </Link>
             <a
@@ -1448,7 +1349,7 @@ export default async function Home({ searchParams }) {
               target="_blank"
               rel="noopener noreferrer"
               className="button button-tertiary"
-              style={{ padding: '16px 30px', fontSize: '15px', background: 'rgba(255,255,255,0.1)', color: '#ffffff', borderColor: 'rgba(255,255,255,0.2)' }}
+              style={{ padding: '15px 28px', fontSize: '14.5px', borderRadius: '999px', background: 'rgba(255,255,255,0.08)', color: '#ffffff', borderColor: 'rgba(255,255,255,0.22)' }}
             >
               <i className="fa-brands fa-whatsapp" style={{ marginRight: '8px', color: '#4ade80' }} /> Inquire via WhatsApp
             </a>

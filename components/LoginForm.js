@@ -122,27 +122,27 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
   };
 
   return (
-    <main className="subpage-body" style={{ background: '#f8fafc', minHeight: '85vh', padding: '30px 0 60px' }}>
+    <main className="subpage-body" style={{ background: 'var(--ivory-bg, #FAF8F4)', minHeight: '82vh', padding: '32px 0 68px' }}>
       <div className="wrapper">
         <BackButton fallback="/" label="Back to Website" current="Staff & Admin Portal Login" />
 
         <div className="login-panel-card" style={{
           maxWidth: '520px',
           width: '100%',
-          margin: '25px auto 40px',
+          margin: '24px auto 40px',
           background: '#ffffff',
-          borderRadius: '12px',
-          boxShadow: '0 15px 40px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04)',
-          border: '1px solid #e2e8f0',
+          borderRadius: '18px',
+          boxShadow: '0 22px 55px rgba(14, 18, 26, 0.1), 0 2px 8px rgba(14, 18, 26, 0.04)',
+          border: '1px solid var(--border-grey, #E6E0D5)',
           overflow: 'hidden',
           boxSizing: 'border-box'
         }}>
-          {/* LUXURY TOP HEADER: Synchronized Crest Emblem (No Artificial Background Box) */}
+          {/* LUXURY TOP HEADER: Synchronized Crest Emblem */}
           <div style={{
-            background: 'linear-gradient(135deg, #1E232A 0%, #2A313C 100%)',
-            padding: '30px 24px 24px',
+            background: 'linear-gradient(135deg, #0E121A 0%, #1B2232 65%, #520813 100%)',
+            padding: '32px 24px 26px',
             textAlign: 'center',
-            borderBottom: '3px solid #8B1E2D'
+            borderBottom: '3px solid var(--gold-accent, #DF9B28)'
           }}>
             <div style={{
               width: '88px',

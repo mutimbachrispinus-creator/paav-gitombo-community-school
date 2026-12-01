@@ -9,6 +9,7 @@ export default function Slider({ slides = [], base = '' }) {
     const t = setInterval(() => setYears(getYearsOfExistence()), 60000);
     return () => clearInterval(t);
   }, []);
+
   const defaultImages = [
     '/images/campus/hero-prayer.jpg',
     '/images/campus/hero-kindergarten.jpg',
@@ -67,16 +68,14 @@ export default function Slider({ slides = [], base = '' }) {
     setCurrentIndex(idx);
   };
 
-  // Automatic slide background transitions (every 5 seconds)
   useEffect(() => {
     if (total <= 1 || isPaused) return;
     const timer = setInterval(() => {
       nextSlide();
-    }, 5000);
+    }, 5500);
     return () => clearInterval(timer);
   }, [total, isPaused, nextSlide]);
 
-  // Touch swipe support on phones
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX;
   };
@@ -99,9 +98,8 @@ export default function Slider({ slides = [], base = '' }) {
   const secondaryText = active?.button_alt_text || 'Book a Campus Tour';
   const secondaryLink = active?.button_alt_link || (base ? base + '/visit' : '/contact#visit');
 
-  // Clean, robust headline strictly splitting PAAV-GITOMBO
   const rawHeadline = String(active?.headline || '').trim();
-  const activeHeadline = syncHeritageYearsText(rawHeadline || `MORE THAN ACADEMICS — SINCE 2014`);
+  const activeHeadline = syncHeritageYearsText(rawHeadline || 'MORE THAN ACADEMICS — SINCE 2014');
   const activeSub = syncHeritageYearsText(String(active?.sub || ''));
 
   return (
@@ -133,9 +131,12 @@ export default function Slider({ slides = [], base = '' }) {
       <div className="wrapper" style={{ position: 'relative', zIndex: 12 }}>
         <div className="hero-content">
           <div className="hero-eyebrow">
-            <span>ESTABLISHED 2014</span>
+            <i className="fa-solid fa-diamond" style={{ fontSize: '7px', color: 'var(--gold-accent)' }} />
+            <span>EST. 2014</span>
             <span className="hero-eyebrow-sep">&bull;</span>
             <span>GITOMBO, KIAMBU COUNTY</span>
+            <span className="hero-eyebrow-sep">&bull;</span>
+            <span style={{ color: 'var(--gold-accent)' }}>MORE THAN ACADEMICS</span>
           </div>
 
           <h1 className="hero-main-title">
@@ -148,19 +149,39 @@ export default function Slider({ slides = [], base = '' }) {
 
           <div className="hero-actions">
             <Link className="button button-gold hero-btn-main" href={primaryLink}>
-              {primaryText} <i className="fa-solid fa-arrow-right-long" style={{ marginLeft: '8px' }} />
+              <span>{primaryText}</span>
+              <i className="fa-solid fa-arrow-right-long" />
             </Link>
             <Link className="button hero-btn-sec" href={secondaryLink}>
-              {secondaryText}
+              <span>{secondaryText}</span>
             </Link>
           </div>
+
+          {!base && (
+            <div className="hero-trust-pills">
+              <div className="hero-trust-pill">
+                <i className="fa-solid fa-user-graduate" />
+                <span><strong>230+</strong> Active Learners</span>
+              </div>
+              <div className="hero-trust-pill">
+                <i className="fa-solid fa-bowl-food" />
+                <span><strong>100%</strong> Daily Hot Meals</span>
+              </div>
+              <div className="hero-trust-pill">
+                <i className="fa-solid fa-award" />
+                <span><strong>25+</strong> Sponsored Scholars</span>
+              </div>
+              <div className="hero-trust-pill">
+                <i className="fa-solid fa-microscope" />
+                <span><strong>CBC &amp; KSSEA</strong> Pathways</span>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* LUXURY CAROUSEL CONTROLS */}
       {total > 1 && (
         <>
-          {/* Navigation Arrows */}
           <button
             type="button"
             className="hero-nav-arrow hero-nav-prev"
@@ -178,7 +199,6 @@ export default function Slider({ slides = [], base = '' }) {
             <i className="fa-solid fa-chevron-right" />
           </button>
 
-          {/* Bottom Indicators & Slide Counter */}
           <div className="hero-controls-bar">
             <div className="hero-counter">
               <span className="current-num">0{currentIndex + 1}</span>
