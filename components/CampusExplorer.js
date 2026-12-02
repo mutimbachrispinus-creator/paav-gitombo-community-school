@@ -48,17 +48,17 @@ const CAMPUS_ZONES = [
   },
   {
     id: 'baraka-imani',
-    name: 'Baraka & Imani Pastoral Care Wing',
-    category: 'Boarding & Care',
+    name: 'Baraka & Imani Community Ministry Houses',
+    category: 'Meals & Care',
     zoneCode: 'ZONE C1',
     image: '/images/campus/pillars-study.jpg',
-    capacity: '25+ Sponsored Scholars',
+    capacity: 'Dining, Junior Classrooms & Fellowships',
     highlights: [
-      'Dedicated houseparents providing family-style emotional & spiritual care',
-      'Structured evening prep study & peer mentorship under teacher supervision',
-      '100% High School & College sponsorship coordination office'
+      'Baraka House serving nutritious daily meals & hosting Wednesday/Sunday Bible studies',
+      'Imani House hosting Junior School learning & Career Guidance mentorship',
+      'Coordination hub for 25+ external secondary & college scholarship recipients'
     ],
-    story: 'Baraka (Blessing) and Imani (Faith) embody our commitment that vulnerable children deserve warmth, safety, and unwavering encouragement.'
+    story: 'Baraka (Blessing) and Imani (Faith) anchor our holistic day-school care, family empowerment, and community fellowship.'
   },
   {
     id: 'agriculture-4k',
@@ -118,7 +118,7 @@ const CAMPUS_ZONES = [
   }
 ];
 
-const CATEGORIES = ['All Spaces', 'Academics & STEM', 'Boarding & Care', 'Clubs & Community', 'Spiritual & Community'];
+const CATEGORIES = ['All Spaces', 'Academics & STEM', 'Meals & Care', 'Clubs & Community', 'Spiritual & Community'];
 
 export default function CampusExplorer() {
   const [selectedCategory, setSelectedCategory] = useState('All Spaces');
@@ -140,11 +140,12 @@ export default function CampusExplorer() {
 
   return (
     <section id="virtual-campus-tour" style={{
-      background: '#ffffff',
-      border: '1px solid #e2e8f0',
-      borderRadius: '16px',
+      background: 'linear-gradient(155deg, #FFFDF7 0%, #FDF2D6 100%)',
+      border: '1.5px solid rgba(217, 155, 38, 0.68)',
+      borderTop: '4px solid var(--gold-accent)',
+      borderRadius: '18px',
       padding: 'clamp(24px, 3vw, 40px)',
-      boxShadow: '0 8px 30px rgba(0,0,0,0.05)',
+      boxShadow: '0 14px 36px rgba(181, 118, 18, 0.14)',
       margin: '30px 0 55px'
     }}>
       {/* HEADER & FILTER BAR */}

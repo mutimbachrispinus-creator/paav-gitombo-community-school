@@ -1,12 +1,32 @@
 'use client';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import Link from 'next/link';
 
 export default function VideoShowcase({ videos = [] }) {
   const [activeVideo, setActiveVideo] = useState(null);
+  const [reelPlaying, setReelPlaying] = useState(true);
+  const [mounted, setMounted] = useState(false);
+  const reelRef = useRef(null);
 
-  if (!videos || videos.length === 0) return null;
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
-  // Convert standard YouTube watch/share/shorts URLs to embed URLs
+  useEffect(() => {
+    if (!activeVideo) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveVideo(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeVideo]);
+
   const getEmbedUrl = (url) => {
     if (!url) return '';
     if (url.includes('embed/')) return url;
@@ -24,208 +44,272 @@ export default function VideoShowcase({ videos = [] }) {
 
   const isDirectVideo = (url) => {
     if (!url) return false;
-    return url.startsWith('/img/') || /\.(mp4|webm|ogg|mov)($|\?)/i.test(url);
+    return url.startsWith('/img/') || url.startsWith('/videos/') || /\.(mp4|webm|ogg|mov)($|\?)/i.test(url);
+  };
+
+  const toggleReel = () => {
+    const v = reelRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play().catch(() => {});
+      setReelPlaying(true);
+    } else {
+      v.pause();
+      setReelPlaying(false);
+    }
+  };
+
+  const primaryYoutube = videos[0] || {
+    title: 'Welcome to Hope Gitombo & PAAV-Gitombo Community School — Founder Wanjiru Mukunga',
+    youtube_url: 'https://www.youtube.com/watch?v=EuZuPsMAtvE',
+    description: 'Founder Wanjiru Mukunga shares how PAAV-Gitombo grew from three learners in a mabati classroom into a thriving CBC school serving 220+ children in Gitombo.'
   };
 
   return (
-    <section className="video-showcase-section" style={{ background: 'var(--dark-grey, #1E232A)', color: '#ffffff', padding: '80px 0' }}>
+    <section className="video-showcase-section" style={{ background: 'linear-gradient(165deg, #0D1119 0%, #151C28 100%)', color: '#ffffff', padding: '85px 0' }}>
       <div className="wrapper">
-        <div className="section-header" style={{ textAlign: 'center', marginBottom: '50px' }}>
-          <h5 style={{ color: '#fda4af', letterSpacing: '2px' }}>DISCOVER PAAV-GITOMBO IN MOTION</h5>
-          <h2 style={{ color: '#ffffff', fontSize: 'clamp(28px, 3.2vw, 44px)', textTransform: 'uppercase' }}>
-            Campus Life &amp; Video Tour
+        <div className="section-header" style={{ textAlign: 'center', marginBottom: '44px' }}>
+          <h5 style={{ color: 'var(--gold-accent)', letterSpacing: '2.2px' }}>EXPERIENCE GITOMBO IN MOTION</h5>
+          <h2 style={{ color: '#ffffff', fontSize: 'clamp(28px, 3.2vw, 44px)', fontFamily: 'var(--font-display)' }}>
+            Campus Life &amp; Ministry Stories
           </h2>
           <div className="gold-divider" />
-          <p style={{ color: 'rgba(255,255,255,0.85)', maxWidth: '680px', margin: '0 auto', fontSize: '16px' }}>
-            Experience the vibrant academic energy, modern science suites, championship sports, and warm Christian discipleship across our Gitombo campuses.
+          <p style={{ color: 'rgba(255,255,255,0.8)', maxWidth: '680px', margin: '0 auto', fontSize: '15.5px' }}>
+            Watch joyful classroom discovery, 4K agriculture, music, computer training, nutritious daily meals, and Christian discipleship across our Gitombo day campus.
           </p>
         </div>
 
-        {/* VIDEOS GRID */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '30px',
-          marginBottom: '20px'
-        }}>
-          {videos.map(v => (
-            <div
-              key={v.id}
-              style={{
-                background: 'rgba(255,255,255,0.05)',
-                borderRadius: '8px',
-                overflow: 'hidden',
-                boxShadow: '0 10px 30px rgba(0,0,0,0.35)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                display: 'flex',
-                flexDirection: 'column',
-                transition: 'transform 0.3s ease'
-              }}
-            >
-              {/* VIDEO THUMBNAIL WITH PLAY OVERLAY */}
-              <div
-                onClick={() => setActiveVideo(v)}
-                style={{
-                  position: 'relative',
-                  aspectRatio: '16 / 9',
-                  backgroundImage: `url('${v.thumbnail || '/images/campus/founder-wanjiru-class.jpg'}')`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
-                }}
+        {/* AUTOPLAYING AMBIENT CINEMA FEATURE STAGE (SHADY SIDE ACADEMY INSPIRED) */}
+        <div className="cinema-autoplay-stage">
+          <div className="cinema-video-frame">
+            <video
+              ref={reelRef}
+              src="/videos/student-life-reel.mp4"
+              poster="/images/campus/founder-wanjiru-class.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="cinema-loop-video"
+            />
+            <div className="cinema-stage-gradient" />
+
+            <div className="cinema-stage-top-badges">
+              <span className="cinema-live-badge">
+                <span className="cinema-rec-dot" /> AUTOPLAY CAMPUS REEL
+              </span>
+              <button
+                type="button"
+                onClick={toggleReel}
+                className="cinema-pause-pill"
+                aria-label={reelPlaying ? 'Pause campus video reel' : 'Play campus video reel'}
               >
-                <div style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background: 'linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(20,24,30,0.82) 100%)'
-                }} />
+                <i className={`fa-solid ${reelPlaying ? 'fa-pause' : 'fa-play'}`} />
+                <span>{reelPlaying ? 'Pause Reel' : 'Play Reel'}</span>
+              </button>
+            </div>
 
-                <span style={{
-                  position: 'absolute',
-                  top: '12px',
-                  left: '12px',
-                  background: 'var(--primary-red)',
-                  color: '#ffffff',
-                  fontWeight: 800,
-                  fontSize: '11px',
-                  padding: '3px 10px',
-                  borderRadius: '20px',
-                  textTransform: 'uppercase',
-                  letterSpacing: '1px',
-                  zIndex: 2
-                }}>
-                  {v.category || 'Featured Tour'}
+            <div className="cinema-stage-caption">
+              <div style={{ maxWidth: '620px' }}>
+                <span style={{ color: 'var(--gold-accent)', fontSize: '11px', fontWeight: 800, letterSpacing: '1.8px', textTransform: 'uppercase' }}>
+                  ADOPT &bull; EMPOWER &bull; TRANSFORM
                 </span>
-
-                {/* PLAY BUTTON PULSE */}
-                <div style={{
-                  width: '64px',
-                  height: '64px',
-                  borderRadius: '50%',
-                  background: 'var(--primary-red)',
-                  color: '#ffffff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '22px',
-                  boxShadow: '0 0 25px rgba(139,30,45,0.7)',
-                  position: 'relative',
-                  zIndex: 2,
-                  transition: 'transform 0.25s ease'
-                }}>
-                  <i className="fa-solid fa-play" style={{ marginLeft: '4px' }} />
-                </div>
+                <h3 style={{ color: '#ffffff', fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 2.5vw, 34px)', margin: '4px 0 8px' }}>
+                  From 3 Children in a Mabati Room to 220+ Thriving Learners
+                </h3>
+                <p style={{ color: 'rgba(255,255,255,0.86)', fontSize: '14.5px', margin: 0 }}>
+                  Every school day removes rural barriers through Christ-centered CBC instruction, nutritious meals, textbooks, and mentorship.
+                </p>
               </div>
 
-              {/* VIDEO META */}
-              <div style={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                <h4 style={{ color: '#ffffff', fontSize: '18px', marginBottom: '8px', lineHeight: 1.3 }}>
-                  {v.title}
-                </h4>
-                <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '13.5px', lineHeight: 1.6, flex: 1 }}>
-                  {v.description || 'Watch our students, facilities, and campus culture.'}
-                </p>
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 <button
                   type="button"
-                  onClick={() => setActiveVideo(v)}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: '#fda4af',
-                    fontWeight: 700,
-                    fontSize: '13px',
-                    letterSpacing: '1px',
-                    textTransform: 'uppercase',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: 0,
-                    cursor: 'pointer',
-                    marginTop: '15px'
-                  }}
+                  onClick={() => setActiveVideo(primaryYoutube)}
+                  className="button button-gold"
+                  style={{ borderRadius: '999px', padding: '12px 24px', fontSize: '13px' }}
                 >
-                  <i className="fa-solid fa-circle-play" /> Play Video
+                  <i className="fa-solid fa-volume-high" /> Watch Full Film with Sound
                 </button>
+                <Link
+                  href="/donate"
+                  className="button"
+                  style={{ borderRadius: '999px', padding: '12px 22px', fontSize: '13px', background: 'rgba(255,255,255,0.12)', color: '#fff', borderColor: 'rgba(255,255,255,0.35)' }}
+                >
+                  Support Our Mission &rarr;
+                </Link>
               </div>
             </div>
-          ))}
+          </div>
         </div>
 
-        {/* MODAL LIGHTBOX PLAYER */}
-        {activeVideo && (
+        {/* FEATURED DOCUMENTARY & MINISTRY VIDEOS GRID */}
+        {videos && videos.length > 0 && (
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
+            gap: '26px',
+            marginTop: '32px'
+          }}>
+            {videos.map(v => (
+              <div
+                key={v.id}
+                style={{
+                  background: 'rgba(255,255,255,0.045)',
+                  borderRadius: '16px',
+                  overflow: 'hidden',
+                  boxShadow: '0 12px 32px rgba(0,0,0,0.3)',
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  transition: 'transform 0.3s ease, border-color 0.3s ease'
+                }}
+              >
+                <div
+                  onClick={() => setActiveVideo(v)}
+                  style={{
+                    position: 'relative',
+                    aspectRatio: '16 / 9',
+                    backgroundImage: `url('${v.thumbnail || '/images/campus/founder-wanjiru-class.jpg'}')`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}
+                >
+                  <div style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(14,18,26,0.82) 100%)'
+                  }} />
+
+                  <span style={{
+                    position: 'absolute',
+                    top: '12px',
+                    left: '12px',
+                    background: 'rgba(14, 18, 26, 0.85)',
+                    border: '1px solid rgba(223, 155, 40, 0.45)',
+                    color: 'var(--gold-accent)',
+                    fontWeight: 800,
+                    fontSize: '10.5px',
+                    padding: '4px 11px',
+                    borderRadius: '999px',
+                    textTransform: 'uppercase',
+                    letterSpacing: '1px',
+                    zIndex: 2
+                  }}>
+                    {v.category || 'Ministry Film'}
+                  </span>
+
+                  <div style={{
+                    width: '60px',
+                    height: '60px',
+                    borderRadius: '50%',
+                    background: 'var(--primary-red)',
+                    border: '2px solid rgba(223, 155, 40, 0.65)',
+                    color: '#ffffff',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '20px',
+                    boxShadow: '0 0 25px rgba(128, 16, 32, 0.65)',
+                    position: 'relative',
+                    zIndex: 2
+                  }}>
+                    <i className="fa-solid fa-play" style={{ marginLeft: '3px' }} />
+                  </div>
+                </div>
+
+                <div style={{ padding: '22px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+                  <h4 style={{ color: '#ffffff', fontSize: '17.5px', marginBottom: '8px', lineHeight: 1.35 }}>
+                    {v.title}
+                  </h4>
+                  <p style={{ color: 'rgba(255,255,255,0.78)', fontSize: '13.5px', lineHeight: 1.6, flex: 1 }}>
+                    {v.description || 'Watch our learners, teachers, and Gitombo community transformation.'}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideo(v)}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: 'var(--gold-accent)',
+                      fontWeight: 700,
+                      fontSize: '12.5px',
+                      letterSpacing: '1px',
+                      textTransform: 'uppercase',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: 0,
+                      cursor: 'pointer',
+                      marginTop: '14px'
+                    }}
+                  >
+                    <i className="fa-solid fa-circle-play" /> Watch Video
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* MODAL LIGHTBOX PLAYER (PORTALED TO BODY SO FULL PANEL IS ALWAYS VISIBLE ON DESKTOP & MOBILE) */}
+        {mounted && activeVideo && createPortal(
           <div
+            className="paav-video-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeVideo.title || 'Video player'}
             onClick={() => setActiveVideo(null)}
-            style={{
-              position: 'fixed',
-              inset: 0,
-              background: 'rgba(0,0,0,0.85)',
-              backdropFilter: 'blur(8px)',
-              zIndex: 99999,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '20px'
-            }}
           >
             <div
+              className="paav-video-modal-box"
               onClick={e => e.stopPropagation()}
-              style={{
-                width: '100%',
-                maxWidth: '920px',
-                background: '#1E232A',
-                borderRadius: '8px',
-                overflow: 'hidden',
-                boxShadow: '0 20px 60px rgba(0,0,0,0.7)',
-                border: '1px solid rgba(255,255,255,0.15)'
-              }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 24px', background: '#8B1E2D' }}>
-                <h4 style={{ color: '#ffffff', margin: 0, fontSize: '16px' }}>{activeVideo.title}</h4>
+              <div className="paav-video-modal-head">
+                <h4 className="paav-video-modal-title">{activeVideo.title}</h4>
                 <button
                   type="button"
                   onClick={() => setActiveVideo(null)}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: '#ffffff',
-                    fontSize: '20px',
-                    cursor: 'pointer'
-                  }}
+                  aria-label="Close video player"
+                  className="paav-video-modal-close"
                 >
                   <i className="fa-solid fa-xmark" />
                 </button>
               </div>
 
-              <div style={{ position: 'relative', aspectRatio: '16 / 9', background: '#000' }}>
+              <div className="paav-video-modal-player">
                 {isDirectVideo(activeVideo.youtube_url) ? (
                   <video
                     src={activeVideo.youtube_url}
                     controls
                     autoPlay
                     playsInline
-                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
                   />
                 ) : (
                   <iframe
                     src={getEmbedUrl(activeVideo.youtube_url)}
                     title={activeVideo.title}
-                    style={{ width: '100%', height: '100%', border: 0 }}
+                    style={{ width: '100%', height: '100%', border: 0, display: 'block' }}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                   />
                 )}
               </div>
 
-              <div style={{ padding: '20px 24px' }}>
-                <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '14px', margin: 0 }}>
-                  {activeVideo.description}
-                </p>
-              </div>
+              {activeVideo.description && (
+                <div className="paav-video-modal-desc">
+                  <p>{activeVideo.description}</p>
+                </div>
+              )}
             </div>
-          </div>
+          </div>,
+          document.body
         )}
       </div>
     </section>

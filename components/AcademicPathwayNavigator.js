@@ -67,7 +67,7 @@ export default function AcademicPathwayNavigator() {
       ages: 'Ages 6 to 11 Years',
       assessment: 'School-Based Assessments (60% SBA) + KPSEA National Assessment (40%)',
       coreAreas: ['English Language', 'Kiswahili / KSL', 'Mathematics', 'Science & Technology', 'Agriculture & Nutrition', 'Social Studies', 'CRE / Moral Education', 'Creative Arts & Sports'],
-      highlights: 'Hands-on practical experiments, 100% textbook provision, 4K Club agriculture plots, and boarding pastoral mentoring from Grade 4.'
+      highlights: 'Hands-on practical experiments, 100% textbook provision, 4K Club agriculture plots, and daily meals with Christian mentorship.'
     },
     junior: {
       level: 'Junior Secondary School (Grades 7, 8, 9)',
@@ -125,11 +125,12 @@ export default function AcademicPathwayNavigator() {
 
   return (
     <div className="academic-pathway-navigator" style={{
-      background: '#ffffff',
-      border: '1px solid #e2e8f0',
+      background: 'linear-gradient(155deg, #FFFDF7 0%, #FDF2D6 100%)',
+      border: '1.5px solid rgba(217, 155, 38, 0.68)',
+      borderTop: '4px solid var(--gold-accent)',
+      boxShadow: '0 14px 36px rgba(181, 118, 18, 0.14)',
       borderRadius: '16px',
       padding: '36px',
-      boxShadow: '0 6px 24px rgba(0,0,0,0.06)',
       margin: '40px 0'
     }}>
       {/* HEADER WITH TABS */}

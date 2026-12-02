@@ -15,6 +15,7 @@ export default function HeaderNav({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openAccordion, setOpenAccordion] = useState(null);
   const [years, setYears] = useState(() => getYearsOfExistence());
+  const [alertDismissed, setAlertDismissed] = useState(false);
 
   const isPlainRoute =
     pathname.startsWith('/staff-portal') ||
@@ -22,9 +23,13 @@ export default function HeaderNav({
     pathname.startsWith('/admin') ||
     pathname.startsWith('/p/');
 
+  const campusLevels = (Array.isArray(schools) ? schools : []).filter(
+    s => s && s.slug !== 'paav-senior'
+  );
+
   useEffect(() => {
-    const t = setInterval(() => setYears(getYearsOfExistence()), 60000);
-    return () => clearInterval(t);
+    const timer = setInterval(() => setYears(getYearsOfExistence()), 60000);
+    return () => clearInterval(timer);
   }, []);
 
   const phone = settings.phone || '+254 758 922 915';
@@ -66,6 +71,29 @@ export default function HeaderNav({
   return (
     <>
       <div className={`site-header-shell ${isScrolled ? 'scrolled' : ''} ${isPlainRoute ? 'solid-header' : ''}`}>
+        {/* DALLAS ISD INSPIRED DISMISSIBLE GOLD ANNOUNCEMENT TICKER */}
+        {!alertDismissed && !isPlainRoute && (
+          <div className="disd-alert-strip">
+            <div className="wrapper disd-alert-inner">
+              <div className="disd-alert-msg">
+                <span className="disd-alert-pill">CAMPAIGN UPDATE</span>
+                <span>Help us build Gitombo Village&apos;s first Senior School &mdash; 220+ learners thriving across ECD, Primary &amp; Junior School.</span>
+                <Link href="/donate#senior-school" className="disd-alert-cta">
+                  Support Campaign &rarr;
+                </Link>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAlertDismissed(true)}
+                className="disd-alert-close"
+                aria-label="Dismiss announcement"
+              >
+                &times;
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* TIER 1: SLIM INSTITUTIONAL TOP RIBBON (DESKTOP) */}
         <div className="institutional-topbar desktop-only-nav">
           <div className="wrapper topbar-inner">
@@ -73,9 +101,7 @@ export default function HeaderNav({
               <span className="topbar-pulse-dot" aria-hidden="true" />
               <span>Gitombo &apos;B&apos;, Kiambu County</span>
               <span className="topbar-sep">&bull;</span>
-              <Link href="/donate#senior-school" className="topbar-campaign-link">
-                Senior School Campaign &amp; {new Date().getFullYear()} Admissions Open &rarr;
-              </Link>
+              <span>Mon – Fri: 8:00 AM – 6:00 PM</span>
             </div>
 
             <div className="top-nav">
@@ -164,32 +190,31 @@ export default function HeaderNav({
                   <li className={`has-dropdown ${isActive(['/about', '/history', '/leadership', '/alumni']) ? 'is-active' : ''}`}>
                     <Link href="/about">About Us <i className="fa-solid fa-angle-down nav-arrow" /></Link>
                     <ul className="sub-menu">
-                      <li><Link href="/about"><strong>About PAAV-Gitombo</strong></Link></li>
+                      <li><Link href="/about"><strong>Who We Are (PAAV-Gitombo)</strong></Link></li>
                       <li><Link href="/history">Our {years}-Year Faith Journey (Est. 2014)</Link></li>
-                      <li><Link href="/leadership">Leadership &amp; Governance</Link></li>
+                      <li><Link href="/leadership">Founder Wanjiru Mukunga &amp; Team</Link></li>
                       <li><Link href="/about#vision">Vision, Mission &amp; Values</Link></li>
-                      <li><Link href="/about#christian">Christian Ethos &amp; Ministries</Link></li>
-                      <li><Link href="/student-life">Student Life, Meals &amp; Care</Link></li>
-                      <li><Link href="/facilities">Campus Facilities &amp; Labs</Link></li>
-                      <li><Link href="/alumni">Alumni &amp; Sponsorship Cohort</Link></li>
+                      <li><Link href="/student-life">4 Community Ministries &amp; Meals</Link></li>
+                      <li><Link href="/facilities">Science, ICT Lab &amp; Library</Link></li>
+                      <li><Link href="/alumni">Sponsored Scholars &amp; Alumni</Link></li>
                       <li><Link href="/#parent-reviews">Community &amp; Parent Voices</Link></li>
                     </ul>
                   </li>
 
-                  {/* 2. OUR LEVELS */}
+                  {/* 2. OUR 3 SCHOOL LEVELS */}
                   <li className={`has-dropdown ${isActive(['/s/']) ? 'is-active' : ''}`}>
-                    <Link href="/#schools">Our Levels <i className="fa-solid fa-angle-down nav-arrow" /></Link>
+                    <Link href="/#schools">Our 3 Levels <i className="fa-solid fa-angle-down nav-arrow" /></Link>
                     <ul className="sub-menu">
-                      {schools.length > 0 ? (
-                        schools.map(s => {
+                      {campusLevels.length > 0 ? (
+                        campusLevels.map(s => {
                           const cleanName = String(s.name || '');
                           const cleanLevel = String(s.level || s.category || '');
                           return (
                             <li key={s.id}>
                               <Link href={`/s/${s.slug}`}>
                                 <strong>{cleanName}</strong>
-                                <span style={{ display: 'block', fontSize: '11.5px', color: 'rgba(255,255,255,0.65)', marginTop: '2px' }}>
-                                  {cleanLevel}{s.location ? ` • ${s.location}` : ''}
+                                <span style={{ display: 'block', fontSize: '11.5px', color: 'rgba(255,255,255,0.68)', marginTop: '2px' }}>
+                                  {cleanLevel}
                                 </span>
                               </Link>
                             </li>
@@ -197,12 +222,17 @@ export default function HeaderNav({
                         })
                       ) : (
                         <>
-                          <li><Link href="/s/paav-ecde">PAAV-Gitombo ECDE Centre</Link></li>
-                          <li><Link href="/s/paav-primary">PAAV-Gitombo Primary School</Link></li>
-                          <li><Link href="/s/paav-junior">PAAV-Gitombo Junior School</Link></li>
-                          <li><Link href="/s/paav-senior">Senior School &amp; Sponsorship</Link></li>
+                          <li><Link href="/s/paav-ecde"><strong>ECD Education</strong><span style={{ display: 'block', fontSize: '11.5px', color: 'rgba(255,255,255,0.68)' }}>Playgroup, Pre-primary 1 &amp; 2</span></Link></li>
+                          <li><Link href="/s/paav-primary"><strong>Primary School</strong><span style={{ display: 'block', fontSize: '11.5px', color: 'rgba(255,255,255,0.68)' }}>Grades 1, 2, 3, 4, 5, and 6</span></Link></li>
+                          <li><Link href="/s/paav-junior"><strong>Junior School</strong><span style={{ display: 'block', fontSize: '11.5px', color: 'rgba(255,255,255,0.68)' }}>Grades 7, 8, and 9</span></Link></li>
                         </>
                       )}
+                      <li style={{ borderTop: '1px solid rgba(245,148,27,0.25)', marginTop: '4px', paddingTop: '4px' }}>
+                        <Link href="/donate#senior-school">
+                          <strong style={{ color: 'var(--gold-accent)' }}>Build Our Future Senior School &rarr;</strong>
+                          <span style={{ display: 'block', fontSize: '11px', color: 'rgba(255,255,255,0.68)' }}>Capital Campaign &amp; Scholarships</span>
+                        </Link>
+                      </li>
                     </ul>
                   </li>
 
@@ -210,11 +240,11 @@ export default function HeaderNav({
                   <li className={`has-dropdown ${isActive(['/academics']) ? 'is-active' : ''}`}>
                     <Link href="/academics">Academics <i className="fa-solid fa-angle-down nav-arrow" /></Link>
                     <ul className="sub-menu">
-                      <li><Link href="/academics"><strong>CBC Curriculum &amp; Excellence</strong></Link></li>
+                      <li><Link href="/academics"><strong>CBC Curriculum &amp; Career Pathways</strong></Link></li>
                       <li><Link href="/s/paav-ecde">ECDE Level (Playgroup – PP2)</Link></li>
-                      <li><Link href="/s/paav-primary">Primary Level (Grades 1–6 &amp; KPSEA)</Link></li>
-                      <li><Link href="/s/paav-junior">Junior School (Grades 7–9 &amp; KJSEA)</Link></li>
-                      <li><Link href="/facilities#laboratories">Science &amp; Computer Laboratories</Link></li>
+                      <li><Link href="/s/paav-primary">Primary School Level (Grades 1–6 &amp; KPSEA)</Link></li>
+                      <li><Link href="/s/paav-junior">Junior School Level (Grades 7–9 &amp; KJSEA)</Link></li>
+                      <li><Link href="/facilities#laboratories">Science Room &amp; Computer Lab</Link></li>
                     </ul>
                   </li>
 
@@ -222,11 +252,11 @@ export default function HeaderNav({
                   <li className={`has-dropdown ${isActive(['/student-life', '/co-curricular', '/facilities', '/pictorial', '/gallery']) ? 'is-active' : ''}`}>
                     <Link href="/student-life">School Life <i className="fa-solid fa-angle-down nav-arrow" /></Link>
                     <ul className="sub-menu">
-                      <li><Link href="/student-life"><strong>Ministries, Meals &amp; Student Care</strong></Link></li>
-                      <li><Link href="/co-curricular">4K Club, Debate, Music, Chess &amp; ICT</Link></li>
-                      <li><Link href="/facilities">Baraka, Imani &amp; Soma Houses</Link></li>
+                      <li><Link href="/student-life"><strong>Sunday School, Pillars &amp; Daily Meals</strong></Link></li>
+                      <li><Link href="/co-curricular">4K Agriculture, Debate, Music &amp; ICT</Link></li>
+                      <li><Link href="/facilities">Campus Facilities &amp; Virtual Tour</Link></li>
                       <li><Link href="/pictorial">Our Story in Pictures (Gallery)</Link></li>
-                      <li><Link href="/quick-links/term-dates">Calendar &amp; PAAV Events</Link></li>
+                      <li><Link href="/quick-links/term-dates">PAAV Events &amp; Term Dates</Link></li>
                     </ul>
                   </li>
 
@@ -234,11 +264,11 @@ export default function HeaderNav({
                   <li className={`has-dropdown ${isActive(['/admissions']) ? 'is-active' : ''}`}>
                     <Link href="/admissions">Admissions <i className="fa-solid fa-angle-down nav-arrow" /></Link>
                     <ul className="sub-menu">
-                      <li><Link href="/admissions"><strong>Admissions Hub &amp; Enrolment</strong></Link></li>
-                      <li><Link href="/admissions#requirements">Entry Stages (ECDE – Grade 9)</Link></li>
-                      <li><Link href="/donate">Donate, Fees &amp; Sponsorships</Link></li>
-                      <li><Link href="/admissions#visit">Visit Gitombo Campus</Link></li>
-                      <li><Link href="/docs/PAAV-10-GREAT-YEARS-Gitombo.pdf" target="_blank">PAAV@10 Impact Report (PDF)</Link></li>
+                      <li><Link href="/admissions"><strong>Day School Admissions (ECDE – Grade 9)</strong></Link></li>
+                      <li><Link href="/admissions#requirements">Entry Stages &amp; Requirements</Link></li>
+                      <li><Link href="/donate">Sponsorship Program &amp; Support</Link></li>
+                      <li><Link href="/contact#visit">Visit Gitombo &apos;B&apos; Campus</Link></li>
+                      <li><Link href="/docs/PAAV-10-GREAT-YEARS-Gitombo.pdf" target="_blank">Our 10yrs Journey (PAAV@10 PDF)</Link></li>
                     </ul>
                   </li>
 
@@ -252,9 +282,9 @@ export default function HeaderNav({
                     <Link href="/contact">Contact</Link>
                   </li>
 
-                  {/* PROMINENT PILL CTA BUTTON */}
+                  {/* PROMINENT GOLDEN CTA BUTTON */}
                   <li className="nav-cta-item">
-                    <Link href="/donate#senior-school" className="button button-gold nav-cta-btn">
+                    <Link href="/donate" className="button button-gold nav-cta-btn">
                       <i className="fa-solid fa-heart" style={{ marginRight: '6px' }} />
                       Donate Now
                     </Link>
@@ -308,7 +338,6 @@ export default function HeaderNav({
 
       {isPlainRoute && <div className="plain-route-header-spacer" aria-hidden="true" />}
 
-      {/* MOBILE COLLAPSIBLE DRAWER BACKDROP */}
       {mobileMenuOpen && (
         <div
           className="mobile-nav-backdrop"
@@ -348,17 +377,18 @@ export default function HeaderNav({
             </Link>
           </div>
 
+          {/* ACCORDION: 3 SCHOOL LEVELS */}
           <div className="drawer-accordion">
             <button
               type="button"
               className={`accordion-trigger ${openAccordion === 'divisions' ? 'active' : ''}`}
               onClick={() => toggleAccordion('divisions')}
             >
-              <span><i className="fa-solid fa-graduation-cap" style={{ color: 'var(--gold-accent)', marginRight: '10px' }} /> Schools</span>
+              <span><i className="fa-solid fa-graduation-cap" style={{ color: 'var(--gold-accent)', marginRight: '10px' }} /> Our 3 School Levels</span>
               <i className={`fa-solid fa-chevron-down acc-icon ${openAccordion === 'divisions' ? 'rotated' : ''}`} />
             </button>
             <div className={`accordion-panel ${openAccordion === 'divisions' ? 'expanded' : ''}`}>
-              {schools.map(s => (
+              {campusLevels.map(s => (
                 <Link
                   key={s.id}
                   href={`/s/${s.slug}`}
@@ -369,19 +399,27 @@ export default function HeaderNav({
                     {String(s.name || '')}
                   </div>
                   <small style={{ color: 'rgba(255,255,255,0.82)', fontSize: '11.5px', display: 'block' }}>
-                    {s.category} &bull; {String(s.level || '')}
+                    {String(s.level || '')}
                   </small>
-                  {s.location && (
-                    <small style={{ color: 'var(--gold-accent)', fontSize: '11px', display: 'block', marginTop: '2px' }}>
-                      <i className="fa-solid fa-location-dot" style={{ marginRight: '4px' }} />
-                      {s.location}
-                    </small>
-                  )}
                 </Link>
               ))}
+              <Link
+                href="/donate#senior-school"
+                onClick={() => setMobileMenuOpen(false)}
+                className="accordion-item"
+                style={{ borderLeftColor: 'var(--gold-accent)' }}
+              >
+                <div style={{ fontWeight: 700, color: 'var(--gold-accent)' }}>
+                  Future Senior School Campaign &rarr;
+                </div>
+                <small style={{ color: 'rgba(255,255,255,0.82)', fontSize: '11.5px', display: 'block' }}>
+                  Help us build Gitombo&apos;s first Senior School
+                </small>
+              </Link>
             </div>
           </div>
 
+          {/* ACCORDION: ABOUT PAAV-GITOMBO */}
           <div className="drawer-accordion">
             <button
               type="button"
@@ -393,146 +431,76 @@ export default function HeaderNav({
             </button>
             <div className={`accordion-panel ${openAccordion === 'about' ? 'expanded' : ''}`}>
               <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                About PAAV-Gitombo Community School
+                Who We Are (PAAV-Gitombo)
               </Link>
               <Link href="/history" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Our {years}-Year Faith Journey &amp; Heritage
+                Our {years}-Year Faith Journey (Est. 2014)
               </Link>
               <Link href="/leadership" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Leadership &amp; Governance
-              </Link>
-              <Link href="/about#vision" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Vision, Mission &amp; Values
-              </Link>
-              <Link href="/about#christian" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Christian Ethos &amp; Mentorship
+                Founder Wanjiru Mukunga &amp; Team
               </Link>
               <Link href="/student-life" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Student Life &amp; Pastoral Care
+                Sunday School, Pillars &amp; Daily Meals
               </Link>
               <Link href="/facilities" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Campus Grounds &amp; Facilities
+                Science, ICT Lab &amp; Library
               </Link>
               <Link href="/alumni" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Alumni Success Stories
-              </Link>
-              <Link href="/#parent-reviews" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Parent Reviews &amp; Testimonials
+                Sponsored Scholars &amp; Alumni
               </Link>
             </div>
           </div>
 
+          {/* ACCORDION: ACADEMICS & CLUBS */}
           <div className="drawer-accordion">
             <button
               type="button"
               className={`accordion-trigger ${openAccordion === 'academics' ? 'active' : ''}`}
               onClick={() => toggleAccordion('academics')}
             >
-              <span><i className="fa-solid fa-book-open-reader" style={{ color: 'var(--gold-accent)', marginRight: '10px' }} /> Academics</span>
+              <span><i className="fa-solid fa-book-open-reader" style={{ color: 'var(--gold-accent)', marginRight: '10px' }} /> CBC Academics &amp; Clubs</span>
               <i className={`fa-solid fa-chevron-down acc-icon ${openAccordion === 'academics' ? 'rotated' : ''}`} />
             </button>
             <div className={`accordion-panel ${openAccordion === 'academics' ? 'expanded' : ''}`}>
               <Link href="/academics" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Curriculum &amp; Academic Eminence
-              </Link>
-              <Link href="/s/paav-junior" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Junior Secondary (JSS) &amp; STEM
-              </Link>
-              <Link href="/s/paav-senior" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Senior School &amp; KSSEA / KCSE
-              </Link>
-              <Link href="/facilities#laboratories" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Science &amp; Computer Laboratories
-              </Link>
-              <Link href="/academics#honors" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                National Examination Distinctions
-              </Link>
-            </div>
-          </div>
-
-          <div className="drawer-accordion">
-            <button
-              type="button"
-              className={`accordion-trigger ${openAccordion === 'life' ? 'active' : ''}`}
-              onClick={() => toggleAccordion('life')}
-            >
-              <span><i className="fa-solid fa-futbol" style={{ color: 'var(--gold-accent)', marginRight: '10px' }} /> School Life</span>
-              <i className={`fa-solid fa-chevron-down acc-icon ${openAccordion === 'life' ? 'rotated' : ''}`} />
-            </button>
-            <div className={`accordion-panel ${openAccordion === 'life' ? 'expanded' : ''}`}>
-              <Link href="/student-life" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Student Life &amp; Pastoral Care
-              </Link>
-              <Link href="/facilities" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Campus Grounds &amp; Facilities
+                CBC Curriculum &amp; Career Pathways
               </Link>
               <Link href="/co-curricular" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Sports, Arts &amp; Co-Curricular
+                4K Agriculture, Debate, Music &amp; ICT
               </Link>
               <Link href="/pictorial" onClick={() => setMobileMenuOpen(false)} className="accordion-item" style={{ fontWeight: 700, color: 'var(--gold-accent)' }}>
-                School Pictorial &amp; Gallery
-              </Link>
-              <Link href="/facilities#transport" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Monitored Transport Fleet
+                Our Story in Pictures (Gallery)
               </Link>
               <Link href="/quick-links/term-dates" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Term Dates &amp; VISOs
+                PAAV Events &amp; Calendar
               </Link>
             </div>
           </div>
 
+          {/* ACCORDION: ADMISSIONS & PORTALS */}
           <div className="drawer-accordion">
             <button
               type="button"
               className={`accordion-trigger ${openAccordion === 'admissions' ? 'active' : ''}`}
               onClick={() => toggleAccordion('admissions')}
             >
-              <span><i className="fa-solid fa-file-signature" style={{ color: 'var(--gold-accent)', marginRight: '10px' }} /> Admissions &amp; Tours</span>
+              <span><i className="fa-solid fa-file-signature" style={{ color: 'var(--gold-accent)', marginRight: '10px' }} /> Admissions &amp; Portals</span>
               <i className={`fa-solid fa-chevron-down acc-icon ${openAccordion === 'admissions' ? 'rotated' : ''}`} />
             </button>
             <div className={`accordion-panel ${openAccordion === 'admissions' ? 'expanded' : ''}`}>
               <Link href="/admissions" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Admissions Hub &amp; How to Apply
+                Day School Enrolment (ECDE – Grade 9)
               </Link>
-              <Link href="/admissions#requirements" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Entry Requirements by Stage
+              <Link href="/contact#visit" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
+                Visit Gitombo &apos;B&apos; Campus
               </Link>
-              <Link href={settings.fees_url || '/donate'} onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                <i className="fa-solid fa-hand-holding-heart" style={{ marginRight: '6px', color: 'var(--gold-accent)' }} />
-                Donate, Fees &amp; Sponsorships
-              </Link>
-              <Link href="/admissions#visit" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Book a Walking Campus Tour
-              </Link>
-              <Link href="/admissions#prospectus" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Download Information Prospectus
-              </Link>
-              <Link href="/admissions#faqs" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Frequently Asked Questions
-              </Link>
-            </div>
-          </div>
-
-          <div className="drawer-accordion">
-            <button
-              type="button"
-              className={`accordion-trigger ${openAccordion === 'quick' ? 'active' : ''}`}
-              onClick={() => toggleAccordion('quick')}
-            >
-              <span><i className="fa-solid fa-bolt" style={{ color: 'var(--gold-accent)', marginRight: '10px' }} /> Quick Links &amp; Portals</span>
-              <i className={`fa-solid fa-chevron-down acc-icon ${openAccordion === 'quick' ? 'rotated' : ''}`} />
-            </button>
-            <div className={`accordion-panel ${openAccordion === 'quick' ? 'expanded' : ''}`}>
               {quickLinks.map(l => (
                 <Link key={l.id} href={l.url} onClick={() => setMobileMenuOpen(false)} className="accordion-item">
                   {l.title}
                 </Link>
               ))}
               <Link href="/careers" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Working at PAAV-Gitombo
-              </Link>
-              <Link href="/careers#tenders" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Tenders and Bids
+                Explore Job Opportunities
               </Link>
               <Link href={adminPath} onClick={() => setMobileMenuOpen(false)} className="accordion-item" style={{ color: 'var(--gold-accent)', fontWeight: 700 }}>
                 Staff &amp; Admin Portal
@@ -548,7 +516,7 @@ export default function HeaderNav({
 
           <div className="drawer-section">
             <Link href="/contact" className="drawer-direct-link" onClick={() => setMobileMenuOpen(false)}>
-              <i className="fa-solid fa-envelope" /> Contact Admissions Desk
+              <i className="fa-solid fa-envelope" /> Contact Us (+254 758 922 915)
             </Link>
           </div>
 
@@ -571,41 +539,6 @@ export default function HeaderNav({
             >
               <i className="fa-brands fa-whatsapp" /> Chat on WhatsApp
             </a>
-
-            <Link
-              href="/contact#admin-sms"
-              onClick={() => setMobileMenuOpen(false)}
-              style={{ display: 'block', textAlign: 'center', color: 'var(--gold-accent)', fontSize: '12.5px', marginTop: '10px', textDecoration: 'none', fontWeight: 700 }}
-            >
-              <i className="fa-solid fa-comment-sms" style={{ marginRight: '6px' }} />
-              Send Direct SMS to Administrator
-            </Link>
-          </div>
-
-          <div style={{ padding: '18px 20px 30px', borderTop: '1px solid rgba(255,255,255,0.1)', background: '#0E121A', marginTop: '16px', borderRadius: '10px' }}>
-            <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1.5px', color: 'rgba(255,255,255,0.85)', fontWeight: 800, display: 'block', marginBottom: '12px' }}>
-              Follow PAAV-Gitombo Community School
-            </span>
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
-              <a href={settings.social_facebook || 'https://www.facebook.com/PAAVGitombo'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="Facebook">
-                <i className="fa-brands fa-facebook-f" />
-              </a>
-              <a href={settings.social_instagram || 'https://www.instagram.com/paavgitombo/'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="Instagram">
-                <i className="fa-brands fa-instagram" />
-              </a>
-              <a href={settings.social_youtube || 'https://www.youtube.com/watch?v=EuZuPsMAtvE'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="YouTube">
-                <i className="fa-brands fa-youtube" />
-              </a>
-              <a href={settings.social_twitter || 'https://www.hopegitombo.org/'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="Twitter / X">
-                <i className="fa-brands fa-x-twitter" />
-              </a>
-              <a href={settings.social_tiktok || 'https://www.facebook.com/PAAVGitombo'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="TikTok">
-                <i className="fa-brands fa-tiktok" />
-              </a>
-              <a href={settings.social_linkedin || 'https://www.coloradogives.org/donate/Paav-gitombo'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '15px', textDecoration: 'none' }} title="LinkedIn">
-                <i className="fa-brands fa-linkedin-in" />
-              </a>
-            </div>
           </div>
         </div>
       </aside>

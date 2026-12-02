@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { PICTORIAL_CATEGORIES, PICTORIAL_CATEGORY_META } from '@/lib/pictorial';
 
@@ -13,6 +14,33 @@ const SOURCE_LABELS = {
   school: 'School',
   video: 'Video Highlight'
 };
+
+const COMMENT_ROLES = [
+  'Visitor',
+  'Parent / Guardian',
+  'Partner / Donor',
+  'Alumni',
+  'Community Member',
+  'Student',
+  'Staff / Teacher'
+];
+
+const LIKED_STORAGE_KEY = 'paav_pictorial_likes_v1';
+
+function getPhotoKey(p) {
+  if (!p) return '';
+  if (p.photo_key) return String(p.photo_key).trim();
+  if (p.id != null && p.id !== '') return String(p.id).trim();
+  return String(p.image || '').trim();
+}
+
+function formatCommentDate(raw) {
+  if (!raw) return 'Just now';
+  const normalized = String(raw).includes('T') ? String(raw) : String(raw).replace(' ', 'T');
+  const d = new Date(normalized);
+  if (Number.isNaN(d.getTime())) return String(raw).slice(0, 10);
+  return d.toLocaleDateString('en-KE', { year: 'numeric', month: 'short', day: 'numeric' });
+}
 
 export default function PictorialGallery({
   photos = [],
@@ -31,10 +59,40 @@ export default function PictorialGallery({
     [photos]
   );
 
+  const [mounted, setMounted] = useState(false);
   const [activeCategory, setActiveCategory] = useState(initialCategory || 'All');
   const [activeSchool, setActiveSchool] = useState(String(initialSchool || '0'));
   const [searchQuery, setSearchQuery] = useState('');
   const [lightboxIndex, setLightboxIndex] = useState(-1);
+
+  // Persistent Like & Comment state synced with backend
+  const [likesByKey, setLikesByKey] = useState({});
+  const [likedMap, setLikedMap] = useState({});
+  const [likeBusyKey, setLikeBusyKey] = useState('');
+  const [commentsByKey, setCommentsByKey] = useState({});
+
+  // Lightbox comment composer state
+  const [commentName, setCommentName] = useState('');
+  const [commentRole, setCommentRole] = useState('Visitor');
+  const [commentBody, setCommentBody] = useState('');
+  const [commentHoney, setCommentHoney] = useState('');
+  const [commentSubmitting, setCommentSubmitting] = useState(false);
+  const [commentFeedback, setCommentFeedback] = useState(null);
+  const [shouldFocusComment, setShouldFocusComment] = useState(false);
+  const commentInputRef = useRef(null);
+
+  useEffect(() => {
+    setMounted(true);
+    try {
+      const saved = window.localStorage.getItem(LIKED_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') {
+          setLikedMap(parsed);
+        }
+      }
+    } catch {}
+  }, []);
 
   useEffect(() => {
     if (initialCategory) setActiveCategory(initialCategory);
@@ -43,6 +101,32 @@ export default function PictorialGallery({
   useEffect(() => {
     if (initialSchool != null) setActiveSchool(String(initialSchool));
   }, [initialSchool]);
+
+  // Initialize / refresh counts & comments from server props
+  useEffect(() => {
+    setLikesByKey(prev => {
+      const next = { ...prev };
+      for (const p of validPhotos) {
+        const k = getPhotoKey(p);
+        if (k && typeof p.likes_count === 'number' && next[k] == null) {
+          next[k] = Math.max(0, p.likes_count);
+        } else if (k && typeof p.likes_count === 'number') {
+          next[k] = Math.max(0, p.likes_count);
+        }
+      }
+      return next;
+    });
+    setCommentsByKey(prev => {
+      const next = { ...prev };
+      for (const p of validPhotos) {
+        const k = getPhotoKey(p);
+        if (k && Array.isArray(p.comments)) {
+          next[k] = p.comments;
+        }
+      }
+      return next;
+    });
+  }, [validPhotos]);
 
   // Compute category counts after campus & search filtering so counts stay accurate
   const baseFilteredPhotos = useMemo(() => {
@@ -87,7 +171,7 @@ export default function PictorialGallery({
         count: baseFilteredPhotos.length,
         icon: 'fa-solid fa-layer-group',
         badgeBg: 'var(--primary-navy)',
-        description: 'All moments across laboratories, sports pitches, classrooms, boarding, and campus events'
+        description: 'All moments across laboratories, sports pitches, classrooms, meals, and campus events'
       },
       ...tabs
     ];
@@ -107,24 +191,186 @@ export default function PictorialGallery({
     return filteredPhotos;
   }, [filteredPhotos, compact, maxCompactItems]);
 
-  // Lightbox keyboard navigation
+  const currentLightboxPhoto = lightboxIndex >= 0 && lightboxIndex < displayedPhotos.length ? displayedPhotos[lightboxIndex] : null;
+  const currentLightboxKey = getPhotoKey(currentLightboxPhoto);
+
+  // Lightbox keyboard navigation & body scroll lock
   useEffect(() => {
     if (lightboxIndex < 0) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = e => {
       if (e.key === 'Escape') {
         setLightboxIndex(-1);
-      } else if (e.key === 'ArrowRight') {
+        return;
+      }
+      const tag = String(e.target?.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (e.key === 'ArrowRight') {
         setLightboxIndex(prev => (displayedPhotos.length ? (prev + 1) % displayedPhotos.length : -1));
+        setCommentFeedback(null);
       } else if (e.key === 'ArrowLeft') {
         setLightboxIndex(prev => (displayedPhotos.length ? (prev - 1 + displayedPhotos.length) % displayedPhotos.length : -1));
+        setCommentFeedback(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [lightboxIndex, displayedPhotos.length]);
 
+  // Auto-focus comment field when user clicks "Comment" on a photo card
+  useEffect(() => {
+    if (currentLightboxPhoto && shouldFocusComment) {
+      const t = setTimeout(() => {
+        if (commentInputRef.current) {
+          commentInputRef.current.focus();
+          commentInputRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        setShouldFocusComment(false);
+      }, 80);
+      return () => clearTimeout(t);
+    }
+  }, [currentLightboxPhoto, shouldFocusComment]);
+
+  // Refresh engagement details when opening a photo in lightbox
+  useEffect(() => {
+    if (!currentLightboxKey) return;
+    let cancelled = false;
+    fetch(`/api/pictorial/engage?photoKey=${encodeURIComponent(currentLightboxKey)}`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (cancelled || !data?.ok) return;
+        setLikesByKey(prev => ({ ...prev, [currentLightboxKey]: Math.max(0, Number(data.likes_count || 0)) }));
+        if (Array.isArray(data.comments)) {
+          setCommentsByKey(prev => ({ ...prev, [currentLightboxKey]: data.comments }));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [currentLightboxKey]);
+
+  const handleToggleLike = async (photo, e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    const key = getPhotoKey(photo);
+    if (!key || likeBusyKey === key) return;
+
+    const currentlyLiked = Boolean(likedMap[key]);
+    const delta = currentlyLiked ? -1 : 1;
+    const baseCount = likesByKey[key] ?? Number(photo.likes_count || 0);
+    const optimisticCount = Math.max(0, baseCount + delta);
+
+    const nextLikedMap = { ...likedMap, [key]: !currentlyLiked };
+    if (!nextLikedMap[key]) delete nextLikedMap[key];
+
+    setLikeBusyKey(key);
+    setLikedMap(nextLikedMap);
+    setLikesByKey(prev => ({ ...prev, [key]: optimisticCount }));
+    try {
+      window.localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify(nextLikedMap));
+    } catch {}
+
+    try {
+      const res = await fetch('/api/pictorial/engage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'like',
+          photoKey: key,
+          photoTitle: photo.title || photo.category || '',
+          delta
+        })
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.ok) {
+        setLikesByKey(prev => ({ ...prev, [key]: Math.max(0, Number(data.likes_count || 0)) }));
+      } else {
+        // Revert optimistic update on server failure
+        setLikedMap(likedMap);
+        setLikesByKey(prev => ({ ...prev, [key]: baseCount }));
+        try {
+          window.localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify(likedMap));
+        } catch {}
+      }
+    } catch {
+      setLikedMap(likedMap);
+      setLikesByKey(prev => ({ ...prev, [key]: baseCount }));
+    } finally {
+      setLikeBusyKey('');
+    }
+  };
+
+  const openLightbox = (idx, focusComment = false) => {
+    setCommentFeedback(null);
+    setShouldFocusComment(Boolean(focusComment));
+    setLightboxIndex(idx);
+  };
+
+  const handlePostComment = async (e) => {
+    e.preventDefault();
+    if (!currentLightboxPhoto || !currentLightboxKey || commentSubmitting) return;
+
+    const cleanName = commentName.trim();
+    const cleanText = commentBody.trim();
+    if (cleanName.length < 2) {
+      setCommentFeedback({ ok: false, message: 'Please enter your name (at least 2 characters).' });
+      return;
+    }
+    if (cleanText.length < 2) {
+      setCommentFeedback({ ok: false, message: 'Please write a short comment before posting.' });
+      return;
+    }
+
+    setCommentSubmitting(true);
+    setCommentFeedback(null);
+
+    try {
+      const res = await fetch('/api/pictorial/engage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'comment',
+          photoKey: currentLightboxKey,
+          photoTitle: currentLightboxPhoto.title || currentLightboxPhoto.category || 'Campus Moment',
+          authorName: cleanName,
+          authorRole: commentRole,
+          comment: cleanText,
+          website: commentHoney
+        })
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) {
+        setCommentFeedback({
+          ok: false,
+          message: data?.error || 'Could not post comment right now. Please try again.'
+        });
+      } else {
+        if (Array.isArray(data.comments)) {
+          setCommentsByKey(prev => ({ ...prev, [currentLightboxKey]: data.comments }));
+        }
+        setCommentBody('');
+        setCommentFeedback({ ok: true, message: 'Thank you! Your comment has been posted.' });
+      }
+    } catch {
+      setCommentFeedback({ ok: false, message: 'Network error while posting comment. Please try again.' });
+    } finally {
+      setCommentSubmitting(false);
+    }
+  };
+
   const activeMeta = PICTORIAL_CATEGORY_META[activeCategory];
-  const currentLightboxPhoto = lightboxIndex >= 0 && lightboxIndex < displayedPhotos.length ? displayedPhotos[lightboxIndex] : null;
+  const currentComments = currentLightboxKey ? (commentsByKey[currentLightboxKey] ?? currentLightboxPhoto?.comments ?? []) : [];
+  const currentLikesCount = currentLightboxKey ? (likesByKey[currentLightboxKey] ?? Number(currentLightboxPhoto?.likes_count || 0)) : 0;
+  const currentIsLiked = currentLightboxKey ? Boolean(likedMap[currentLightboxKey]) : false;
 
   return (
     <div>
@@ -164,7 +410,7 @@ export default function PictorialGallery({
                   setSearchQuery(e.target.value);
                   setLightboxIndex(-1);
                 }}
-                placeholder="Search pictorial (e.g. Science lab, football, boarding, choir, robotics)..."
+                placeholder="Search pictorial (e.g. Science lab, football, choir, 4K farm, computer)..."
                 aria-label="Search school pictorial photos"
                 style={{
                   width: '100%',
@@ -342,7 +588,7 @@ export default function PictorialGallery({
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))',
             gap: '22px'
           }}
         >
@@ -354,31 +600,41 @@ export default function PictorialGallery({
             const cleanSchool = p.school_name ? String(p.school_name) : '';
             const sourceLabel = p.source_section && SOURCE_LABELS[p.source_section] ? SOURCE_LABELS[p.source_section] : '';
 
+            const key = getPhotoKey(p);
+            const likeCount = likesByKey[key] ?? Number(p.likes_count || 0);
+            const isLiked = Boolean(likedMap[key]);
+            const commentCount = (commentsByKey[key]?.length ?? Number(p.comments_count || 0));
+            const donateHref = `/donate?source=pictorial&topic=${encodeURIComponent(p.title || cat)}`;
+
             return (
               <article
-                key={`${p.id}-${p.image}`}
-                onClick={() => setLightboxIndex(idx)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={e => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setLightboxIndex(idx);
-                  }
-                }}
+                key={`${key || idx}-${p.image}`}
+                className="pictorial-photo-card"
                 style={{
                   background: '#ffffff',
-                  borderRadius: '10px',
+                  borderRadius: '12px',
                   overflow: 'hidden',
                   border: '1px solid #dde2ec',
                   boxShadow: '0 6px 20px rgba(0,0,0,0.05)',
                   display: 'flex',
                   flexDirection: 'column',
-                  cursor: 'pointer',
                   transition: 'transform 0.2s ease, box-shadow 0.2s ease'
                 }}
               >
-                <div style={{ position: 'relative', height: '235px', overflow: 'hidden', background: '#0f1d3a' }}>
+                {/* IMAGE TRIGGER */}
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => openLightbox(idx, false)}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openLightbox(idx, false);
+                    }
+                  }}
+                  aria-label={`View ${p.title || cat} photo`}
+                  style={{ position: 'relative', height: '235px', overflow: 'hidden', background: '#0f1d3a', cursor: 'pointer' }}
+                >
                   <img
                     src={p.image}
                     alt={p.title || p.caption || cat || 'PAAV-Gitombo Pictorial'}
@@ -478,8 +734,12 @@ export default function PictorialGallery({
                   )}
                 </div>
 
+                {/* TITLE & CAPTION */}
                 {(p.title || p.caption) && (
-                  <div style={{ padding: '15px 18px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+                  <div
+                    onClick={() => openLightbox(idx, false)}
+                    style={{ padding: '15px 18px 12px', flex: 1, display: 'flex', flexDirection: 'column', cursor: 'pointer' }}
+                  >
                     {p.title && (
                       <h4 style={{ margin: '0 0 6px', fontSize: '15.5px', color: 'var(--primary-navy)', lineHeight: 1.35 }}>
                         {p.title}
@@ -492,6 +752,44 @@ export default function PictorialGallery({
                     )}
                   </div>
                 )}
+
+                {/* LIKE, COMMENT & DONATE ACTION BAR ON EVERY PICTURE */}
+                <div
+                  className="pictorial-card-actions"
+                  onClick={e => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    onClick={e => handleToggleLike(p, e)}
+                    aria-pressed={isLiked}
+                    aria-label={isLiked ? `Unlike ${p.title || 'photo'} (${likeCount} likes)` : `Like ${p.title || 'photo'} (${likeCount} likes)`}
+                    className={`pictorial-action-btn ${isLiked ? 'is-liked' : ''}`}
+                  >
+                    <i className={isLiked ? 'fa-solid fa-heart' : 'fa-regular fa-heart'} />
+                    <span>{isLiked ? 'Liked' : 'Like'}</span>
+                    <span className="pictorial-count-pill">{likeCount}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => openLightbox(idx, true)}
+                    aria-label={`Comment on ${p.title || 'photo'} (${commentCount} comments)`}
+                    className="pictorial-action-btn"
+                  >
+                    <i className="fa-regular fa-comment-dots" />
+                    <span>Comment</span>
+                    <span className="pictorial-count-pill">{commentCount}</span>
+                  </button>
+
+                  <Link
+                    href={donateHref}
+                    className="pictorial-donate-btn"
+                    title="Donate to support our learners & mission"
+                  >
+                    <i className="fa-solid fa-hand-holding-heart" />
+                    <span>Donate</span>
+                  </Link>
+                </div>
               </article>
             );
           })}
@@ -500,7 +798,7 @@ export default function PictorialGallery({
 
       {/* COMPACT FOOTER CTA */}
       {compact && validPhotos.length > 0 && (
-        <div style={{ marginTop: '28px', textAlign: 'center' }}>
+        <div style={{ marginTop: '28px', textAlign: 'center', display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <Link
             href={
               activeCategory && activeCategory !== 'All'
@@ -515,54 +813,33 @@ export default function PictorialGallery({
               {fullPictorialLabel} ({validPhotos.length} {validPhotos.length === 1 ? 'Photo' : 'Photos'}) &rarr;
             </span>
           </Link>
+
+          <Link
+            href="/donate?source=pictorial"
+            className="button button-primary"
+            style={{ padding: '12px 24px', fontSize: '14px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+          >
+            <i className="fa-solid fa-hand-holding-heart" />
+            <span>Donate &amp; Support Learners</span>
+          </Link>
         </div>
       )}
 
-      {/* INTERACTIVE LIGHTBOX MODAL */}
-      {currentLightboxPhoto && (
+      {/* INTERACTIVE LIGHTBOX MODAL WITH LIKE, DONATE & COMMENTS (PORTALED TO BODY) */}
+      {mounted && currentLightboxPhoto && createPortal(
         <div
           role="dialog"
           aria-modal="true"
           aria-label={currentLightboxPhoto.title || 'Photo preview'}
           onClick={() => setLightboxIndex(-1)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 9999,
-            background: 'rgba(8, 15, 30, 0.92)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '20px'
-          }}
+          className="pictorial-lightbox-backdrop"
         >
           <div
             onClick={e => e.stopPropagation()}
-            style={{
-              maxWidth: '1040px',
-              width: '100%',
-              background: '#0f172a',
-              borderRadius: '12px',
-              overflow: 'hidden',
-              border: '1px solid rgba(255,255,255,0.14)',
-              boxShadow: '0 24px 60px rgba(0,0,0,0.65)',
-              position: 'relative'
-            }}
+            className="pictorial-lightbox-box"
           >
             {/* TOP BAR */}
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                padding: '12px 16px',
-                background: 'rgba(15, 23, 42, 0.96)',
-                borderBottom: '1px solid rgba(255,255,255,0.1)',
-                color: '#ffffff',
-                gap: '10px',
-                flexWrap: 'wrap'
-              }}
-            >
+            <div className="pictorial-lightbox-head">
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <span
                   style={{
@@ -586,112 +863,193 @@ export default function PictorialGallery({
                 type="button"
                 onClick={() => setLightboxIndex(-1)}
                 aria-label="Close photo viewer"
-                style={{
-                  background: 'rgba(255,255,255,0.12)',
-                  color: '#ffffff',
-                  border: 0,
-                  borderRadius: '6px',
-                  padding: '6px 12px',
-                  fontSize: '13px',
-                  fontWeight: 700,
-                  cursor: 'pointer'
-                }}
+                className="pictorial-lightbox-close"
               >
                 <i className="fa-solid fa-xmark" style={{ marginRight: '5px' }} />
                 Close
               </button>
             </div>
 
-            {/* IMAGE VIEWPORT */}
-            <div
-              style={{
-                position: 'relative',
-                background: '#020617',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                minHeight: '320px',
-                maxHeight: '72vh'
-              }}
-            >
-              <img
-                src={currentLightboxPhoto.image}
-                alt={currentLightboxPhoto.title || currentLightboxPhoto.caption || 'PAAV-Gitombo Pictorial'}
-                style={{
-                  maxWidth: '100%',
-                  maxHeight: '72vh',
-                  objectFit: 'contain',
-                  display: 'block'
-                }}
-              />
+            {/* SPLIT BODY: PHOTO + ENGAGEMENT / COMMENTS */}
+            <div className="pictorial-lightbox-body">
+              {/* IMAGE VIEWPORT */}
+              <div className="pictorial-lightbox-media">
+                <img
+                  src={currentLightboxPhoto.image}
+                  alt={currentLightboxPhoto.title || currentLightboxPhoto.caption || 'PAAV-Gitombo Pictorial'}
+                  className="pictorial-lightbox-img"
+                />
 
-              {displayedPhotos.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    aria-label="Previous photo"
-                    onClick={() =>
-                      setLightboxIndex(prev => (prev - 1 + displayedPhotos.length) % displayedPhotos.length)
-                    }
-                    style={{
-                      position: 'absolute',
-                      left: '12px',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      width: '42px',
-                      height: '42px',
-                      borderRadius: '50%',
-                      border: '1px solid rgba(255,255,255,0.25)',
-                      background: 'rgba(15, 23, 42, 0.78)',
-                      color: '#ffffff',
-                      cursor: 'pointer',
-                      fontSize: '15px'
-                    }}
-                  >
-                    <i className="fa-solid fa-chevron-left" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next photo"
-                    onClick={() => setLightboxIndex(prev => (prev + 1) % displayedPhotos.length)}
-                    style={{
-                      position: 'absolute',
-                      right: '12px',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      width: '42px',
-                      height: '42px',
-                      borderRadius: '50%',
-                      border: '1px solid rgba(255,255,255,0.25)',
-                      background: 'rgba(15, 23, 42, 0.78)',
-                      color: '#ffffff',
-                      cursor: 'pointer',
-                      fontSize: '15px'
-                    }}
-                  >
-                    <i className="fa-solid fa-chevron-right" />
-                  </button>
-                </>
-              )}
-            </div>
-
-            {/* CAPTION FOOTER */}
-            {(currentLightboxPhoto.title || currentLightboxPhoto.caption || currentLightboxPhoto.school_name) && (
-              <div style={{ padding: '16px 20px', background: '#0f172a', color: '#f8fafc' }}>
-                {currentLightboxPhoto.title && (
-                  <h4 style={{ margin: '0 0 4px', fontSize: '17px', color: '#ffffff' }}>
-                    {currentLightboxPhoto.title}
-                  </h4>
-                )}
-                {currentLightboxPhoto.caption && (
-                  <p style={{ margin: 0, fontSize: '14px', color: '#cbd5e1', lineHeight: 1.55 }}>
-                    {currentLightboxPhoto.caption}
-                  </p>
+                {displayedPhotos.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Previous photo"
+                      onClick={() => {
+                        setLightboxIndex(prev => (prev - 1 + displayedPhotos.length) % displayedPhotos.length);
+                        setCommentFeedback(null);
+                      }}
+                      className="pictorial-nav-arrow pictorial-nav-prev"
+                    >
+                      <i className="fa-solid fa-chevron-left" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next photo"
+                      onClick={() => {
+                        setLightboxIndex(prev => (prev + 1) % displayedPhotos.length);
+                        setCommentFeedback(null);
+                      }}
+                      className="pictorial-nav-arrow pictorial-nav-next"
+                    >
+                      <i className="fa-solid fa-chevron-right" />
+                    </button>
+                  </>
                 )}
               </div>
-            )}
+
+              {/* SIDEBAR: DETAILS, LIKE, DONATE & COMMENTS */}
+              <aside className="pictorial-lightbox-sidebar">
+                <div className="pictorial-lightbox-details">
+                  {currentLightboxPhoto.school_name && (
+                    <span className="pictorial-school-chip">
+                      <i className="fa-solid fa-school" /> {currentLightboxPhoto.school_name}
+                    </span>
+                  )}
+                  {currentLightboxPhoto.title && (
+                    <h4 className="pictorial-lightbox-title">{currentLightboxPhoto.title}</h4>
+                  )}
+                  {currentLightboxPhoto.caption && (
+                    <p className="pictorial-lightbox-caption">{currentLightboxPhoto.caption}</p>
+                  )}
+
+                  {/* LIKE & DONATE ROW */}
+                  <div className="pictorial-lightbox-cta-row">
+                    <button
+                      type="button"
+                      onClick={e => handleToggleLike(currentLightboxPhoto, e)}
+                      aria-pressed={currentIsLiked}
+                      className={`pictorial-lightbox-like-btn ${currentIsLiked ? 'is-liked' : ''}`}
+                    >
+                      <i className={currentIsLiked ? 'fa-solid fa-heart' : 'fa-regular fa-heart'} />
+                      <span>{currentIsLiked ? 'Liked' : 'Like Photo'}</span>
+                      <span className="pictorial-count-pill">{currentLikesCount}</span>
+                    </button>
+
+                    <Link
+                      href={`/donate?source=pictorial&topic=${encodeURIComponent(currentLightboxPhoto.title || currentLightboxPhoto.category || 'Campus Ministry')}`}
+                      className="pictorial-lightbox-donate-btn"
+                    >
+                      <i className="fa-solid fa-hand-holding-heart" />
+                      <span>Donate &amp; Support</span>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* COMMENTS PANEL */}
+                <div className="pictorial-comments-section">
+                  <div className="pictorial-comments-heading">
+                    <span>
+                      <i className="fa-regular fa-comments" style={{ color: 'var(--gold-accent)', marginRight: '7px' }} />
+                      Comments ({currentComments.length})
+                    </span>
+                    <small>Share encouragement or feedback</small>
+                  </div>
+
+                  {/* COMMENT COMPOSER */}
+                  <form onSubmit={handlePostComment} className="pictorial-comment-form">
+                    <div className="pictorial-comment-form-row">
+                      <input
+                        ref={commentInputRef}
+                        type="text"
+                        value={commentName}
+                        onChange={e => setCommentName(e.target.value)}
+                        placeholder="Your name *"
+                        maxLength={80}
+                        required
+                        aria-label="Your name"
+                        className="pictorial-comment-input"
+                      />
+                      <select
+                        value={commentRole}
+                        onChange={e => setCommentRole(e.target.value)}
+                        aria-label="Your role"
+                        className="pictorial-comment-select"
+                      >
+                        {COMMENT_ROLES.map(r => (
+                          <option key={r} value={r}>{r}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <textarea
+                      value={commentBody}
+                      onChange={e => setCommentBody(e.target.value)}
+                      placeholder="Write a comment or word of encouragement about this picture..."
+                      rows={2}
+                      maxLength={600}
+                      required
+                      aria-label="Write a comment"
+                      className="pictorial-comment-textarea"
+                    />
+                    <input
+                      type="text"
+                      name="website"
+                      value={commentHoney}
+                      onChange={e => setCommentHoney(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      style={{ display: 'none' }}
+                      aria-hidden="true"
+                    />
+
+                    {commentFeedback && (
+                      <div className={`pictorial-comment-alert ${commentFeedback.ok ? 'is-ok' : 'is-err'}`}>
+                        <i className={`fa-solid ${commentFeedback.ok ? 'fa-circle-check' : 'fa-triangle-exclamation'}`} />
+                        <span>{commentFeedback.message}</span>
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={commentSubmitting}
+                      className="pictorial-comment-submit"
+                    >
+                      <i className={`fa-solid ${commentSubmitting ? 'fa-spinner fa-spin' : 'fa-paper-plane'}`} />
+                      <span>{commentSubmitting ? 'Posting...' : 'Post Comment'}</span>
+                    </button>
+                  </form>
+
+                  {/* COMMENTS LIST */}
+                  <div className="pictorial-comments-list">
+                    {currentComments.length === 0 ? (
+                      <div className="pictorial-comments-empty">
+                        <i className="fa-regular fa-message" />
+                        <p>No comments yet. Be the first to share a note on this moment!</p>
+                      </div>
+                    ) : (
+                      currentComments.map(c => (
+                        <div key={c.id} className="pictorial-comment-item">
+                          <div className="pictorial-comment-meta">
+                            <div className="pictorial-comment-author">
+                              <span className="pictorial-comment-avatar" aria-hidden="true">
+                                {String(c.author_name || 'C').slice(0, 1).toUpperCase()}
+                              </span>
+                              <strong>{c.author_name}</strong>
+                              <span className="pictorial-comment-role">{c.author_role || 'Visitor'}</span>
+                            </div>
+                            <time className="pictorial-comment-date">{formatCommentDate(c.created_at)}</time>
+                          </div>
+                          <p className="pictorial-comment-text">{c.comment}</p>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </aside>
+            </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

@@ -235,7 +235,7 @@ export default async function CareersPage({ searchParams }) {
             Can&apos;t Find Your Role? Submit a Speculative Application
           </h4>
           <p style={{ fontSize: '14.5px', color: '#555', marginBottom: '20px' }}>
-            We are always eager to connect with gifted educators, sports coaches, pastoral houseparents, and operational experts. Send your details to our central human resources talent pool.
+            We are always eager to connect with gifted educators, sports coaches, kitchen and support staff, and operational experts. Send your details to our central human resources talent pool.
           </p>
 
           <form action="/api/public/submit?action=applyJob" method="POST" data-public-action="applyJob" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '15px' }}>

@@ -41,11 +41,12 @@ export default function DonateInteractiveHub({ partnerUrl, initialTarget = 15000
 
       {/* 1. CAPITAL CAMPAIGN PROGRESS TRACKER */}
       <div style={{
-        background: '#ffffff',
-        border: '1px solid #e2e8f0',
-        borderRadius: '12px',
+        background: 'linear-gradient(155deg, #FFFDF7 0%, #FDF2D6 100%)',
+        border: '1.5px solid rgba(217, 155, 38, 0.68)',
+        borderTop: '4px solid var(--gold-accent)',
+        borderRadius: '16px',
         padding: '30px',
-        boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
+        boxShadow: '0 14px 36px rgba(181, 118, 18, 0.14)',
         marginBottom: '40px'
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '15px', marginBottom: '18px' }}>
@@ -208,12 +209,13 @@ export default function DonateInteractiveHub({ partnerUrl, initialTarget = 15000
           
           {/* TAI SACCO CARD */}
           <div style={{
-            background: '#ffffff',
-            border: '2px solid #e2e8f0',
-            borderRadius: '10px',
+            background: 'linear-gradient(155deg, #FFFDF7 0%, #FDF2D6 100%)',
+            border: '1.5px solid rgba(217, 155, 38, 0.68)',
+            borderTop: '4px solid var(--gold-accent)',
+            borderRadius: '14px',
             padding: '24px',
             position: 'relative',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
+            boxShadow: '0 10px 26px rgba(181, 118, 18, 0.12)'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -274,12 +276,13 @@ export default function DonateInteractiveHub({ partnerUrl, initialTarget = 15000
 
           {/* EQUITY BANK CARD */}
           <div style={{
-            background: '#ffffff',
-            border: '2px solid #e2e8f0',
-            borderRadius: '10px',
+            background: 'linear-gradient(155deg, #FFFDF7 0%, #FDF2D6 100%)',
+            border: '1.5px solid rgba(217, 155, 38, 0.68)',
+            borderTop: '4px solid var(--gold-accent)',
+            borderRadius: '14px',
             padding: '24px',
             position: 'relative',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
+            boxShadow: '0 10px 26px rgba(181, 118, 18, 0.12)'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -404,9 +407,9 @@ export default function DonateInteractiveHub({ partnerUrl, initialTarget = 15000
             </label>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {[
-                { id: 'day', label: 'Day Scholar (Tuition & Meals)', sub: 'KES 12,000 / term' },
-                { id: 'boarding', label: 'Boarder (Tuition, Food & Bed)', sub: 'KES 35,000 / term' },
-                { id: 'full', label: 'Full Scholar (All Fees + Uniforms)', sub: 'KES 45,000 / term' }
+                { id: 'day', label: 'Primary / Junior Day Scholar (Meals & Books)', sub: 'KES 12,000 / term' },
+                { id: 'boarding', label: 'High School / College Sponsorship (100% Fees)', sub: 'KES 35,000 / term' },
+                { id: 'full', label: 'Full Scholar + Senior School Building Share', sub: 'KES 45,000 / term' }
               ].map(opt => (
                 <button
                   key={opt.id}
@@ -497,7 +500,7 @@ export default function DonateInteractiveHub({ partnerUrl, initialTarget = 15000
               <li><strong>{childCount * (duration === 'month' ? 45 : duration === 'term' ? 180 : 540)} hot nutritious meals</strong> prepared daily.</li>
               <li>Continuous access to <strong>CBC curriculum textbooks &amp; science apparatus</strong>.</li>
               {scholarTier !== 'day' && (
-                <li>Safe, hygienic boarding in <strong>Baraka or Imani House</strong> with evening prep tutoring.</li>
+                <li>100% secondary or college sponsorship for a <strong>Gitombo graduate</strong>.</li>
               )}
               {scholarTier === 'full' && (
                 <li>Complete school uniform tailored by <strong>grandmothers Rachel &amp; Miriam</strong>.</li>

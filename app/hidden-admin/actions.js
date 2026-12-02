@@ -226,7 +226,7 @@ export async function addSchool(fd) {
       fd.get('color') || '#8B1E2D',
       img,
       fd.get('learners') || '280 Students',
-      fd.get('boarders') || '220 Boarders',
+      fd.get('boarders') || 'Day School Only',
       fd.get('day_scholars') || '60 Day Scholars',
       fd.get('ratio') || '1:20',
       fd.get('phone') || '+254 758 922 915',
@@ -1460,6 +1460,16 @@ export async function delPhoto(fd) {
   }
   done();
   return { ok: true, message: 'Photo removed from gallery.' };
+}
+
+export async function delPhotoComment(fd) {
+  await A();
+  const id = Number(fd.get('id'));
+  if (id) {
+    await qWrite('DELETE FROM photo_comments WHERE id=?', [id]);
+  }
+  done();
+  return { ok: true, message: 'Pictorial comment removed.' };
 }
 
 export async function saveAdminSmsSettings(fd) {

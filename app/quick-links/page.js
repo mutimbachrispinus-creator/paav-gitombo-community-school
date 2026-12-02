@@ -20,7 +20,7 @@ export default async function QuickLinksPage() {
         <div className="gold-divider" style={{ marginLeft: 0 }} />
 
         <p className="lead" style={{ fontSize: '17px', color: '#444', lineHeight: 1.7, marginBottom: '25px' }}>
-          Direct access to term dates, boarding grounds, student policies, admissions guidelines, sports schedules, and institutional tenders.
+          Direct access to term dates, student policies, admissions guidelines, sports schedules, and institutional tenders.
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', margin: '30px 0' }}>

@@ -17,7 +17,7 @@ export const metadata = {
     default: 'PAAV-GITOMBO COMMUNITY SCHOOL | MORE THAN ACADEMICS',
     template: '%s | PAAV-GITOMBO COMMUNITY SCHOOL'
   },
-  description: 'PAAV-Gitombo Community School — More Than Academics. Leading Christian Day and Boarding Schools in Gitombo, Kiambu County.',
+  description: 'PAAV-Gitombo Community School — More Than Academics. Christ-centered CBC education across ECD, Primary, and Junior School in Gitombo, Kiambu County.',
   manifest: '/manifest.json',
   icons: {
     icon: [
@@ -32,7 +32,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'PAAV-GITOMBO COMMUNITY SCHOOL | MORE THAN ACADEMICS',
-    description: 'PAAV-Gitombo Community School — More Than Academics. Leading Christian Day and Boarding Schools in Gitombo, Kiambu County.',
+    description: 'PAAV-Gitombo Community School — More Than Academics. Christ-centered CBC education across ECD, Primary, and Junior School in Gitombo, Kiambu County.',
     url: 'https://paavgitomboschool.com',
     siteName: 'PAAV-Gitombo Community School',
     images: [
@@ -49,7 +49,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'PAAV-GITOMBO COMMUNITY SCHOOL | MORE THAN ACADEMICS',
-    description: 'Leading Christian Day and Boarding Schools in Gitombo, Kiambu County.',
+    description: 'Christ-centered CBC education across ECD, Primary, and Junior School in Gitombo, Kiambu County.',
     images: ['https://paavgitomboschool.com/logo.png']
   }
 };
@@ -127,11 +127,11 @@ export default async function RootLayout({ children }) {
               '@context': 'https://schema.org',
               '@type': 'EducationalOrganization',
               name: 'PAAV-Gitombo Community School',
-              alternateName: ['PAAV-Gitombo Academy', 'PAAV-Gitombo Senior School & Sponsorship', 'PAAV-Gitombo JSS'],
+              alternateName: ['PAAV Gitombo Community School', 'PAAV-Gitombo Community Primary and Junior School'],
               url: 'https://paavgitomboschool.com',
               logo: 'https://paavgitomboschool.com/logo.png',
               image: 'https://paavgitomboschool.com/images/campus/club-computer.png',
-              description: 'Leading Christian day and boarding schools in Gitombo, Kiambu County offering Early Learning, Primary, Junior Secondary (JSS), and Senior High School education.',
+              description: 'Christ-centered non-profit CBC community day school in Gitombo, Kiambu County offering ECD Education, Primary School, and Junior School education.',
               foundingDate: '2014',
               slogan: 'More Than Academics',
               address: {
@@ -204,7 +204,7 @@ export default async function RootLayout({ children }) {
                 </div>
               </Link>
               <p style={{ marginTop: '18px' }}>
-                A Christ-centred community school offering ECDE, Primary, Junior Secondary, and Senior School education. Founded in 2014 in Gitombo &apos;B&apos;, Komothai, Kiambu County — More Than Academics.
+                Founded in 2014 in Gitombo &apos;B&apos;, Kiambu County with just three children and one teacher in a small mabati classroom, PAAV-Gitombo Community School now serves over 220+ learners across ECD, Primary, and Junior School — More Than Academics.
               </p>
 
               {/* QUICK GIVING CALLOUT PILL */}
@@ -258,7 +258,7 @@ export default async function RootLayout({ children }) {
                 <li><Link href="/admissions"><strong>Admissions &amp; How to Apply</strong></Link></li>
                 <li><Link href="/donate"><strong>Donate &amp; Sponsor a Child</strong></Link></li>
                 <li><Link href="/facilities">Campus Facilities &amp; Virtual Tour</Link></li>
-                <li><Link href="/student-life">Student Life &amp; Boarding</Link></li>
+                <li><Link href="/student-life">Student Life &amp; Ministries</Link></li>
                 <li><Link href="/co-curricular">Sports, Arts &amp; 4K Clubs</Link></li>
                 <li><Link href="/alumni">Alumni &amp; Sponsored Cohort</Link></li>
                 <li><Link href="/history">{years} Years of History &amp; Heritage</Link></li>

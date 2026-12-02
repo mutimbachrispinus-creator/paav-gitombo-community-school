@@ -37,7 +37,7 @@ export default function PrivacyPolicyPage() {
             1. Personal Data We Collect
           </h3>
           <p style={{ fontSize: '15px', lineHeight: 1.75, color: '#555', marginBottom: '14px' }}>
-            To deliver outstanding educational, pastoral, and boarding care, the school collects information strictly necessary for legitimate institutional functions:
+            To deliver outstanding educational, pastoral, and nutrition care, the school collects information strictly necessary for legitimate institutional functions:
           </p>
           <ul style={{ lineHeight: 1.85, color: '#555', paddingLeft: '22px', fontSize: '14.5px' }}>
             <li><strong>Pupil Information:</strong> Full legal name, date of birth, birth certificate number, National Education Management Information System (NEMIS) / Unique Personal Identifier (UPI), passport photos, medical and dietary notes, academic evaluations, and attendance records.</li>

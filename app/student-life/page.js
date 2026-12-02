@@ -3,8 +3,8 @@ import Page from '@/components/Page';
 import { getYearsOfExistence, getLearnerTestimonials } from '@/lib/db';
 
 export const metadata = {
-  title: 'Student Life & Pastoral Care | PAAV-Gitombo Community School',
-  description: 'Experience student life at PAAV-Gitombo Community School: Christian values, family-style boarding from Grade 4, leadership opportunities, morning devotions, and holistic mentorship in Gitombo, Kiambu County.'
+  title: 'Student Life, Ministries & Daily Nutrition | PAAV-Gitombo Community School',
+  description: 'Experience student life at PAAV-Gitombo Community School: Christ-centered values, daily nutritious meals, Sunday School, Pillars parent ministry, and holistic mentorship in Gitombo, Kiambu County.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -14,16 +14,14 @@ export default async function StudentLifePage() {
   const learnerVoices = await getLearnerTestimonials().catch(() => []);
 
   const schedule = [
-    { time: '6:00 AM', title: 'Rise & Morning Devotion', desc: 'Awakening with quiet personal reflection, hygiene, room tidying, and house prayer.' },
-    { time: '7:00 AM', title: 'Hearty Highland Breakfast', desc: 'Freshly prepared hot tea, cocoa, milk, eggs, bread, and fruits in the central dining hall.' },
-    { time: '7:45 AM', title: 'School Assembly & Praise', desc: 'Christian hymns, national anthem, leadership announcements, and inspirational message.' },
-    { time: '8:15 AM – 1:00 PM', title: 'Morning Academic Blocks & STEM', desc: 'Intensive CBE competency sessions, science laboratory practicals, and collaborative projects.' },
-    { time: '1:00 PM – 2:00 PM', title: 'Nutritious Hot Lunch & Social Rest', desc: 'Wholesome balanced hot meal, relaxation on green lawns, and peer camaraderie.' },
-    { time: '2:00 PM – 3:30 PM', title: 'Afternoon Academic & Digital Sessions', desc: 'Languages, computer science, agriculture projects, and creative arts workshops.' },
-    { time: '3:45 PM – 5:00 PM', title: 'Sports, Clubs & Physical Co-Curricular', desc: 'Football, athletics, volleyball, scouting, drama, debate, robotics, and music rehearsal.' },
-    { time: '5:30 PM – 6:30 PM', title: 'Dinner & Evening Refreshment', desc: 'Nutritious dinner, evening fellowship, and transition back to boarding hostels.' },
-    { time: '7:00 PM – 9:00 PM', title: 'Supervised Academic Prep', desc: 'Quiet individual study, homework completion, and teacher-guided revision clinics.' },
-    { time: '9:30 PM', title: 'Night Prayers & Lights Out', desc: 'Dormitory fellowship, restful sleep, and security surveillance.' }
+    { time: '8:00 AM', title: 'Arrival, Morning Prayer & Devotion', desc: 'Day learners arrive from Gitombo Village for joyful praise, Scripture reflection, and school assembly.' },
+    { time: '8:30 AM – 10:30 AM', title: 'Morning Core CBC Learning', desc: 'Hands-on literacy, mathematics, and inquiry-based lessons across ECD, Primary, and Junior School.' },
+    { time: '10:30 AM – 11:00 AM', title: 'Mid-Morning Porridge & Play Break', desc: 'Nutritious hot porridge, clean borehole drinking water, and active outdoor play.' },
+    { time: '11:00 AM – 1:00 PM', title: 'Science, Pre-Technical & ICT Sessions', desc: 'Practical laboratory discovery, two-specialist computer training, and collaborative projects.' },
+    { time: '1:00 PM – 2:00 PM', title: 'Nutritious Hot School Lunch', desc: 'Wholesome balanced hot lunch served on campus so every child learns healthy and energized.' },
+    { time: '2:00 PM – 3:30 PM', title: 'Afternoon Creative Arts, Languages & CRE', desc: 'Kiswahili, Social Studies, Christian Religious Education, reading in the library, and art.' },
+    { time: '3:30 PM – 4:45 PM', title: 'Clubs: 4K Agriculture, Debate, Music & Sports', desc: 'Thursday debates, keyboard/recorder/guitar music, chess, football, netball, and 4K farming.' },
+    { time: 'Wednesdays 4–5 PM & Weekends', title: 'Staff Bible Study, Sunday School & Pillars', desc: 'Wednesday Staff Bible Study, Sunday School for 100+ children, and Youth/Parent Bible fellowships.' }
   ];
 
   return (
@@ -62,13 +60,13 @@ export default async function StudentLifePage() {
             </p>
           </div>
 
-          <div id="boarding" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: '4px solid var(--primary-red)', borderRadius: '10px', padding: '28px', boxShadow: '0 4px 18px rgba(0,0,0,0.04)' }}>
-            <div style={{ width: '48px', height: '48px', borderRadius: '10px', background: 'rgba(139,30,45,0.1)', color: 'var(--primary-red)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', marginBottom: '16px' }}>
-              <i className="fa-solid fa-house-chimney-window" />
+          <div id="meals" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: '4px solid var(--gold-accent)', borderRadius: '10px', padding: '28px', boxShadow: '0 4px 18px rgba(0,0,0,0.04)' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '10px', background: 'rgba(223,155,40,0.14)', color: 'var(--gold-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', marginBottom: '16px' }}>
+              <i className="fa-solid fa-bowl-food" />
             </div>
-            <h4 style={{ fontSize: '18px', color: 'var(--dark-grey)', marginBottom: '8px' }}>Pastoral Boarding Life</h4>
+            <h4 style={{ fontSize: '18px', color: 'var(--dark-grey)', marginBottom: '8px' }}>Daily Nutritious Meals &amp; Books</h4>
             <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.65, margin: 0 }}>
-              Available from Grade 4 upwards, our residential hostels provide loving parental care, structured revision prep, and warm community bonding.
+              As a supportive community day school, every child receives nutritious meals, clean borehole water, and textbooks on campus every day.
             </p>
           </div>
 
@@ -76,19 +74,19 @@ export default async function StudentLifePage() {
             <div style={{ width: '48px', height: '48px', borderRadius: '10px', background: 'rgba(139,30,45,0.1)', color: 'var(--primary-red)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', marginBottom: '16px' }}>
               <i className="fa-solid fa-users" />
             </div>
-            <h4 style={{ fontSize: '18px', color: 'var(--dark-grey)', marginBottom: '8px' }}>Student Leadership Council</h4>
+            <h4 style={{ fontSize: '18px', color: 'var(--dark-grey)', marginBottom: '8px' }}>Sunday School &amp; Pillars Ministry</h4>
             <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.65, margin: 0 }}>
-              Prefects, house captains, and student council delegates represent student perspectives, organizing inter-house events and mentoring younger peers.
+              Roughly 100 children attend Sunday School weekly, while the Pillars Program empowers parents and staff through business training and Bible study.
             </p>
           </div>
 
-          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: '4px solid var(--primary-red)', borderRadius: '10px', padding: '28px', boxShadow: '0 4px 18px rgba(0,0,0,0.04)' }}>
-            <div style={{ width: '48px', height: '48px', borderRadius: '10px', background: 'rgba(139,30,45,0.1)', color: 'var(--primary-red)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', marginBottom: '16px' }}>
-              <i className="fa-solid fa-heart-pulse" />
+          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: '4px solid var(--gold-accent)', borderRadius: '10px', padding: '28px', boxShadow: '0 4px 18px rgba(0,0,0,0.04)' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '10px', background: 'rgba(223,155,40,0.14)', color: 'var(--gold-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', marginBottom: '16px' }}>
+              <i className="fa-solid fa-hand-holding-heart" />
             </div>
-            <h4 style={{ fontSize: '18px', color: 'var(--dark-grey)', marginBottom: '8px' }}>Health, Wellness &amp; Sanitarium</h4>
+            <h4 style={{ fontSize: '18px', color: 'var(--dark-grey)', marginBottom: '8px' }}>100% Graduate Sponsorships</h4>
             <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.65, margin: 0 }}>
-              A fully equipped on-campus sanitarium staffed by licensed nurses provides prompt medical care, health monitoring, and emotional wellbeing counsel.
+              Over 25 academically gifted Gitombo learners have received 100% secondary &amp; college fee scholarships — with 6 graduating college in 2025–2026.
             </p>
           </div>
         </div>
@@ -213,7 +211,7 @@ export default async function StudentLifePage() {
             Give Your Child the Gift of a Nurturing School Home
           </h3>
           <p style={{ fontSize: '15px', color: '#64748b', maxWidth: '600px', margin: '0 auto 24px auto' }}>
-            Come experience the warmth of our boarding houses and the energy of our highland campus. Book a campus tour today.
+            Come experience the warmth of our day-school community and the energy of our Gitombo campus. Book a campus tour today.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
             <Link href="/admissions#visit" className="button button-gold">

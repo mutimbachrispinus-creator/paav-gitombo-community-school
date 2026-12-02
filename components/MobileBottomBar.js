@@ -108,7 +108,7 @@ export default function MobileBottomBar({
             <div className="drawer-item-title">
               <i className="fa-solid fa-building-columns" style={{ marginRight: '6px' }} /> Campus Grounds &amp; Facilities
             </div>
-            <small>Science labs, boarding hostels &amp; transport</small>
+            <small>Science lab, ICT room &amp; library</small>
           </Link>
 
           {/* STUDENT LIFE */}
@@ -121,7 +121,7 @@ export default function MobileBottomBar({
             <div className="drawer-item-title">
               <i className="fa-solid fa-heart" style={{ marginRight: '6px' }} /> Student Life &amp; Pastoral Care
             </div>
-            <small>Christian ethos, boarding from Grade 4 &amp; daily rhythm</small>
+            <small>Christian ethos, daily meals &amp; ministries</small>
           </Link>
 
           {/* CO-CURRICULAR */}
@@ -158,7 +158,7 @@ export default function MobileBottomBar({
               style={{ borderLeftColor: 'var(--primary-red)' }}
             >
               <div className="drawer-item-title">School Pictorial &amp; Gallery</div>
-              <small>Science Labs, Sports, Boarding &amp; Campus Life</small>
+              <small>Science Lab, Sports, Meals &amp; Campus Life</small>
             </Link>
           )}
 

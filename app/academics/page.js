@@ -148,7 +148,7 @@ export default async function AcademicsPage() {
                 <li><i className="fa-solid fa-check" /> Consistent EE (Exceeding Expectations) in KPSEA</li>
                 <li><i className="fa-solid fa-check" /> Hands-on STEM science experiments</li>
                 <li><i className="fa-solid fa-check" /> French, Music, Coding &amp; Robotics clubs</li>
-                <li><i className="fa-solid fa-check" /> Pastoral boarding option from Grade 4 upwards</li>
+                <li><i className="fa-solid fa-check" /> Daily nutritious meals &amp; textbooks for every pupil</li>
               </ul>
               <Link href="/s/paav-primary" className="button button-tertiary" style={{ width: '100%', padding: '10px', fontSize: '13px' }}>
                 Explore Primary School &rarr;
@@ -167,7 +167,7 @@ export default async function AcademicsPage() {
                 <li><i className="fa-solid fa-check" /> KJSEA ME1 Distinction performance</li>
                 <li><i className="fa-solid fa-check" /> Integrated Science &amp; Pre-Technical labs</li>
                 <li><i className="fa-solid fa-check" /> Talent identification &amp; pathway counselling</li>
-                <li><i className="fa-solid fa-check" /> Both Day and Full Boarding placements</li>
+                <li><i className="fa-solid fa-check" /> Community day school with career guidance</li>
               </ul>
               <Link href="/s/paav-junior" className="button button-tertiary" style={{ width: '100%', padding: '10px', fontSize: '13px' }}>
                 Explore Junior Secondary &rarr;
@@ -177,7 +177,7 @@ export default async function AcademicsPage() {
             {/* STAGE 4: SENIOR SCHOOL */}
             <div className="pathway-card">
               <span className="pathway-stage-badge">Stage IV &bull; University Preparation</span>
-              <h3>Senior High School</h3>
+              <h3>Future Senior School (Campaign)</h3>
               <div className="pathway-grades">Grades 10 – 12 / Form 1 – 4 (KSSEA &amp; KCSE)</div>
               <p>
                 Advanced academic streams preparing scholars for top global and local universities. High standards of self-discipline, academic rigor, and moral leadership.
@@ -186,10 +186,10 @@ export default async function AcademicsPage() {
                 <li><i className="fa-solid fa-check" /> Historic maiden B+ mean grade distinction</li>
                 <li><i className="fa-solid fa-check" /> STEM, Social Sciences &amp; Arts pathways</li>
                 <li><i className="fa-solid fa-check" /> Full university admissions mentorship</li>
-                <li><i className="fa-solid fa-check" /> Expansive highland boarding hostels</li>
+                <li><i className="fa-solid fa-check" /> 100% external secondary/college sponsorship</li>
               </ul>
-              <Link href="/s/paav-senior" className="button button-tertiary" style={{ width: '100%', padding: '10px', fontSize: '13px' }}>
-                Explore Senior School &rarr;
+              <Link href="/donate#senior-school" className="button button-tertiary" style={{ width: '100%', padding: '10px', fontSize: '13px' }}>
+                Support the Senior School Campaign &rarr;
               </Link>
             </div>
           </div>

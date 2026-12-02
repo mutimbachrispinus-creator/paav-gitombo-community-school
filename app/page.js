@@ -4,6 +4,8 @@ import VmvSlideshow from '@/components/VmvSlideshow';
 import VideoShowcase from '@/components/VideoShowcase';
 import PictorialGallery from '@/components/PictorialGallery';
 import AnimatedWordPlay from '@/components/AnimatedWordPlay';
+import AudienceRoleHub from '@/components/AudienceRoleHub';
+import InteractiveMinistryTabs from '@/components/InteractiveMinistryTabs';
 import { calculateInstitutionalPopulation } from '@/lib/population';
 import {
   q,
@@ -79,7 +81,7 @@ export default async function Home({ searchParams }) {
 
     hero = Array.isArray(heroRes) ? heroRes : [];
     news = Array.isArray(newsRes) ? newsRes : [];
-    sch = Array.isArray(schRes) ? schRes : [];
+    sch = (Array.isArray(schRes) ? schRes : []).filter(s => s && s.slug !== 'paav-senior');
     st = stRes || {};
     vids = Array.isArray(vidsRes) ? vidsRes : [];
     leadMessages = Array.isArray(leadMessagesRes) ? leadMessagesRes : [];
@@ -159,24 +161,24 @@ export default async function Home({ searchParams }) {
       <section className="quick-overview-bar" aria-label="Key Gateways">
         <div className="wrapper">
           <div className="overview-grid">
-            <Link href="/academics" className="overview-card">
+            <Link href="/#schools" className="overview-card">
               <div className="overview-icon-box">
                 <i className="fa-solid fa-graduation-cap" />
               </div>
               <div className="overview-meta">
-                <h4>Academic Pathways</h4>
-                <p>ECDE &bull; Primary &bull; JSS &bull; Senior Pathways</p>
+                <h4>3 CBC School Levels</h4>
+                <p>ECD Education &bull; Primary &bull; Junior School</p>
               </div>
               <span className="overview-arrow" aria-hidden="true"><i className="fa-solid fa-arrow-up-right-from-square" /></span>
             </Link>
 
-            <Link href="/student-life#boarding" className="overview-card">
+            <Link href="/student-life" className="overview-card">
               <div className="overview-icon-box">
-                <i className="fa-solid fa-house-chimney-window" />
+                <i className="fa-solid fa-bowl-food" />
               </div>
               <div className="overview-meta">
-                <h4>Pastoral &amp; Care</h4>
-                <p>Daily hot meals, mentorship &amp; boarding care</p>
+                <h4>Daily Meals &amp; Care</h4>
+                <p>Nutritious meals, textbooks &amp; Sunday School</p>
               </div>
               <span className="overview-arrow" aria-hidden="true"><i className="fa-solid fa-arrow-up-right-from-square" /></span>
             </Link>
@@ -186,25 +188,28 @@ export default async function Home({ searchParams }) {
                 <i className="fa-solid fa-hand-holding-heart" />
               </div>
               <div className="overview-meta">
-                <h4>Sponsor &amp; Give</h4>
-                <p>Senior School Fund &amp; Scholar Sponsorships</p>
+                <h4>Sponsor &amp; Build Senior</h4>
+                <p>Senior School Campaign &amp; Scholarships</p>
               </div>
               <span className="overview-arrow" aria-hidden="true"><i className="fa-solid fa-arrow-up-right-from-square" /></span>
             </Link>
 
-            <Link href="/admissions#visit" className="overview-card">
+            <Link href="/contact#visit" className="overview-card">
               <div className="overview-icon-box">
                 <i className="fa-regular fa-calendar-check" />
               </div>
               <div className="overview-meta">
-                <h4>Book Campus Visit</h4>
-                <p>Guided tour in Gitombo &apos;B&apos;, Kiambu County</p>
+                <h4>Visit Gitombo Campus</h4>
+                <p>Gitombo &apos;B&apos;, Komothai, Kiambu County</p>
               </div>
               <span className="overview-arrow" aria-hidden="true"><i className="fa-solid fa-arrow-up-right-from-square" /></span>
             </Link>
           </div>
         </div>
       </section>
+
+      {/* DALLAS ISD INSPIRED "I AM A..." PERSONA QUICK-ACTION HUB */}
+      <AudienceRoleHub />
 
       {/* COMMUNITY VOICES & PERSPECTIVES FAST-NAV RIBBON */}
       <section className="voices-nav-ribbon" aria-label="Community Perspectives Directory">
@@ -286,51 +291,51 @@ export default async function Home({ searchParams }) {
             ))}
           </div>
 
-          {/* INSTITUTIONAL POPULATION COHORT TALLY */}
+          {/* ABOUT GITOMBO VILLAGE & 3 AUTHENTIC SCHOOL LEVELS */}
           <div className="population-tally-container" style={{
             marginTop: '36px',
-            background: 'rgba(255, 255, 255, 0.045)',
+            background: 'linear-gradient(145deg, rgba(245, 148, 27, 0.14) 0%, rgba(14, 18, 26, 0.65) 100%)',
             backdropFilter: 'blur(12px)',
-            border: '1px solid rgba(223, 155, 40, 0.24)',
+            border: '1.5px solid rgba(245, 148, 27, 0.5)',
             borderRadius: '18px',
             padding: '28px 30px',
             color: '#ffffff'
           }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', marginBottom: '20px' }}>
-              <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
+              <div style={{ maxWidth: '720px' }}>
                 <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--gold-accent)', letterSpacing: '1.8px', textTransform: 'uppercase' }}>
-                  OUR VIBRANT LEARNER COMMUNITY
+                  ABOUT GITOMBO VILLAGE &bull; COMMUNITY DAY SCHOOL
                 </span>
-                <h3 style={{ margin: '4px 0', fontSize: 'clamp(19px, 2.1vw, 25px)', color: '#ffffff', fontFamily: 'var(--font-display)' }}>
-                  Total Enrolment: {popSummary.totalPopulation.toLocaleString()}+ Scholars Across 4 Specialized Divisions
+                <h3 style={{ margin: '4px 0 6px', fontSize: 'clamp(19px, 2.1vw, 25px)', color: '#ffffff', fontFamily: 'var(--font-display)' }}>
+                  Over 220+ Learners Across 3 CBC School Levels (ECD, Primary &amp; Junior School)
                 </h3>
-                <p style={{ margin: 0, fontSize: '14px', color: 'rgba(255,255,255,0.78)' }}>
-                  A flourishing community of <strong>{popSummary.totalBoarders.toLocaleString()} Boarding &amp; Sponsored Scholars</strong> and <strong>{popSummary.totalDayScholars.toLocaleString()} Day Scholars</strong> growing together in Christian character and academic excellence.
+                <p style={{ margin: 0, fontSize: '14px', color: 'rgba(255,255,255,0.85)', lineHeight: 1.65 }}>
+                  Located about 40 km from Nairobi and home to roughly 1,500 residents, Gitombo Village largely depends on subsistence farming and casual labor. PAAV-Gitombo operates as a supportive <strong>Community Day School</strong> — providing education, nutritious daily meals, textbooks, and mentorship across three CBC levels while impacting the entire community through Sunday School, Youth With a Difference, and the Pillars Ministry.
                 </p>
               </div>
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                <div style={{ background: 'rgba(128, 16, 32, 0.45)', border: '1px solid rgba(223, 155, 40, 0.3)', padding: '10px 18px', borderRadius: '12px', textAlign: 'center' }}>
-                  <span className="stat-num" style={{ display: 'block', fontSize: '21px', fontWeight: 800, color: '#F7C97E' }}>{popSummary.totalBoarders}</span>
-                  <small style={{ fontSize: '11px', color: '#f1f5f9' }}>Boarding / Sponsored</small>
+                <div style={{ background: 'rgba(245, 148, 27, 0.22)', border: '1px solid rgba(245, 148, 27, 0.55)', padding: '10px 18px', borderRadius: '12px', textAlign: 'center' }}>
+                  <span className="stat-num" style={{ display: 'block', fontSize: '21px', fontWeight: 800, color: '#FDE68A' }}>220+</span>
+                  <small style={{ fontSize: '11px', color: '#ffffff' }}>Day Learners</small>
                 </div>
-                <div style={{ background: 'rgba(255, 255, 255, 0.07)', border: '1px solid rgba(255, 255, 255, 0.16)', padding: '10px 18px', borderRadius: '12px', textAlign: 'center' }}>
-                  <span className="stat-num" style={{ display: 'block', fontSize: '21px', fontWeight: 800, color: '#ffffff' }}>{popSummary.totalDayScholars}</span>
-                  <small style={{ fontSize: '11px', color: '#f1f5f9' }}>Day Scholars</small>
+                <div style={{ background: 'rgba(245, 148, 27, 0.14)', border: '1px solid rgba(245, 148, 27, 0.4)', padding: '10px 18px', borderRadius: '12px', textAlign: 'center' }}>
+                  <span className="stat-num" style={{ display: 'block', fontSize: '21px', fontWeight: 800, color: '#ffffff' }}>3</span>
+                  <small style={{ fontSize: '11px', color: '#f1f5f9' }}>CBC School Levels</small>
                 </div>
-                <div style={{ background: 'rgba(223, 155, 40, 0.2)', border: '1px solid rgba(223, 155, 40, 0.45)', padding: '10px 18px', borderRadius: '12px', textAlign: 'center' }}>
-                  <span className="stat-num" style={{ display: 'block', fontSize: '21px', fontWeight: 800, color: 'var(--gold-accent)' }}>{popSummary.totalPopulation}+</span>
-                  <small style={{ fontSize: '11px', color: '#f1f5f9' }}>Total Enrolment</small>
+                <div style={{ background: 'rgba(128, 16, 32, 0.5)', border: '1px solid rgba(245, 148, 27, 0.45)', padding: '10px 18px', borderRadius: '12px', textAlign: 'center' }}>
+                  <span className="stat-num" style={{ display: 'block', fontSize: '21px', fontWeight: 800, color: '#FDE68A' }}>100%</span>
+                  <small style={{ fontSize: '11px', color: '#f1f5f9' }}>Daily Meals &amp; Books</small>
                 </div>
               </div>
             </div>
 
-            {/* BREAKDOWN GRID ACROSS THE 4 SCHOOLS */}
+            {/* BREAKDOWN GRID ACROSS THE 3 AUTHENTIC SCHOOL LEVELS */}
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
               gap: '14px',
               paddingTop: '18px',
-              borderTop: '1px solid rgba(255, 255, 255, 0.1)'
+              borderTop: '1px solid rgba(245, 148, 27, 0.28)'
             }}>
               {popSummary.schools.map((ps, idx) => (
                 <Link
@@ -338,11 +343,11 @@ export default async function Home({ searchParams }) {
                   href={`/s/${ps.slug}`}
                   style={{
                     display: 'block',
-                    background: 'rgba(10, 14, 22, 0.45)',
-                    borderRadius: '12px',
+                    background: 'linear-gradient(145deg, rgba(245, 148, 27, 0.16) 0%, rgba(10, 14, 22, 0.65) 100%)',
+                    borderRadius: '14px',
                     padding: '16px 18px',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                    borderLeft: `4px solid ${ps.color || 'var(--gold-accent)'}`,
+                    border: '1px solid rgba(245, 148, 27, 0.42)',
+                    borderLeft: '4px solid var(--gold-accent)',
                     transition: 'all 0.25s ease',
                     textDecoration: 'none',
                     color: 'inherit'
@@ -350,18 +355,18 @@ export default async function Home({ searchParams }) {
                   className="population-division-card"
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                    <strong style={{ fontSize: '14.5px', color: '#ffffff' }}>
-                      {ps.name.replace(/PAAV-Gitombo /i, '')}
+                    <strong style={{ fontSize: '15px', color: '#FDE68A' }}>
+                      {ps.name}
                     </strong>
                     <span style={{ fontSize: '11.5px', color: 'var(--gold-accent)', fontWeight: 700 }}>
-                      Explore &rarr;
+                      View Level &rarr;
                     </span>
                   </div>
-                  <div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.75)', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <span>&bull; Day Scholars: <strong style={{ color: '#ffffff' }}>{ps.dayScholars}</strong></span>
-                    <span>&bull; Boarders: <strong style={{ color: '#F7C97E' }}>{ps.boarders > 0 ? ps.boarders : 'Day Only'}</strong></span>
-                    <span style={{ borderTop: '1px dashed rgba(255,255,255,0.15)', paddingTop: '5px', marginTop: '3px' }}>
-                      &bull; Enrolled: <strong style={{ color: 'var(--gold-accent)' }}>{ps.totalLearners} {ps.unit}</strong> (Ratio {ps.ratio})
+                  <div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.85)', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <span>&bull; Stage: <strong style={{ color: '#ffffff' }}>{ps.level}</strong></span>
+                    <span>&bull; Mode: <strong style={{ color: '#FDE68A' }}>Community Day School (Meals &amp; Books)</strong></span>
+                    <span style={{ borderTop: '1px dashed rgba(245,148,27,0.3)', paddingTop: '5px', marginTop: '3px' }}>
+                      &bull; Class Ratio: <strong style={{ color: 'var(--gold-accent)' }}>{ps.ratio}</strong> ({ps.totalLearners}+ {ps.unit})
                     </span>
                   </div>
                 </Link>
@@ -371,20 +376,20 @@ export default async function Home({ searchParams }) {
         </div>
       </section>
 
-      {/* TEXT INTRODUCTION & SENIOR SCHOOL CAMPAIGN SPOTLIGHT */}
+      {/* OUR SCHOOL INTRODUCTION & SENIOR SCHOOL CAMPAIGN SPOTLIGHT */}
       <section className="text-component">
         <div className="wrapper">
-          <span className="lead-badge reveal-on-scroll">{years} YEARS OF EXISTENCE &amp; ACADEMIC EMINENCE</span>
+          <span className="lead-badge reveal-on-scroll">OUR SCHOOL &bull; EST. 2014 IN GITOMBO VILLAGE</span>
           <h2 className="reveal-on-scroll">
-            PAAV-Gitombo Community School &ndash; Nurturing Tomorrow&apos;s{' '}
-            <AnimatedWordPlay words={['Leaders', 'Innovators', 'Scholars', 'Champions', 'Visionaries']} />
+            Transforming Lives, One Child at a Time &ndash; Raising Godly{' '}
+            <AnimatedWordPlay words={['Leaders', 'Scholars', 'Innovators', 'Stewards', 'Visionaries']} />
           </h2>
           <div className="gold-divider reveal-on-scroll" />
           <p className="lead scroll-word-reveal">
-            Envisioned in 2003 and opened in 2014, PAAV-Gitombo Community School has grown from three learners in a modest mabati classroom into a thriving Christian community school serving over 230+ learners across Early Childhood, Primary, and Junior Secondary education in Gitombo &apos;B&apos;, Kiambu County.
+            At PAAV-Gitombo Community School, education goes beyond classrooms &mdash; it is a ministry of hope. Birthed from the vision of Gitombo native Wanjiru Mukunga in 2003 and opened in 2014 with just three learners and one teacher in a small mabati classroom, the school has grown to over 220+ children and 20+ dedicated teachers and staff.
           </p>
           <p className="body-text scroll-word-reveal" style={{ fontSize: '16.5px', lineHeight: 1.85, color: '#475569' }}>
-            Across our {years} years of existence, PAAV-Gitombo has consistently maintained distinguished performance, achieving an institutional average of <strong>EE (Exceeding Expectations)</strong> in KPSEA and <strong>ME1 (Meeting Expectations &ndash; Top Tier)</strong> in KJSEA, positioning our scholars permanently among the top academic institutions across Kiambu County. In 2016, answering the earnest appeal of our parent community, we established our Senior School sponsorship pathway, and today we are dynamically transitioning into the <strong>Kenya Senior School Education Assessment (KSSEA)</strong>, supported by modern Pre-Technical, Integrated Science, Agriculture, and Digital STEM hubs designed to nurture each child&apos;s pathway into university distinction and ethical servant leadership.
+            Officially registered in 2022 as <strong>PAAV-Gitombo Community Primary and Junior School</strong>, we deliver Kenya&apos;s Competency-Based Curriculum (CBC) across <strong>ECD Education</strong>, <strong>Primary School</strong>, and <strong>Junior School</strong>. Our approach is holistic: we provide academic excellence, nurture spiritual growth, and encourage learners to explore their talents through music, sports, Thursday debates, ICT computer training, and 4K agriculture. By ensuring each child receives nutritious daily meals and textbooks, we remove barriers that often hinder education in rural communities.
           </p>
 
           {/* SENIOR SCHOOL CAPITAL CAMPAIGN SPOTLIGHT CARD */}
@@ -445,9 +450,9 @@ export default async function Home({ searchParams }) {
                 </div>
               </div>
               <div className="pillar-body">
-                <h4>Minds &ndash; Academic Eminence</h4>
+                <h4>Minds &ndash; CBC Excellence</h4>
                 <p>
-                  Distinction averaging EE (Exceeding Expectations) in KPSEA and ME1 in KJSEA, with maiden Senior School B+ university transition and STEM mastery.
+                  Learner-centered CBC instruction across ECD, Primary (KPSEA), and Junior School (KJSEA), supported by our Science Room, Library, and ICT Computer Lab.
                 </p>
                 <Link href="/academics" className="pillar-link">
                   Academic Curriculum <i className="fa-solid fa-arrow-right-long" />
@@ -465,12 +470,12 @@ export default async function Home({ searchParams }) {
                 </div>
               </div>
               <div className="pillar-body">
-                <h4>Hearts &ndash; Pastoral Care</h4>
+                <h4>Hearts &ndash; Daily Meals &amp; Care</h4>
                 <p>
-                  Family-style boarding from Grade 4 upwards with resident houseparents, dedicated mentors, and individualized emotional support ensuring every child feels valued.
+                  Removing rural barriers to learning by providing nutritious daily meals, textbooks, loving mentorship, and 100% secondary &amp; college scholarships for graduates.
                 </p>
-                <Link href="/student-life#boarding" className="pillar-link">
-                  Pastoral Boarding <i className="fa-solid fa-arrow-right-long" />
+                <Link href="/student-life" className="pillar-link">
+                  Meals &amp; Ministries <i className="fa-solid fa-arrow-right-long" />
                 </Link>
               </div>
             </div>
@@ -518,20 +523,23 @@ export default async function Home({ searchParams }) {
         </div>
       </section>
 
-      {/* THE WALKER SCHOOL INSPIRED PROGRAM FINDER */}
+      {/* SHADY SIDE INSPIRED INTERACTIVE MINISTRIES & CLUBS SHOWCASE */}
+      <InteractiveMinistryTabs />
+
+      {/* OUR 3 AUTHENTIC SCHOOL LEVELS (ECD, PRIMARY & JUNIOR SCHOOL) */}
       <section className="program-finder-section" id="schools">
         <span id="programs" style={{ display: 'block', height: 0, overflow: 'hidden' }} aria-hidden="true" />
         <div className="wrapper">
           <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto' }}>
             <span style={{ color: 'var(--gold-dark)', fontSize: '12px', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase' }}>
-              CHOOSE YOUR CHILD&apos;S PATHWAY
+              REGISTERED CBC DAY SCHOOL LEVELS
             </span>
-            <h2 style={{ fontSize: 'clamp(26px, 2.6vw, 36px)', fontFamily: 'Cinzel, serif', color: 'var(--primary-navy)', margin: '6px 0' }}>
-              Explore Our Schools
+            <h2 style={{ fontSize: 'clamp(26px, 2.8vw, 38px)', fontFamily: 'var(--font-display)', color: 'var(--heading-ink)', margin: '6px 0' }}>
+              Explore Our 3 School Levels
             </h2>
             <div className="gold-divider" style={{ margin: '12px auto' }} />
-            <p style={{ color: '#666', fontSize: '15px' }}>
-              From early childhood playgroup through senior high school graduation, discover our age-tailored CBE and senior academic pathways.
+            <p style={{ color: '#5B6474', fontSize: '15px' }}>
+              Officially registered as PAAV-Gitombo Community Primary and Junior School — offering Christ-centred Competency-Based Curriculum (CBC) education from Playgroup to Grade 9.
             </p>
           </div>
 
@@ -542,11 +550,11 @@ export default async function Home({ searchParams }) {
                   className="program-card-img"
                   style={{ backgroundImage: `url('${s.image || '/images/campus/hero-prayer.jpg'}')` }}
                 >
-                  <span className="program-card-badge">{s.category || 'School'}</span>
+                  <span className="program-card-badge">{s.category || 'CBC Level'}</span>
                 </div>
                 <div className="program-card-body">
                   <h4>{String(s.name || '')}</h4>
-                  <div className="program-level">{String(s.level || '').replace(/CBC/g, 'CBE')}</div>
+                  <div className="program-level">{String(s.level || '')}</div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '12.5px', color: '#475569', margin: '6px 0 8px', flexWrap: 'wrap' }}>
                     <span>
                       <i className="fa-solid fa-location-dot" style={{ color: 'var(--primary-red)', marginRight: '5px' }} />
@@ -556,34 +564,30 @@ export default async function Home({ searchParams }) {
                       href={getSchoolMapsUrl(s, st.maps_url)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ color: 'var(--medium-blue)', fontWeight: 700, fontSize: '11.5px', textDecoration: 'none', whiteSpace: 'nowrap' }}
+                      style={{ color: 'var(--primary-red)', fontWeight: 700, fontSize: '11.5px', textDecoration: 'none', whiteSpace: 'nowrap' }}
                     >
                       Map &rarr;
                     </a>
                   </div>
-                  <p>{s.tagline || s.about?.slice(0, 110) + '...' || 'Distinctive academic program tailored for holistic excellence.'}</p>
+                  <p>{s.tagline || s.about?.slice(0, 120) + '...' || 'Christ-centred CBC learning tailored for every child.'}</p>
                   <div className="program-card-meta">
                     <span>
-                      <i className="fa-solid fa-user-graduate" style={{ color: 'var(--primary-red)', marginRight: '5px', fontSize: '11.5px' }} />
-                      Enrolled: <strong>{s.learners || 'Enrolled'}</strong>
+                      <i className="fa-solid fa-sun" style={{ color: 'var(--gold-dark)', marginRight: '5px', fontSize: '11.5px' }} />
+                      Mode: <strong>Community Day School</strong>
                     </span>
                     <span>
-                      <i className="fa-solid fa-bed" style={{ color: 'var(--primary-red)', marginRight: '5px', fontSize: '11.5px' }} />
-                      Boarding: <strong>{s.boarders || 'Day & Boarding'}</strong>
-                    </span>
-                    <span>
-                      <i className="fa-solid fa-bus" style={{ color: 'var(--gold-dark)', marginRight: '5px', fontSize: '11.5px' }} />
-                      Day: <strong>{s.day_scholars || 'Day Scholars'}</strong>
+                      <i className="fa-solid fa-bowl-food" style={{ color: 'var(--primary-red)', marginRight: '5px', fontSize: '11.5px' }} />
+                      Support: <strong>Daily Meals &amp; Textbooks</strong>
                     </span>
                   </div>
                   <div className="program-card-actions">
                     <Link href={`/s/${s.slug}`} className="program-action-explore">
-                      <span>Explore School</span>
+                      <span>Explore Level</span>
                       <i className="fa-solid fa-arrow-right" />
                     </Link>
                     <Link href={`/admissions?school=${s.slug}#visit`} className="program-action-apply">
                       <i className="fa-regular fa-calendar-check" />
-                      <span>Apply / Visit</span>
+                      <span>Enrol / Visit</span>
                     </Link>
                   </div>
                 </div>
@@ -994,7 +998,7 @@ export default async function Home({ searchParams }) {
                 Are You a PAAV-Gitombo Parent or Guardian?
               </h4>
               <p style={{ fontSize: '14px', color: '#666', margin: 0 }}>
-                We welcome your reflections on your child&apos;s academic progress and boarding experience. Submissions are reviewed by the general school administrator before publication.
+                We welcome your reflections on your child&apos;s academic progress, clubs, and Christ-centred day school experience. Submissions are reviewed by the school administrator before publication.
               </p>
             </div>
 
@@ -1266,30 +1270,30 @@ export default async function Home({ searchParams }) {
         </section>
       )}
 
-      {/* CAMPUS LIFE: TRANSPORT & BOARDING */}
+      {/* CAMPUS LIFE: EXTRACURRICULAR TALENTS & SENIOR SCHOOL CAMPAIGN */}
       <section className="facilities-spotlight">
         <div className="wrapper">
           <div className="spotlight-grid">
             <div className="spotlight-box" style={{ backgroundImage: `url('/images/campus/club-music.png')` }}>
               <div className="overlay" />
               <div className="spotlight-box-content">
-                <h5>SAFE &amp; RELIABLE COMMUTE</h5>
-                <h3>Taking School Transport?</h3>
-                <p>Our comprehensive fleet of modern, monitored school buses serves Gitombo, Ruiru, Kiambu, and nearby areas, ensuring timely, safe transit under caring staff supervision.</p>
-                <Link href="/facilities#transport" className="button button-gold">
-                  Explore Transport Fleet
+                <h5>EXTRACURRICULAR TALENTS</h5>
+                <h3>Music, 4K Agriculture, Debate, Chess &amp; ICT</h3>
+                <p>Guided by dedicated mentors and two IT specialists, learners explore keyboard, guitar, drums, descant recorder, Thursday debates, chess, sports, computing, and sustainable farming.</p>
+                <Link href="/co-curricular" className="button button-gold">
+                  Explore Clubs &amp; Programs
                 </Link>
               </div>
             </div>
 
-            <div className="spotlight-box" style={{ backgroundImage: `url('/images/campus/club-agriculture.jpg')` }}>
+            <div className="spotlight-box" style={{ backgroundImage: `url('/images/campus/grade-9-2026.jpg')` }}>
               <div className="overlay" />
               <div className="spotlight-box-content">
-                <h5>PASTORAL CARE &amp; COMMUNITY</h5>
-                <h3>Boarding Life from Grade 4</h3>
-                <p>A warm, secure home-away-from-home fostering independent study, Christian discipleship, healthy nutrition, and lifelong peer friendships in modern dormitories.</p>
-                <Link href="/student-life#boarding" className="button button-primary">
-                  Tour Our Boarding Life
+                <h5>YOUR SUPPORT CAN CHANGE LIVES</h5>
+                <h3>Help Us Build a Senior School in Gitombo</h3>
+                <p>Having grown from 3 kindergarteners to over 220+ learners across ECD, Primary, and Junior School, we are partnering to build classes, equip laboratories, and launch Gitombo&apos;s first Senior School.</p>
+                <Link href="/donate#senior-school" className="button button-primary">
+                  Click To Donate &rarr;
                 </Link>
               </div>
             </div>

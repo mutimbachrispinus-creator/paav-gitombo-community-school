@@ -194,7 +194,7 @@ export default async function ContactPage({ searchParams }) {
               </div>
               <h3 style={{ fontSize: '24px', marginBottom: '10px' }}>Book a Personalized Campus Tour</h3>
               <p style={{ fontSize: '14.5px', color: '#555', marginBottom: '25px', lineHeight: 1.6 }}>
-                Meet our dedicated teaching faculty, tour our modern science and digital laboratories, inspect the boarding houses, and experience our peaceful green grounds in Gitombo.
+                Meet our dedicated teaching faculty, tour our modern science and digital laboratories, and experience our peaceful green grounds in Gitombo.
               </p>
 
               <form action="/api/public/submit?action=book" method="POST" data-public-action="book">
@@ -269,7 +269,7 @@ export default async function ContactPage({ searchParams }) {
               </div>
               <h3 style={{ fontSize: '24px', marginBottom: '10px' }}>Have a Question? Send Us a Message</h3>
               <p style={{ fontSize: '14.5px', color: '#555', marginBottom: '25px', lineHeight: 1.6 }}>
-                Have questions regarding fees, CBE curriculum requirements, boarding intake, or school transport routes? Our admissions desk is on standby.
+                Have questions regarding fees, CBE curriculum requirements, daily meals programme, or school transport routes? Our admissions desk is on standby.
               </p>
 
               <form action="/api/public/submit?action=enquire" method="POST" data-public-action="enquire">
@@ -313,7 +313,7 @@ export default async function ContactPage({ searchParams }) {
                   <textarea
                     name="message"
                     rows="4"
-                    placeholder="Ask about admissions, fee structures, boarding facilities, transport coverage, or transfer vacancies..."
+                    placeholder="Ask about admissions, fee structures, clubs, sponsorship, or transfer vacancies..."
                     required
                     style={{ padding: '12px', fontSize: '14px' }}
                   />

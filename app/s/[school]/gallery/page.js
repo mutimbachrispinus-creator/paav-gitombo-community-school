@@ -19,7 +19,7 @@ export default async function Gallery({ params }) {
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '22px' }}>
         <p style={{ margin: 0, fontSize: '15.5px', color: '#475569', maxWidth: '720px', lineHeight: 1.7 }}>
-          Explore photographs across science laboratories, classrooms, sports pitches, boarding, and student life at {s.name}.
+          Explore photographs across science laboratories, classrooms, sports pitches, daily meals, and student life at {s.name}.
         </p>
         <Link href="/pictorial" className="button button-tertiary" style={{ padding: '8px 16px', fontSize: '13px' }}>
           All Campuses Pictorial &rarr;

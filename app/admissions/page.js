@@ -37,11 +37,11 @@ export default async function AdmissionsPage({ searchParams }) {
   const faqs = [
     {
       q: 'When do admissions open for the new academic year?',
-      a: 'We admit learners continuously throughout the year subject to available capacity, with major intake cohorts joining in January (Term 1), May (Term 2), and September (Term 3). Early registration is strongly advised, especially for Playgroup, Grade 1, Junior Secondary (Grade 7), and Senior School.'
+      a: 'We admit learners continuously throughout the year subject to available capacity, with major intake cohorts joining in January (Term 1), May (Term 2), and September (Term 3). Early registration is strongly advised, especially for Playgroup, Grade 1, and Junior School (Grade 7).'
     },
     {
-      q: 'What is the boarding admission policy and from what age?',
-      a: 'PAAV-Gitombo Community School offers nurturing, family-style boarding facilities for boys and girls from Grade 4 through Senior School. Our residential life is supervised by dedicated resident houseparents, mentors, and registered health personnel, with daily evening prep and morning Christian devotions.'
+      q: 'Is PAAV-Gitombo a day school or a boarding school?',
+      a: 'PAAV-Gitombo Community School is a Christ-centred community day school serving Playgroup through Grade 9 (ECD, Primary, and Junior School). There is no on-campus boarding. Every learner receives nutritious daily meals and textbooks at school, and graduates who excel may join our Sponsorship Program, which funds 100% of external secondary school and college fees.'
     },
     {
       q: 'How does PAAV-Gitombo implement the Competency Based Education (CBE) curriculum?',
@@ -144,7 +144,7 @@ export default async function AdmissionsPage({ searchParams }) {
             <div className="step-number-badge">2</div>
             <h4>Visit Our Campus</h4>
             <p>
-              Schedule a walking campus tour in Gitombo to inspect our modern science labs, boarding dormitories, dining halls, and expansive sports grounds firsthand.
+              Schedule a walking campus tour in Gitombo to see our classrooms, science lab, computer room, library, music room, and sports grounds firsthand.
             </p>
           </div>
 
@@ -173,7 +173,7 @@ export default async function AdmissionsPage({ searchParams }) {
             </span>
             <h3>Download Our School Prospectus</h3>
             <p>
-              Get comprehensive details on our CBE curriculum pathways, boarding guidelines, sports and creative arts programs, fee structures, and campus life in one digital package.
+              Get comprehensive details on our CBC curriculum, daily meals programme, clubs, sports and creative arts, fee guidelines, and campus life in one digital package.
             </p>
           </div>
           <div className="prospectus-action">
@@ -197,7 +197,7 @@ export default async function AdmissionsPage({ searchParams }) {
               Admission Requirements by Stage
             </h3>
             <p style={{ color: '#64748b', fontSize: '15px' }}>
-              Specific documentation and placement criteria across our four educational divisions.
+              Specific documentation and placement criteria across our three CBC school levels.
             </p>
           </div>
 
@@ -220,7 +220,7 @@ export default async function AdmissionsPage({ searchParams }) {
                 <li><i className="fa-solid fa-check" /> Latest academic assessment report / progress report card</li>
                 <li><i className="fa-solid fa-check" /> NEMIS / Learner UPI number from previous institution</li>
                 <li><i className="fa-solid fa-check" /> Clearance letter &amp; birth certificate copy</li>
-                <li><i className="fa-solid fa-check" /> Boarding option available from Grade 4 upwards</li>
+                <li><i className="fa-solid fa-check" /> Daily nutritious meals &amp; textbooks provided</li>
               </ul>
             </div>
 
@@ -230,19 +230,19 @@ export default async function AdmissionsPage({ searchParams }) {
                 <li><i className="fa-solid fa-check" /> KPSEA assessment results transcript</li>
                 <li><i className="fa-solid fa-check" /> Grade 6 clearance and transfer documentation</li>
                 <li><i className="fa-solid fa-check" /> Student NEMIS / assessment assessment records</li>
-                <li><i className="fa-solid fa-check" /> Both Day Scholar and Full Boarding placements</li>
+                <li><i className="fa-solid fa-check" /> Community day school (meals &amp; books included)</li>
                 <li><i className="fa-solid fa-check" /> Pre-Technical &amp; STEM elective consultation</li>
               </ul>
             </div>
 
             <div className="requirement-card">
-              <h4><i className="fa-solid fa-graduation-cap" /> Senior School (Grades 10 – 12 / Form 1 – 4)</h4>
+              <h4><i className="fa-solid fa-graduation-cap" /> After Grade 9: Sponsorship &amp; Future Senior School</h4>
               <ul>
                 <li><i className="fa-solid fa-check" /> KJSEA / KCPE completion and official slip</li>
                 <li><i className="fa-solid fa-check" /> Academic evaluation and school leaving certificate</li>
                 <li><i className="fa-solid fa-check" /> Choice of Senior pathway: STEM, Arts &amp; Sports, Social Sciences</li>
-                <li><i className="fa-solid fa-check" /> Dedicated high school boarding hostels</li>
-                <li><i className="fa-solid fa-check" /> Proven record of B+ university transitions</li>
+                <li><i className="fa-solid fa-check" /> 100% external secondary/college sponsorship for eligible graduates</li>
+                <li><i className="fa-solid fa-check" /> Future on-campus Senior School under construction (campaign)</li>
               </ul>
             </div>
           </div>
@@ -265,7 +265,7 @@ export default async function AdmissionsPage({ searchParams }) {
           </div>
           <h3 style={{ fontSize: '26px', marginBottom: '12px', color: 'var(--dark-grey)' }}>Official School Fees &amp; Guidelines</h3>
           <p style={{ fontSize: '15.5px', color: '#4b5563', lineHeight: 1.7, marginBottom: '22px' }}>
-            PAAV-Gitombo Community School is committed to providing outstanding, all-round international-caliber education at competitive, family-friendly rates. Our fees cover high-quality academic tuition, laboratory practicals, ICT and digital resources, co-curricular sports, and, for boarding scholars, nutritious balanced meals, secure boarding accommodation, and 24-hour pastoral care.
+            PAAV-Gitombo Community School is committed to providing outstanding, all-round international-caliber education at competitive, family-friendly rates. Our fees cover high-quality academic tuition, laboratory practicals, ICT and digital resources, co-curricular sports, nutritious daily meals, and textbooks for every day learner.
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '26px' }}>
@@ -279,10 +279,10 @@ export default async function AdmissionsPage({ searchParams }) {
             </div>
             <div style={{ background: 'var(--soft-bg)', padding: '20px', borderRadius: '8px', borderLeft: '4px solid var(--dark-grey)' }}>
               <strong style={{ display: 'block', fontSize: '16px', color: 'var(--dark-grey)', marginBottom: '4px' }}>
-                Boarding &amp; Pastoral Care
+                Daily Meals &amp; Textbooks
               </strong>
               <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>
-                Includes modern dormitory living, evening supervised prep, 4 balanced meals daily, and 24-hour sanitarium medical supervision.
+                Every learner receives mid-morning porridge, a hot lunch, clean borehole water, and CBC textbooks on campus.
               </p>
             </div>
             <div style={{ background: 'var(--soft-bg)', padding: '20px', borderRadius: '8px', borderLeft: '4px solid var(--primary-red)' }}>
@@ -327,7 +327,7 @@ export default async function AdmissionsPage({ searchParams }) {
             </div>
             <h3 style={{ fontSize: '24px', marginBottom: '8px', color: 'var(--dark-grey)' }}>Book a Walking Campus Tour</h3>
             <p style={{ fontSize: '14.5px', color: '#64748b', marginBottom: '16px', lineHeight: 1.6 }}>
-              Walk through our science laboratories, modern classrooms, boarding houses, and athletics grounds. Tours are hosted Monday to Saturday.
+              Walk through our science lab, computer room, classrooms, library, and sports grounds. Tours are hosted Monday to Friday, 8:00 AM – 6:00 PM.
             </p>
 
             <div className="routing-meta-bar">
@@ -380,7 +380,7 @@ export default async function AdmissionsPage({ searchParams }) {
 
               <div className="form-group">
                 <label>Special Requests or Areas of Focus</label>
-                <textarea name="notes" rows="3" placeholder="Tell us about specific interests: boarding facilities, science labs, transport routes, sports..." />
+                <textarea name="notes" rows="3" placeholder="Tell us about specific interests: CBC levels, clubs, science & ICT labs, sports, sponsorship..." />
               </div>
 
               <input name="website" className="hp" tabIndex="-1" autoComplete="off" style={{ display: 'none' }} />

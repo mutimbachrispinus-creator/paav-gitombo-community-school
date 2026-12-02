@@ -98,7 +98,8 @@ export default async function Panel({ scope, edit }) {
     parentTestimonialsList,
     alumniList,
     learnersList,
-    eventsList
+    eventsList,
+    photoCommentsList = []
   } = await getAdminPanelData(scope);
 
   const Pick = () =>
@@ -217,21 +218,21 @@ export default async function Panel({ scope, edit }) {
               }}>
                 <div>
                   <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--primary-red)', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                    MATHEMATICALLY TALLIED ENROLMENT (1000+)
+                    REGISTERED DAY SCHOOL ENROLMENT (3 CBC LEVELS)
                   </span>
                   <h4 style={{ margin: '3px 0 2px', fontSize: '17px', color: 'var(--primary-navy)' }}>
-                    Total Population: {popSummary.totalPopulation.toLocaleString()} Scholars ({popSummary.totalBoarders.toLocaleString()} Boarders + {popSummary.totalDayScholars.toLocaleString()} Day Scholars)
+                    Total Enrolled: {popSummary.totalPopulation.toLocaleString()}+ Day Learners across ECD, Primary &amp; Junior School
                   </h4>
                   <small style={{ color: '#64748b', fontSize: '12.5px' }}>
-                    Formula: {popSummary.formulaByAttendance} &bull; Tally Check: {popSummary.isTallied ? '✓ 100% Exact Match Across All Divisions' : 'Discrepancy Detected'}
+                    {popSummary.formulaBySchools} &bull; Community Day School (Daily Nutritious Meals &amp; Textbooks Provided)
                   </small>
                 </div>
                 <div style={{ display: 'flex', gap: '8px' }}>
-                  <span style={{ background: '#ffffff', padding: '6px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '12px', fontWeight: 700, color: 'var(--primary-red)' }}>
-                    {popSummary.totalBoarders} Boarders
+                  <span style={{ background: '#ffffff', padding: '6px 12px', borderRadius: '6px', border: '1px solid #e5b84b', fontSize: '12px', fontWeight: 700, color: 'var(--primary-red)' }}>
+                    3 CBC Levels
                   </span>
-                  <span style={{ background: '#ffffff', padding: '6px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '12px', fontWeight: 700, color: 'var(--primary-navy)' }}>
-                    {popSummary.totalDayScholars} Day Scholars
+                  <span style={{ background: '#ffffff', padding: '6px 12px', borderRadius: '6px', border: '1px solid #e5b84b', fontSize: '12px', fontWeight: 700, color: 'var(--primary-navy)' }}>
+                    {popSummary.totalDayScholars}+ Day Learners
                   </span>
                 </div>
               </div>
@@ -240,13 +241,13 @@ export default async function Panel({ scope, edit }) {
                 <table className="admin-table">
                   <thead>
                     <tr>
-                      <th>School / Branch Name</th>
+                      <th>School / Level Name</th>
                       <th>Category</th>
-                      <th>Grades / Level</th>
+                      <th>Grades / Stage</th>
                       <th>Location &amp; Map Pin</th>
-                      <th>Branch Admin</th>
-                      <th>Day Scholars</th>
-                      <th>Boarding</th>
+                      <th>Level Coordinator</th>
+                      <th>Day Learners</th>
+                      <th>Attendance Mode</th>
                       <th>Total Enrolled</th>
                       <th>Ratio</th>
                       <th>Portal Access</th>
@@ -392,15 +393,15 @@ export default async function Panel({ scope, edit }) {
                   </div>
                   <div className="form-group">
                     <label>Total Enrolled Learners</label>
-                    <input name="learners" placeholder="e.g. 280 Students" defaultValue="280 Students" />
+                    <input name="learners" placeholder="e.g. 60 Students" defaultValue="60 Students" />
                   </div>
                   <div className="form-group">
-                    <label>Boarding Population</label>
-                    <input name="boarders" placeholder="e.g. 220 Boarders" defaultValue="220 Boarders" />
+                    <label>Attendance / Meals Support</label>
+                    <input name="boarders" placeholder="e.g. Day School (Meals Provided)" defaultValue="Day School (Meals Provided)" />
                   </div>
                   <div className="form-group">
-                    <label>Day Scholars Population</label>
-                    <input name="day_scholars" placeholder="e.g. 60 Day Scholars" defaultValue="60 Day Scholars" />
+                    <label>Day Learners Count</label>
+                    <input name="day_scholars" placeholder="e.g. 60 Day Learners" defaultValue="60 Day Learners" />
                   </div>
                   <div className="form-group">
                     <label>Teacher-Student Ratio</label>
@@ -1059,7 +1060,7 @@ export default async function Panel({ scope, edit }) {
                 </div>
                 <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                   <label>Learner Comment / Perspective *</label>
-                  <textarea name="comment" rows="3" placeholder="Share what the scholar enjoys about studying, laboratory experiments, or boarding at PAAV-Gitombo..." required />
+                  <textarea name="comment" rows="3" placeholder="Share what the learner enjoys about studying, clubs, 4K agriculture, music, or ICT at PAAV-Gitombo..." required />
                 </div>
                 <FormSubmitButton
                   label="Publish Student Voice"
@@ -1501,7 +1502,7 @@ export default async function Panel({ scope, edit }) {
                   School Pictorial &amp; Photo Gallery Manager ({schoolLifePhotos.length})
                 </h2>
                 <p style={{ color: '#666', fontSize: '13.5px', margin: '6px 0 0', lineHeight: 1.55 }}>
-                  Every photo uploaded anywhere in the Staff Portal (News, Hero Banners, Student Voices, Alumni, Leadership, Campuses, or directly below) is <strong>automatically included in the School Pictorial</strong> and smart-categorized into <em>Science &amp; Labs</em>, <em>Sports &amp; Athletics</em>, <em>Academics &amp; Classroom</em>, <em>Boarding &amp; Pastoral</em>, <em>Clubs, Music &amp; Arts</em>, <em>Events &amp; Chapel</em>, <em>Campus &amp; Facilities</em>, or <em>Community &amp; Leadership</em>. You can also adjust any photo&apos;s category below.
+                  Every photo uploaded anywhere in the Staff Portal (News, Hero Banners, Student Voices, Alumni, Leadership, Campuses, or directly below) is <strong>automatically included in the School Pictorial</strong> and smart-categorized into <em>Science &amp; Labs</em>, <em>Sports &amp; Athletics</em>, <em>Academics &amp; Classroom</em>, <em>Student Life &amp; Ministry</em>, <em>Clubs, Music &amp; Arts</em>, <em>Events &amp; Chapel</em>, <em>Campus &amp; Facilities</em>, or <em>Community &amp; Leadership</em>. You can also adjust any photo&apos;s category below.
                 </p>
               </div>
               <Link
@@ -1709,7 +1710,7 @@ export default async function Panel({ scope, edit }) {
                 <div className="form-group">
                   <label>Category (Auto or Manual)</label>
                   <select name="category" defaultValue="auto">
-                    <option value="auto">✨ Auto-Categorize (Smart Detect: Labs, Sports, Boarding, etc.)</option>
+                    <option value="auto">✨ Auto-Categorize (Smart Detect: Labs, Sports, Ministries, etc.)</option>
                     {PICTORIAL_CATEGORIES.map(c => (
                       <option key={c} value={c}>{c}</option>
                     ))}
@@ -1757,6 +1758,42 @@ export default async function Panel({ scope, edit }) {
                   style={{ gridColumn: '1 / -1', marginTop: '5px' }}
                 />
               </form>
+            </div>
+
+            {/* PICTORIAL COMMUNITY COMMENTS MODERATION */}
+            <div style={{ marginTop: '24px', background: '#f8fafc', border: '1px solid #dde2ec', borderRadius: '8px', padding: '18px' }}>
+              <h4 style={{ margin: '0 0 10px', color: 'var(--primary-navy)' }}>
+                <i className="fa-regular fa-comments" style={{ color: 'var(--primary-red)', marginRight: '8px' }} />
+                Recent Pictorial Photo Comments ({photoCommentsList.length})
+              </h4>
+              {photoCommentsList.length === 0 ? (
+                <p style={{ margin: 0, fontSize: '13px', color: '#64748b' }}>
+                  No visitor comments have been posted on pictorial photos yet.
+                </p>
+              ) : (
+                <div style={{ display: 'grid', gap: '10px' }}>
+                  {photoCommentsList.map(c => (
+                    <div key={c.id} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '10px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', flexWrap: 'wrap' }}>
+                      <div style={{ flex: 1, minWidth: '220px' }}>
+                        <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--primary-navy)' }}>
+                          {c.author_name} <span style={{ fontWeight: 600, color: '#64748b', fontSize: '11.5px' }}>({c.author_role || 'Visitor'})</span>
+                          {c.photo_title && <span style={{ marginLeft: '8px', fontSize: '11.5px', color: 'var(--primary-red)' }}>on &ldquo;{c.photo_title}&rdquo;</span>}
+                        </div>
+                        <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#334155', lineHeight: 1.5 }}>{c.comment}</p>
+                      </div>
+                      <form action="/api/admin/action?action=delPhotoComment" method="POST" data-admin-action="delPhotoComment">
+                        <input type="hidden" name="id" value={c.id} />
+                        <DeleteButton
+                          confirmMessage="Remove this comment from the pictorial photo?"
+                          style={{ background: '#d9534f', color: '#fff', border: 0, padding: '4px 10px', borderRadius: '4px', fontSize: '11.5px', cursor: 'pointer' }}
+                        >
+                          Delete
+                        </DeleteButton>
+                      </form>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </section>
 
@@ -2075,7 +2112,7 @@ export default async function Panel({ scope, edit }) {
                             <option value="Coordinator">Academic Coordinator / CBE Lead</option>
                             <option value="Dean of Students">Dean of Students / Pastoral Care</option>
                             <option value="Head of Curriculum">Head of Curriculum &amp; Assessment</option>
-                            <option value="Head of Boarding">Head of Boarding / Senior Housemaster / Matron</option>
+                            <option value="Sponsorship & Pillars Lead">Sponsorship &amp; Pillars Community Lead</option>
                             <option value="Senior Teacher">Senior Teacher / Departmental Lead</option>
                             <option value="Chaplain">Chaplain / Spiritual Life</option>
                             <option value="Guidance &amp; Counseling">Guidance &amp; Counseling Coordinator</option>
@@ -2083,7 +2120,7 @@ export default async function Panel({ scope, edit }) {
                             {m.role && ![
                               'Director', 'Head of Institution (HOI)', 'Campus Principal', 'Dean of Studies',
                               'Sports Master', 'Coordinator', 'Dean of Students', 'Head of Curriculum',
-                              'Head of Boarding', 'Senior Teacher', 'Chaplain', 'Guidance & Counseling', 'Board of Management (BOM)'
+                              'Head of Boarding', 'Sponsorship & Pillars Lead', 'Senior Teacher', 'Chaplain', 'Guidance & Counseling', 'Board of Management (BOM)'
                             ].includes(m.role) && (
                               <option value={m.role}>{m.role}</option>
                             )}
@@ -2097,7 +2134,7 @@ export default async function Panel({ scope, edit }) {
                             defaultValue={![
                               'Director', 'Head of Institution (HOI)', 'Campus Principal', 'Dean of Studies',
                               'Sports Master', 'Coordinator', 'Dean of Students', 'Head of Curriculum',
-                              'Head of Boarding', 'Senior Teacher', 'Chaplain', 'Guidance & Counseling', 'Board of Management (BOM)'
+                              'Head of Boarding', 'Sponsorship & Pillars Lead', 'Senior Teacher', 'Chaplain', 'Guidance & Counseling', 'Board of Management (BOM)'
                             ].includes(m.role) ? (m.role || '') : ''}
                             placeholder="e.g. Dean of Studies, Sports Master, Science Lead..."
                             style={{ fontSize: '12px', padding: '5px 7px' }}
@@ -2186,7 +2223,7 @@ export default async function Panel({ scope, edit }) {
                     <option value="Coordinator">Academic Coordinator / CBE Lead</option>
                     <option value="Dean of Students">Dean of Students / Pastoral Care</option>
                     <option value="Head of Curriculum">Head of Curriculum &amp; Assessment</option>
-                    <option value="Head of Boarding">Head of Boarding / Senior Housemaster / Matron</option>
+                    <option value="Sponsorship & Pillars Lead">Sponsorship &amp; Pillars Community Lead</option>
                     <option value="Senior Teacher">Senior Teacher / Departmental Lead</option>
                     <option value="Chaplain">Chaplain / Spiritual Life</option>
                     <option value="Guidance &amp; Counseling">Guidance &amp; Counseling Coordinator</option>
@@ -2639,7 +2676,7 @@ export default async function Panel({ scope, edit }) {
                   <select name="category">
                     <option value="Teaching">Teaching &amp; Faculty</option>
                     <option value="Administration">Administration &amp; Support</option>
-                    <option value="Boarding">Boarding &amp; Pastoral</option>
+                    <option value="Ministries">Ministries &amp; Nutrition Care</option>
                     <option value="ICT">ICT &amp; Digital Learning</option>
                   </select>
                 </div>

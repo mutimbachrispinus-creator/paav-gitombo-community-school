@@ -4,121 +4,121 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 const QUICK_CHIPS = [
-  { label: 'School Fees', query: 'fees' },
+  { label: 'Donate & Sponsor', query: 'donate' },
   { label: 'Campus Tour', query: 'tour' },
-  { label: 'Boarding Life', query: 'boarding' },
-  { label: 'Bus Routes', query: 'transport' },
-  { label: 'Junior Secondary (JSS)', query: 'jss' },
-  { label: 'Senior High School', query: 'senior' },
-  { label: 'Science Labs', query: 'labs' },
+  { label: 'Daily Meals & Ministries', query: 'meals' },
+  { label: 'ECD / Primary', query: 'primary' },
+  { label: 'Junior School (JSS)', query: 'jss' },
+  { label: 'Senior School Campaign', query: 'senior' },
+  { label: 'Science & ICT Lab', query: 'labs' },
   { label: 'WhatsApp', query: 'whatsapp' }
 ];
 
 const SEARCH_ITEMS = [
-  // Academic Divisions
+  // Academic Levels & Campaign
   {
     id: 'senior-school',
-    title: 'PAAV-Gitombo Senior School & Sponsorship',
-    category: 'Academic Divisions',
-    badge: 'Senior School',
-    desc: 'KSSEA & KCSE pathways, STEM specialization, Pre-Technical labs, Day & Boarding options.',
-    url: '/s/paav-senior',
-    icon: 'fa-solid fa-graduation-cap',
-    tags: ['senior', 'high school', 'kcse', 'kssea', 'form 1', 'form 4', 'grade 10', 'grade 11', 'grade 12', 'stem']
+    title: 'Future Senior School Campaign & 100% Sponsorships',
+    category: 'Capital Campaign',
+    badge: 'Campaign',
+    desc: 'Help build Gitombo Village’s first Senior School & sponsor 25+ secondary/college graduates.',
+    url: '/donate#senior-school',
+    icon: 'fa-solid fa-hand-holding-heart',
+    tags: ['senior', 'high school', 'donate', 'sponsor', 'campaign', 'scholarship', 'college']
   },
   {
     id: 'jss',
-    title: 'PAAV-Gitombo Junior School (JSS)',
-    category: 'Academic Divisions',
-    badge: 'Junior Secondary',
-    desc: 'Grade 7, 8 & 9 CBE curriculum, Integrated Science, Agriculture, Robotics & Day/Boarding.',
+    title: 'Junior School (Grades 7, 8 & 9)',
+    category: '3 CBC Levels',
+    badge: 'Junior School',
+    desc: '9 mandatory CBC subjects, learner-centered projects, KJSEA & Senior pathway guidance.',
     url: '/s/paav-junior',
     icon: 'fa-solid fa-school',
-    tags: ['junior', 'jss', 'grade 7', 'grade 8', 'grade 9', 'kjsea', 'cbe', 'cbc', 'boarding', 'day']
+    tags: ['junior', 'jss', 'grade 7', 'grade 8', 'grade 9', 'kjsea', 'cbe', 'cbc', 'day']
   },
   {
     id: 'primary-school',
-    title: 'PAAV-Gitombo Primary School',
-    category: 'Academic Divisions',
+    title: 'Primary School (Grades 1 – 6)',
+    category: '3 CBC Levels',
     badge: 'Primary School',
-    desc: 'Grade 1 through 6, outstanding KPSEA academic distinctions, nurturing boarding from Grade 4.',
+    desc: 'Lower & Upper Primary CBC learning, KPSEA preparation, daily meals & 100% textbooks.',
     url: '/s/paav-primary',
     icon: 'fa-solid fa-book-open-reader',
-    tags: ['primary', 'grade 1', 'grade 2', 'grade 3', 'grade 4', 'grade 5', 'grade 6', 'kpsea', 'boarding']
+    tags: ['primary', 'grade 1', 'grade 2', 'grade 3', 'grade 4', 'grade 5', 'grade 6', 'kpsea', 'day']
   },
   {
     id: 'early-learning',
-    title: 'PAAV-Gitombo ECDE Centre',
-    category: 'Academic Divisions',
-    badge: 'Early Years',
-    desc: 'Playgroup, PP1 and PP2 foundation stage, play-based CBE literacy, numeracy & Christian care.',
+    title: 'ECD Education (Playgroup, PP1 & PP2)',
+    category: '3 CBC Levels',
+    badge: 'ECD Level',
+    desc: 'Play-based discovery, early literacy, numeracy, creative arts & joyful socialization.',
     url: '/s/paav-ecde',
     icon: 'fa-solid fa-shapes',
-    tags: ['kindergarten', 'early learning', 'pp1', 'pp2', 'playgroup', 'nursery', 'creche', 'day']
+    tags: ['kindergarten', 'early learning', 'ecde', 'ecd', 'pp1', 'pp2', 'playgroup', 'day']
   },
   {
     id: 'academics-overview',
-    title: 'Curriculum & Academic Eminence',
+    title: 'CBC Curriculum & Career Navigator',
     category: 'Academics',
     badge: 'Curriculum',
-    desc: 'CBE transition, KPSEA & KJSEA ranking among top 10 in Kiambu County, STEM curriculum.',
+    desc: 'Interactive CBC Grade-by-Grade Curriculum, KJSEA placement & Career Discovery tool.',
     url: '/academics',
     icon: 'fa-solid fa-award',
-    tags: ['academics', 'curriculum', 'cbe', 'cbc', 'performance', 'kpsea', 'kjsea', 'exams', 'results']
+    tags: ['academics', 'curriculum', 'cbe', 'cbc', 'kpsea', 'kjsea', 'exams', 'results']
   },
 
-  // Admissions & Fees
+  // Admissions & Support
   {
     id: 'book-tour',
-    title: 'Book a Campus Walking Tour',
+    title: 'Visit Gitombo Campus & Book Tour',
     category: 'Admissions',
     badge: 'Campus Visit',
-    desc: 'Schedule a personalized guided tour of our campuses, classrooms, dormitories, and labs.',
+    desc: 'Schedule a walking tour of our classrooms, Science room, ICT lab, Library, Music room & 4K garden.',
     url: '/admissions#visit',
     icon: 'fa-regular fa-calendar-check',
     tags: ['visit', 'tour', 'book', 'campus visit', 'walk', 'appointment', 'view']
   },
   {
     id: 'admissions-apply',
-    title: 'Admissions & How to Apply',
+    title: 'Admissions & Enrolment (Day School)',
     category: 'Admissions',
     badge: 'Enrolment',
-    desc: 'Application process, entry requirements, required documents, and continuous intake.',
+    desc: 'Day-school admission guidelines across ECD Education, Primary School & Junior School.',
     url: '/admissions',
     icon: 'fa-solid fa-file-signature',
     tags: ['admission', 'apply', 'enrol', 'join', 'intake', 'requirements', 'forms', 'documents']
   },
   {
     id: 'school-fees',
-    title: 'School Fees & Financial Guidelines',
-    category: 'Admissions',
-    badge: 'Tuition & Fees',
-    desc: 'Review fee structure, payment schedules, boarding fees, transport rates, and guidelines.',
-    url: '/admissions#fees',
+    title: 'Donate, Sponsorship Calculator & Guidelines',
+    category: 'Giving & Fees',
+    badge: 'M-Pesa & Bank',
+    desc: 'Tai Sacco Paybill 644700, Equity Paybill 247247, Hope Gitombo & Sponsorship Calculator.',
+    url: '/donate',
     icon: 'fa-solid fa-receipt',
-    tags: ['fees', 'fee', 'school fees', 'cost', 'tuition', 'payment', 'structure', 'rates', 'pricing']
+    tags: ['fees', 'donate', 'mpesa', 'paybill', 'sponsor', 'equity', 'tai sacco']
   },
 
   // Facilities & Campus Life
   {
-    id: 'boarding-life',
-    title: 'Boarding Life & Pastoral Care',
+    id: 'student-ministries',
+    title: 'Sunday School, Pillars Ministry & Daily Meals',
     category: 'Campus Life',
-    badge: 'Boarding',
-    desc: 'Modern dormitories, resident houseparents, registered nurse, Christian devotions from Grade 4.',
-    url: '/student-life#boarding',
-    icon: 'fa-solid fa-house-chimney-window',
-    tags: ['boarding', 'dormitory', 'dorm', 'residence', 'hostel', 'boarder', 'meals', 'prep']
+    badge: 'Student Life',
+    desc: '100+ weekly Sunday School learners, Pillars parent micro-loans, Wednesday Bible study & hot meals.',
+    url: '/student-life',
+    icon: 'fa-solid fa-bowl-food',
+    tags: ['meals', 'food', 'sunday school', 'pillars', 'ministry', 'bible', 'day', 'lunch']
   },
   {
-    id: 'school-transport',
-    title: 'School Transport & Monitored Bus Routes',
+    id: 'clubs-extracurricular',
+    title: '4K Agriculture, Debate, Music, Chess & ICT Clubs',
     category: 'Campus Life',
-    badge: 'Transport',
-    desc: 'Reliable bus fleet covering Gitombo, Komothai, Ruiru, Kiambu Town, and surrounding environs.',
-    url: '/facilities#transport',
-    icon: 'fa-solid fa-bus-simple',
-    tags: ['transport', 'bus', 'routes', 'pick up', 'drop off', 'van', 'gitombo', 'ruiru', 'kiambu']
+    badge: 'Clubs',
+    desc: 'Thursday Debate Club, keyboard/recorder music lessons, 4K rabbit & cow farm, and Chess.',
+    url: '/co-curricular',
+    icon: 'fa-solid fa-music',
+    tags: ['clubs', '4k', 'agriculture', 'debate', 'music', 'chess', 'sports', 'ict', 'computer']
   },
   {
     id: 'science-labs',
@@ -392,7 +392,7 @@ export default function QuickSearchModal() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDownNav}
-            placeholder="Search programs, fees, boarding, bus routes, CBE..."
+            placeholder="Search programs, donate, M-Pesa, clubs, CBE levels..."
             className="quick-search-input"
             autoComplete="off"
             spellCheck="false"
@@ -438,7 +438,7 @@ export default function QuickSearchModal() {
             <div className="search-empty-state">
               <i className="fa-solid fa-compass" style={{ fontSize: '32px', color: '#94a3b8', marginBottom: '12px', display: 'block' }} />
               <h4>No matching resources found for &ldquo;{query}&rdquo;</h4>
-              <p>Try searching for <strong>fees</strong>, <strong>boarding</strong>, <strong>transport</strong>, <strong>admissions</strong>, or <strong>JSS</strong>.</p>
+              <p>Try searching for <strong>donate</strong>, <strong>meals</strong>, <strong>clubs</strong>, <strong>admissions</strong>, or <strong>JSS</strong>.</p>
               <div style={{ marginTop: '16px' }}>
                 <a
                   href="https://wa.me/254758922915?text=Hello%20PAAV-Gitombo%20Community%20School%2C%20I%20would%20like%20to%20inquire."

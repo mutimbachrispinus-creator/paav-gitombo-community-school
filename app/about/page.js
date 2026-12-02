@@ -113,29 +113,29 @@ export default async function About() {
         </div>
       )}
 
-      {/* YEARS OF EXISTENCE & ACADEMIC EMINENCE */}
-      <h3 id="legacy" style={{ marginTop: '45px', marginBottom: '15px' }}>{years} Years of Existence &amp; Institutional Population (1000+)</h3>
+      {/* YEARS OF EXISTENCE & COMMUNITY REACH */}
+      <h3 id="legacy" style={{ marginTop: '45px', marginBottom: '15px' }}>{years} Years of Faithfulness &amp; Community Impact (220+ Learners)</h3>
       <p style={{ lineHeight: 1.85, fontSize: '16px', marginBottom: '20px', color: '#444' }}>
-        Across our {years} years of existence, PAAV-Gitombo has consistently maintained distinguished scholastic performance with a mathematically tallied institutional population of <strong>1,050 scholars (1,000+)</strong>&mdash;comprising <strong>600 boarding scholars</strong> and <strong>450 day scholars</strong> across our Early Learning, Primary, Junior Secondary (JSS), and Senior High School divisions. Our scholars achieve an institutional average of <strong>EE (Exceeding Expectations)</strong> in KPSEA and <strong>ME1 (Meeting Expectations &ndash; Top Tier)</strong> in KJSEA, positioning our scholars permanently among the top 10 academic institutions across Kiambu County. In 2016, answering the earnest appeal of our parent community, we established our celebrated Senior School, which achieved a historic maiden mean grade of <strong>B+</strong> in KCSE examinations. As the 8-4-4 system concludes at the end of next year, our Senior School is dynamically transitioning into the <strong>Kenya Senior School Education Assessment (KSSEA)</strong>.
+        Established in 2014 with just three children and one teacher inside a small mabati classroom, PAAV-Gitombo Community School has grown into a thriving non-profit Christian Community Day School serving more than <strong>220+ learners</strong> and <strong>20+ dedicated teachers and staff</strong> across <strong>ECD Education</strong>, <strong>Primary School</strong>, and <strong>Junior School</strong>. Officially registered in 2022 as <strong>PAAV-Gitombo Community Primary and Junior School</strong>, we bring quality Christ-centred education closer to Gitombo Village while creating dignified employment opportunities for local families and impacting over <strong>1,500+ residents</strong> across 2 square kilometers.
       </p>
 
-      {/* CBE TRANSITION & STEM */}
-      <h3 id="cbc" style={{ marginTop: '45px', marginBottom: '15px' }}>Competency Based Education (CBE Pathways &amp; STEM)</h3>
+      {/* CBC PATHWAYS & STEM */}
+      <h3 id="cbc" style={{ marginTop: '45px', marginBottom: '15px' }}>Competency-Based Curriculum (CBC) &amp; Practical Learning</h3>
       <p style={{ lineHeight: 1.85, fontSize: '16px', marginBottom: '20px', color: '#444' }}>
-        PAAV-Gitombo has seamlessly pioneered Kenya’s Competency Based Education framework across Early Years, Primary, and Junior Secondary (JSS) levels. With fully equipped Pre-Technical, Integrated Science, Agriculture, and Digital STEM hubs, our learners transition from theoretical rote memorization into real-world innovation, scientific inquiry, and ethical problem solving.
+        PAAV-Gitombo delivers Kenya&apos;s Competency-Based Curriculum (CBC) across ECD (Playgroup – PP2), Primary School (Grades 1–6 culminating in KNEC KPSEA), and Junior School (Grades 7–9 culminating in KNEC KJSEA). Supported by our Science Lab, Computer Training Room with two dedicated IT specialists, Music Room, and 4K Agriculture plots, our teachers act as facilitators guiding learners through hands-on discovery, critical thinking, and career guidance as we partner to build Gitombo Village&apos;s first Senior School.
       </p>
 
       {/* CHRISTIAN ETHOS */}
-      <h3 id="christian" style={{ marginTop: '45px', marginBottom: '15px' }}>Christian Ethos &amp; Spiritual Life</h3>
+      <h3 id="christian" style={{ marginTop: '45px', marginBottom: '15px' }}>Christian Ethos &amp; Community Ministries</h3>
       <p style={{ lineHeight: 1.85, fontSize: '16px', marginBottom: '20px', color: '#444' }}>
-        We are firmly grounded in Christian principles. Morning devotions, weekly pastoral mentoring, and Sunday chapel services cultivate spiritual maturity, compassion, humility, and servant leadership. We welcome pupils of diverse backgrounds, instilling biblical values that guide their moral compass throughout life.
+        We believe in raising not just scholars, but godly leaders. Beyond daily classroom devotions, our Sunday School welcomes roughly 100 children every Sunday, our Pillars Program equips parents with entrepreneurship training, seed micro-loans, and weekly Bible study, our staff gather every Wednesday from 4:00 to 5:00 PM for Bible study, and our Sponsorship Program funds 100% of secondary and college fees for over 25 graduates from Gitombo.
       </p>
 
-      {/* GROUNDS & ACCOMMODATION */}
-      <h3 id="grounds-accommodation" style={{ marginTop: '45px', marginBottom: '15px' }}>Grounds, Boarding &amp; Modern Accommodation</h3>
-      <div id="boarding">
+      {/* CAMPUS FACILITIES & DAILY NUTRITION */}
+      <h3 id="grounds-accommodation" style={{ marginTop: '45px', marginBottom: '15px' }}>Campus Facilities, Daily Nutrition &amp; Textbooks</h3>
+      <div id="nutrition">
         <p style={{ lineHeight: 1.85, fontSize: '16px', marginBottom: '20px', color: '#444' }}>
-          Spread across scenic, serene acreage in Gitombo, PAAV-Gitombo offers modern boarding dormitories from Grade 4 upwards. Resident houseparents, dedicated matrons, 24/7 security, hot water showers, and nutritious dining ensure every child feels secure, comfortable, and cherished in a home-away-from-home setting.
+          Located in Gitombo &apos;B&apos;, Komothai, Kiambu County (40 km from Nairobi), our day campus features bright CBC classrooms, a Science Lab, an equipped Computer Room, a School Library, a Music Room, an 820-foot clean water borehole, and green sports grounds. Every enrolled child receives nutritious daily meals and textbooks so hunger and poverty never stand in the way of a child&apos;s education.
         </p>
       </div>
 
@@ -144,14 +144,14 @@ export default async function About() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>
           <div>
             <span className="lead-badge" id="sports">CAMPUS LIFE &amp; CO-CURRICULAR</span>
-            <h3 style={{ marginTop: '8px', marginBottom: 0 }}>School Pictorial &amp; Campus Photo Gallery</h3>
+            <h3 style={{ marginTop: '8px', marginBottom: 0 }}>Our Story in Pictures</h3>
           </div>
           <Link href="/pictorial" className="button button-tertiary" style={{ padding: '7px 16px', fontSize: '12.5px' }}>
             Full Pictorial Archive &rarr;
           </Link>
         </div>
         <p style={{ lineHeight: 1.8, fontSize: '15.5px', color: '#555', marginBottom: '22px' }}>
-          Explore daily moments of science laboratory discovery, sports, classroom excellence, pastoral boarding care, and vibrant community life across PAAV-Gitombo Community School.
+          Explore daily moments of science and ICT discovery, sports, classroom excellence, nutritious meals, music, 4K agriculture, and vibrant community faith across PAAV-Gitombo Community School.
         </p>
         {Array.isArray(photos) && photos.length > 0 && (
           <PictorialGallery

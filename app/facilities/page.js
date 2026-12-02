@@ -56,16 +56,16 @@ export default async function FacilitiesPage() {
       ]
     },
     {
-      id: 'boarding',
-      title: 'Baraka & Imani Pastoral Support Wings',
-      tag: 'SPONSORSHIP & CARE',
+      id: 'ministry-houses',
+      title: 'Baraka & Imani Community Ministry Houses',
+      tag: 'MINISTRY & SPONSORSHIP',
       image: '/images/campus/pillars-study.jpg',
-      desc: 'Dedicated pastoral care wings ensuring our 25+ fully sponsored scholars and vulnerable boarders enjoy warm beds, loving houseparents, evening prep tutoring, and full security.',
+      desc: 'Dedicated day-school ministry spaces hosting daily dining, Junior School learning, Wednesday Staff Bible Study, Sunday Pillars parent fellowships, and our 25+ secondary/college sponsorship office.',
       features: [
-        'Warm family-style accommodation & 100% High School mentorship',
-        'Supervised evening prep sessions led by resident educators',
-        'Weekly Youth With A Destiny (YWAD) character discipleship',
-        'Clean sanitary blocks, hot water & regular health checkups'
+        'Baraka House dining & weekly parent/staff Bible study fellowship',
+        'Imani House Junior School classrooms & career guidance mentorship',
+        'Weekly Youth With a Difference (YWAD) character discipleship',
+        '820-foot clean water borehole serving learners & Gitombo households'
       ]
     },
     {

@@ -49,7 +49,7 @@ export default async function QuickLinkPage({ params }) {
                 </span>
               </div>
               <ul style={{ lineHeight: 2, color: '#555', paddingLeft: '20px' }}>
-                <li><strong>Boarders Reporting:</strong> Monday, 6th January 2026 (9:00 AM &ndash; 4:00 PM)</li>
+                <li><strong>Learners Reporting:</strong> Monday, 6th January 2026 (8:00 AM)</li>
                 <li><strong>Day Scholars Resumption:</strong> Tuesday, 7th January 2026 (7:30 AM)</li>
                 <li><strong>Mid-Term Break &amp; VISO:</strong> 19th &ndash; 23rd February 2026</li>
                 <li><strong>Parent Visiting Sunday (VISO):</strong> Sunday, 22nd February 2026 (1:00 PM &ndash; 5:00 PM)</li>

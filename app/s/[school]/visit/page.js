@@ -12,7 +12,7 @@ export default async function P({ params, searchParams }) {
   return (
     <Form
       title={`Book a Visit — ${s?.name || 'School Campus'}`}
-      intro="Tour our modern facilities, interact with teachers, inspect our science & robotics labs, and explore our warm boarding community."
+      intro="Tour our modern facilities, interact with teachers, inspect our science & robotics labs, and explore our warm Christ-centred day school community."
       actionUrl="/api/public/submit?action=book"
       actionName="book"
       school={school}

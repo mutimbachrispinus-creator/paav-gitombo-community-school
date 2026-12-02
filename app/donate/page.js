@@ -266,10 +266,10 @@ export default async function DonatePage() {
           </div>
 
           <div style={{ background: '#ffffff', border: '1px solid var(--border-grey)', borderRadius: '8px', padding: '24px', borderTop: '4px solid var(--gold-accent)' }}>
-            <h4 style={{ color: 'var(--gold-dark)', marginBottom: '10px' }}>Boarding Scholar Care</h4>
+            <h4 style={{ color: 'var(--gold-dark)', marginBottom: '10px' }}>Secondary / College Sponsorship</h4>
             <div style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '10px' }}>KES 35,000 <span style={{ fontSize: '13px', fontWeight: 400, color: 'var(--text-muted)' }}>/ term</span></div>
             <p style={{ fontSize: '14px', color: '#555', lineHeight: 1.6 }}>
-              Full boarding accommodation in Baraka or Imani House, 3 balanced meals daily, evening prep tutoring, and healthcare.
+              Supports an academically gifted PAAV graduate attending an external secondary school or college across Kenya under our 100% Sponsorship Program.
             </p>
           </div>
 

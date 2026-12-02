@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import Slider from '@/components/Slider';
 import VideoShowcase from '@/components/VideoShowcase';
 import BackButton from '@/components/BackButton';
@@ -7,7 +8,11 @@ import { q, S, getSchool, getSchoolMapsUrl, getLeadershipMessages, getVideos } f
 export const dynamic = 'force-dynamic';
 
 export default async function SchoolHome({ params }) {
-  const s = await getSchool((await params).school);
+  const slugParam = (await params).school;
+  if (slugParam === 'paav-senior') {
+    redirect('/donate#senior-school');
+  }
+  const s = await getSchool(slugParam);
   if (!s) return null;
   const st = await S();
   const b = '/s/' + s.slug;
@@ -56,23 +61,23 @@ export default async function SchoolHome({ params }) {
         <div className="wrapper">
           <div className="stats-grid">
             <div className="stat-item">
-              <b className="stat-num">{s.learners || '280 Students'}</b>
-              <span>Total Enrolled</span>
+              <b className="stat-num">{s.learners || '60 Learners'}</b>
+              <span>Enrolled Learners</span>
             </div>
             <div className="stat-item">
-              <b className="stat-num">{s.boarders || '220 Boarders'}</b>
-              <span>Boarding Scholars</span>
+              <b className="stat-num">Day School</b>
+              <span>Attendance Mode</span>
             </div>
             <div className="stat-item">
-              <b className="stat-num">{s.day_scholars || '60 Day Scholars'}</b>
-              <span>Day Scholars</span>
+              <b className="stat-num">100%</b>
+              <span>Meals &amp; Textbooks</span>
             </div>
             <div className="stat-item">
-              <b className="stat-num">{s.ratio || '1:20'}</b>
+              <b className="stat-num">{s.ratio || '1:15'}</b>
               <span>Learner : Teacher Ratio</span>
             </div>
             <div className="stat-item">
-              <b className="stat-num">{s.founded || 'Established'}</b>
+              <b className="stat-num">{s.founded || '2014'}</b>
               <span>Established Year</span>
             </div>
           </div>

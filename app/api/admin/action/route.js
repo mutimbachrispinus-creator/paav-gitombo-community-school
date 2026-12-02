@@ -55,6 +55,7 @@ const ALLOWED_ACTIONS = new Set([
   'addSchoolLifePhoto',
   'updatePhoto',
   'delPhoto',
+  'delPhotoComment',
   'updatePhotoCategory',
   'discardUnlinkedUpload',
   'saveAdminSmsSettings',
