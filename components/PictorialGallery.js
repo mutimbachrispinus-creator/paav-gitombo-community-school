@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { PICTORIAL_CATEGORIES, PICTORIAL_CATEGORY_META } from '@/lib/pictorial';
 
 const SOURCE_LABELS = {
@@ -59,6 +60,7 @@ export default function PictorialGallery({
     [photos]
   );
 
+  const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [activeCategory, setActiveCategory] = useState(initialCategory || 'All');
   const [activeSchool, setActiveSchool] = useState(String(initialSchool || '0'));
@@ -92,6 +94,37 @@ export default function PictorialGallery({
         }
       }
     } catch {}
+
+    // Always pull live DB counts & comments on mount so likes/comments stick even across cached navigation
+    let active = true;
+    fetch('/api/pictorial/engage?all=1', { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (!active || !data?.ok) return;
+        if (data.likes && typeof data.likes === 'object') {
+          setLikesByKey(prev => ({ ...prev, ...data.likes }));
+        }
+        if (data.comments && typeof data.comments === 'object') {
+          setCommentsByKey(prev => ({ ...prev, ...data.comments }));
+        }
+      })
+      .catch(() => {});
+
+    const onSync = (ev) => {
+      const d = ev?.detail;
+      if (!d?.photoKey) return;
+      if (typeof d.likes_count === 'number') {
+        setLikesByKey(prev => ({ ...prev, [d.photoKey]: Math.max(0, d.likes_count) }));
+      }
+      if (Array.isArray(d.comments)) {
+        setCommentsByKey(prev => ({ ...prev, [d.photoKey]: d.comments }));
+      }
+    };
+    window.addEventListener('paav-pic-engage-sync', onSync);
+    return () => {
+      active = false;
+      window.removeEventListener('paav-pic-engage-sync', onSync);
+    };
   }, []);
 
   useEffect(() => {
@@ -102,15 +135,13 @@ export default function PictorialGallery({
     if (initialSchool != null) setActiveSchool(String(initialSchool));
   }, [initialSchool]);
 
-  // Initialize / refresh counts & comments from server props
+  // Initialize counts & comments from server props (only fill missing keys so live client state isn't overwritten)
   useEffect(() => {
     setLikesByKey(prev => {
       const next = { ...prev };
       for (const p of validPhotos) {
         const k = getPhotoKey(p);
         if (k && typeof p.likes_count === 'number' && next[k] == null) {
-          next[k] = Math.max(0, p.likes_count);
-        } else if (k && typeof p.likes_count === 'number') {
           next[k] = Math.max(0, p.likes_count);
         }
       }
@@ -120,7 +151,7 @@ export default function PictorialGallery({
       const next = { ...prev };
       for (const p of validPhotos) {
         const k = getPhotoKey(p);
-        if (k && Array.isArray(p.comments)) {
+        if (k && Array.isArray(p.comments) && next[k] == null) {
           next[k] = p.comments;
         }
       }
@@ -241,7 +272,7 @@ export default function PictorialGallery({
   useEffect(() => {
     if (!currentLightboxKey) return;
     let cancelled = false;
-    fetch(`/api/pictorial/engage?photoKey=${encodeURIComponent(currentLightboxKey)}`)
+    fetch(`/api/pictorial/engage?photoKey=${encodeURIComponent(currentLightboxKey)}`, { cache: 'no-store' })
       .then(r => (r.ok ? r.json() : null))
       .then(data => {
         if (cancelled || !data?.ok) return;
@@ -282,6 +313,7 @@ export default function PictorialGallery({
     try {
       const res = await fetch('/api/pictorial/engage', {
         method: 'POST',
+        cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'like',
@@ -292,7 +324,10 @@ export default function PictorialGallery({
       });
       const data = await res.json().catch(() => null);
       if (res.ok && data?.ok) {
-        setLikesByKey(prev => ({ ...prev, [key]: Math.max(0, Number(data.likes_count || 0)) }));
+        const finalCount = Math.max(0, Number(data.likes_count || 0));
+        setLikesByKey(prev => ({ ...prev, [key]: finalCount }));
+        window.dispatchEvent(new CustomEvent('paav-pic-engage-sync', { detail: { photoKey: key, likes_count: finalCount } }));
+        try { router.refresh(); } catch {}
       } else {
         // Revert optimistic update on server failure
         setLikedMap(likedMap);
@@ -336,6 +371,7 @@ export default function PictorialGallery({
     try {
       const res = await fetch('/api/pictorial/engage', {
         method: 'POST',
+        cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'comment',
@@ -356,9 +392,11 @@ export default function PictorialGallery({
       } else {
         if (Array.isArray(data.comments)) {
           setCommentsByKey(prev => ({ ...prev, [currentLightboxKey]: data.comments }));
+          window.dispatchEvent(new CustomEvent('paav-pic-engage-sync', { detail: { photoKey: currentLightboxKey, comments: data.comments } }));
         }
         setCommentBody('');
         setCommentFeedback({ ok: true, message: 'Thank you! Your comment has been posted.' });
+        try { router.refresh(); } catch {}
       }
     } catch {
       setCommentFeedback({ ok: false, message: 'Network error while posting comment. Please try again.' });

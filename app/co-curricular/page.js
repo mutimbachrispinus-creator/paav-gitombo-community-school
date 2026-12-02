@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Page from '@/components/Page';
+import PhotoEngagementBar from '@/components/PhotoEngagementBar';
 
 export const metadata = {
   title: 'Sports, Arts & Co-Curricular Activities | PAAV-Gitombo Community School',
@@ -127,11 +128,24 @@ export default async function CoCurricularPage() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
-            <img src="/images/campus/sports-exercise.jpg" alt="PAAV-Gitombo Sports" style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '8px' }} />
-            <img src="/images/campus/founder-wanjiru-class.jpg" alt="Creative Arts" style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '8px' }} />
-            <img src="/images/campus/hero-prayer.jpg" alt="Chapel & Fellowship" style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '8px' }} />
-            <img src="/images/campus/our-school-1.png" alt="Academics" style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '8px' }} />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+            {[
+              { key: 'cocurr:sports', src: '/images/campus/sports-exercise.jpg', title: 'PAAV-Gitombo Sports & Athletics', cat: 'Sports & Athletics' },
+              { key: 'cocurr:arts', src: '/images/campus/founder-wanjiru-class.jpg', title: 'Creative Arts & Mentorship', cat: 'Clubs, Music & Arts' },
+              { key: 'cocurr:chapel', src: '/images/campus/hero-prayer.jpg', title: 'Chapel & Spiritual Fellowship', cat: 'Events & Chapel' },
+              { key: 'cocurr:academics', src: '/images/campus/our-school-1.png', title: 'CBC Classrooms & Discovery', cat: 'Academics & Classroom' }
+            ].map(item => (
+              <div key={item.key} style={{ background: '#ffffff', borderRadius: '10px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.2)', display: 'flex', flexDirection: 'column' }}>
+                <img src={item.src} alt={item.title} style={{ width: '100%', height: '140px', objectFit: 'cover', display: 'block' }} />
+                <PhotoEngagementBar
+                  photoKey={item.key}
+                  image={item.src}
+                  title={item.title}
+                  category={item.cat}
+                  compact={true}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>

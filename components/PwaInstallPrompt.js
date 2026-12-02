@@ -89,7 +89,7 @@ export default function PwaInstallPrompt() {
         justifyContent: 'center',
         flexShrink: 0
       }}>
-        <img src="/images/paav_crest.svg" alt="PAAV-Gitombo Community School Crest" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+        <img src="/images/paav_crest.png?v=20261202b" alt="PAAV-Gitombo Community School Crest" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
       </div>
 
       <div style={{ flex: 1, fontSize: '13px' }}>

@@ -2,8 +2,10 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import Slider from '@/components/Slider';
 import VideoShowcase from '@/components/VideoShowcase';
+import PictorialGallery from '@/components/PictorialGallery';
+import PhotoEngagementBar from '@/components/PhotoEngagementBar';
 import BackButton from '@/components/BackButton';
-import { q, S, getSchool, getSchoolMapsUrl, getLeadershipMessages, getVideos } from '@/lib/db';
+import { q, S, getSchool, getSchoolMapsUrl, getLeadershipMessages, getVideos, getPhotos } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,7 +24,7 @@ export default async function SchoolHome({ params }) {
   const [hero, news, pics, leaders, vids] = await Promise.all([
     q('SELECT * FROM hero WHERE school_id=? OR school_id=0 ORDER BY CASE WHEN school_id=? THEN 0 ELSE 1 END, id DESC', [s.id, s.id]),
     q('SELECT * FROM posts WHERE school_id=? OR school_id=0 ORDER BY id DESC LIMIT 6', [s.id]),
-    q('SELECT * FROM photos WHERE school_id=? OR school_id=0 ORDER BY id DESC', [s.id]),
+    getPhotos(null, s.id).catch(() => []),
     getLeadershipMessages(s.id).catch(() => []),
     getVideos(s.id).catch(() => [])
   ]);
@@ -197,6 +199,14 @@ export default async function SchoolHome({ params }) {
                       {p.created.slice(0, 10)}
                     </span>
                   </div>
+                  <PhotoEngagementBar
+                    photoKey={`news:${p.slug || p.id}`}
+                    image={p.image || '/images/campus/our-school-1.png'}
+                    title={p.title}
+                    caption={p.body ? p.body.slice(0, 180) : ''}
+                    category={p.category || 'Campus News'}
+                    compact={true}
+                  />
                 </div>
               ))}
             </div>
@@ -204,7 +214,7 @@ export default async function SchoolHome({ params }) {
         </section>
       )}
 
-      {/* LIFE AT CAMPUS GALLERY */}
+      {/* LIFE AT CAMPUS GALLERY (INTERACTIVE PICTORIAL WITH LIKES, COMMENTS & DONATE) */}
       {pics.length > 0 && (
         <section className="subpage-body">
           <div className="wrapper">
@@ -214,21 +224,13 @@ export default async function SchoolHome({ params }) {
               <div className="gold-divider" />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '18px' }}>
-              {pics.map(p => (
-                <div key={p.id} style={{ borderRadius: '8px', overflow: 'hidden', background: '#ffffff', border: '1px solid #dde2ec', boxShadow: '0 4px 14px rgba(0,0,0,0.04)' }}>
-                  <div style={{ height: '190px', overflow: 'hidden' }}>
-                    <img src={p.image} alt={p.title || p.caption || ''} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                  </div>
-                  {(p.title || p.caption) && (
-                    <div style={{ padding: '12px 14px' }}>
-                      {p.title && <h4 style={{ margin: '0 0 4px', fontSize: '14.5px', color: 'var(--primary-navy)' }}>{p.title}</h4>}
-                      {p.caption && <p style={{ margin: 0, fontSize: '12.5px', color: '#555', lineHeight: 1.45 }}>{p.caption}</p>}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
+            <PictorialGallery
+              photos={pics}
+              initialSchool={String(s.id)}
+              showSearch={false}
+              fullPictorialHref={`/s/${s.slug}/gallery`}
+              fullPictorialLabel={`Explore Full ${s.name} Pictorial`}
+            />
           </div>
         </section>
       )}

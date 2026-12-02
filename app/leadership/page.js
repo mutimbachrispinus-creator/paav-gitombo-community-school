@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Page from '@/components/Page';
+import PhotoEngagementBar from '@/components/PhotoEngagementBar';
 import { getLeadershipMessages, getYearsOfExistence } from '@/lib/db';
 
 export const metadata = {
@@ -72,6 +73,13 @@ export default async function LeadershipPage() {
                     </div>
                   )}
                 </div>
+                <PhotoEngagementBar
+                  photoKey={`leadership:${lm.id || idx}`}
+                  image={lm.image || '/images/campus/page-header-students.png'}
+                  title={lm.name || 'School Leadership'}
+                  caption={lm.quote || lm.message?.slice(0, 180) || ''}
+                  category={lm.role || 'Leadership'}
+                />
               </div>
             ))
           )}

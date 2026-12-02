@@ -21,13 +21,13 @@ export const metadata = {
   manifest: '/manifest.json',
   icons: {
     icon: [
-      { url: '/favicon.ico' },
-      { url: '/icon.png', sizes: '192x192', type: 'image/png' },
-      { url: '/images/pwa_icon_512.png', sizes: '512x512', type: 'image/png' }
+      { url: '/favicon.ico?v=20261202b' },
+      { url: '/icon.png?v=20261202b', sizes: '192x192', type: 'image/png' },
+      { url: '/images/pwa_icon_512.png?v=20261202b', sizes: '512x512', type: 'image/png' }
     ],
     apple: [
-      { url: '/logo.png' },
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }
+      { url: '/logo.png?v=20261202b' },
+      { url: '/apple-touch-icon.png?v=20261202b', sizes: '180x180', type: 'image/png' }
     ]
   },
   openGraph: {
@@ -105,11 +105,11 @@ export default async function RootLayout({ children }) {
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         />
         <link rel="manifest" href="/manifest.json" crossOrigin="anonymous" />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="icon" href="/icon.png" type="image/png" sizes="192x192" />
-        <link rel="icon" href="/images/pwa_icon_512.png" type="image/png" sizes="512x512" />
-        <link rel="apple-touch-icon" href="/logo.png" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+        <link rel="icon" href="/favicon.ico?v=20261202b" />
+        <link rel="icon" href="/icon.png?v=20261202b" type="image/png" sizes="192x192" />
+        <link rel="icon" href="/images/pwa_icon_512.png?v=20261202b" type="image/png" sizes="512x512" />
+        <link rel="apple-touch-icon" href="/logo.png?v=20261202b" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261202b" sizes="180x180" />
         <meta property="og:image" content="https://paavgitomboschool.com/logo.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="512" />
@@ -193,24 +193,27 @@ export default async function RootLayout({ children }) {
               <Link href="/" className="brand-logo" style={{ color: '#ffffff' }}>
                 <div className="brand-crest-container">
                   <img
-                    src="/images/paav_crest.svg"
+                    src="/images/paav_crest.png?v=20261202b"
                     alt="PAAV-Gitombo Community School Official Crest"
                     className="brand-crest-img"
                   />
                 </div>
                 <div className="brand-text">
-                  <h1 style={{ color: '#ffffff' }}>PAAV-GITOMBO COMMUNITY SCHOOL</h1>
-                  <small style={{ color: 'var(--gold-accent)', textTransform: 'uppercase', letterSpacing: '1.5px', fontWeight: 700 }}>MORE THAN ACADEMICS &bull; Est. 2014</small>
+                  <h1 style={{ color: '#ffffff' }}>{settings.name || 'PAAV-GITOMBO COMMUNITY SCHOOL'}</h1>
+                  <small style={{ color: 'var(--gold-accent)', textTransform: 'uppercase', letterSpacing: '1.5px', fontWeight: 700 }}>
+                    {(settings.motto || 'MORE THAN ACADEMICS').toUpperCase()} &bull; Est. 2014
+                  </small>
                 </div>
               </Link>
               <p style={{ marginTop: '18px' }}>
-                Founded in 2014 in Gitombo &apos;B&apos;, Kiambu County with just three children and one teacher in a small mabati classroom, PAAV-Gitombo Community School now serves over 220+ learners across ECD, Primary, and Junior School — More Than Academics.
+                {settings.footer_summary ||
+                  "Founded in 2014 in Gitombo 'B', Kiambu County with just three children and one teacher in a small mabati classroom, PAAV-Gitombo Community School now serves over 220+ learners across ECD, Primary, and Junior School — More Than Academics."}
               </p>
 
               {/* QUICK GIVING CALLOUT PILL */}
               <Link href="/donate" className="footer-giving-pill">
                 <span className="footer-giving-badge"><i className="fa-solid fa-hand-holding-heart" /> Give</span>
-                <span>M-Pesa Paybill: <strong>644700</strong> &bull; Acc: <strong>005003818401</strong></span>
+                <span>M-Pesa Paybill: <strong>{settings.tai_paybill || '644700'}</strong> &bull; Acc: <strong>{settings.tai_account || '005003818401'}</strong></span>
               </Link>
 
               <div className="footer-socials">

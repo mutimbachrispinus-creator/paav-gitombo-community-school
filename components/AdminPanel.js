@@ -9,6 +9,7 @@ import MediaFileInput from '@/components/MediaFileInput';
 import InlineActionButton from '@/components/InlineActionButton';
 import SignOutButton from '@/components/SignOutButton';
 import TelecomGatewayTester from '@/components/TelecomGatewayTester';
+import AdminDashboardShell from '@/components/AdminDashboardShell';
 import { getTelecomCredentials, getResendCredentials } from '@/lib/notify';
 import {
   q,
@@ -157,35 +158,203 @@ export default async function Panel({ scope, edit }) {
             </div>
           </div>
 
-          {/* QUICK NAV / JUMP BAR */}
-          <div className="admin-jump-bar" style={{ background: '#ffffff', padding: '12px 18px', borderRadius: '6px', border: '1px solid #dde2ec', marginBottom: '30px', display: 'flex', gap: '10px', flexWrap: 'wrap', fontSize: '13px', fontWeight: 600 }}>
-            <span style={{ color: '#888', alignSelf: 'center' }}>Jump To:</span>
-            <a href="#webmail" style={{ color: 'var(--primary-red)', fontWeight: 800 }}>📬 Webmail Hub</a>
-            <a href="#campuses" style={{ color: 'var(--primary-navy)' }}>🏫 Campuses</a>
-            <a href="#admins" style={{ color: 'var(--primary-navy)' }}>👥 Admins ({adminsList.length})</a>
-            <a href="#security" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>🔒 OTP Security</a>
-            <a href="#exams" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>🎓 Exam Results ({examResultsList.length})</a>
-            <a href="#parent-reviews" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>
-              💬 Parent Reviews {parentTestimonialsList.filter(t => t.status === 'pending').length > 0 && `(${parentTestimonialsList.filter(t => t.status === 'pending').length} Pending)`}
-            </a>
-            <a href="#learner-voices" style={{ color: 'var(--primary-navy)', fontWeight: 700 }}>🌟 Student Voices ({learnersList.length})</a>
-            <a href="#alumni" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>🏆 Alumni ({alumniList.length})</a>
-            <a href="#events" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>📅 Events ({eventsList.length})</a>
-            <a href="#metrics" style={{ color: 'var(--primary-navy)' }}>📊 Distinction Metrics</a>
-            <a href="#gallery" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>📸 Pictorial ({schoolLifePhotos.length})</a>
-            <a href="#fees" style={{ color: 'var(--primary-navy)', fontWeight: 700 }}>💳 School Fees</a>
-            <a href="#editor" style={{ color: 'var(--primary-navy)' }}>📝 Profile</a>
-            <a href="#leadership" style={{ color: 'var(--primary-navy)' }}>🎙️ Leadership</a>
-            <a href="#quicklinks" style={{ color: 'var(--primary-navy)' }}>⚡ Quick Links</a>
-            <a href="#videos" style={{ color: 'var(--primary-navy)' }}>🎥 Videos</a>
-            <a href="#careers" style={{ color: 'var(--primary-navy)' }}>💼 Careers ({appsList.length})</a>
-            <a href="#hero" style={{ color: 'var(--primary-navy)' }}>🖼️ Hero Sliders ({hero.length})</a>
-            <a href="#news" style={{ color: 'var(--primary-navy)', fontWeight: 700 }}>📰 News &amp; Stories ({posts.length})</a>
-            <a href="#visits" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>📅 Tours ({vis.length})</a>
-            <a href="#enquiries" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>📩 Enquiries ({enqs.length})</a>
-            <a href="#inbound" style={{ color: 'var(--primary-navy)' }}>✉️ SMS Hub</a>
-            <a href="#integrations" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>☁️ Integrations &amp; Social</a>
-          </div>
+          {/* ORGANIZED STAFF PORTAL WORKSPACE */}
+          <AdminDashboardShell
+            isScoped={Boolean(scope)}
+            stats={{
+              photosCount: schoolLifePhotos.length,
+              commentsCount: photoCommentsList.length,
+              newsCount: posts.length,
+              eventsCount: eventsList.length,
+              visitsCount: vis.length,
+              enquiriesCount: enqs.length,
+              pendingReviews: parentTestimonialsList.filter(t => t.status === 'pending').length,
+              pendingVisits: vis.filter(v => !v.status || v.status === 'pending').length,
+              pendingEnquiries: enqs.filter(e => !e.status || e.status === 'pending').length
+            }}
+          >
+            {/* 0. WEBSITE CONTENT, BANNER, HOMEPAGE TEXT & DONATE CAMPAIGN EDITOR */}
+            {!scope && (
+              <section id="site-content" className="admin-section-panel" style={{ marginBottom: '45px', background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '6px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px', flexWrap: 'wrap', gap: '12px' }}>
+                  <div>
+                    <h2 style={{ fontSize: '22px', margin: 0, color: 'var(--primary-navy)' }}>
+                      <i className="fa-solid fa-pen-ruler" style={{ color: 'var(--gold-accent)', marginRight: '8px' }} />
+                      Website Banner, Homepage Copy &amp; Donate Campaign Editor
+                    </h2>
+                    <p style={{ color: '#64748b', fontSize: '13.5px', margin: '4px 0 0' }}>
+                      Update the top announcement bar, homepage story &amp; call-to-action, fundraising tracker, M-Pesa Paybills, fundraiser flyer, and footer text live across the whole website.
+                    </p>
+                  </div>
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', fontSize: '12px' }}>
+                    <a href="#hero" className="button" style={{ background: '#f1f5f9', color: 'var(--primary-navy)', padding: '6px 12px', fontSize: '12px' }}>Hero Slides</a>
+                    <a href="#editor" className="button" style={{ background: '#f1f5f9', color: 'var(--primary-navy)', padding: '6px 12px', fontSize: '12px' }}>School Contacts &amp; Mission</a>
+                    <a href="#gallery" className="button" style={{ background: '#f1f5f9', color: 'var(--primary-navy)', padding: '6px 12px', fontSize: '12px' }}>Pictorial Photos</a>
+                  </div>
+                </div>
+
+                <form action="/api/admin/action?action=saveSiteContent" method="POST" data-admin-action="saveSiteContent" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '18px' }}>
+                  {/* GROUP A: TOP HEADER ANNOUNCEMENT BANNER */}
+                  <div style={{ gridColumn: '1 / -1', background: '#f8fafc', border: '1px solid #e2e8f0', borderLeft: '4px solid var(--primary-red)', borderRadius: '6px', padding: '16px' }}>
+                    <h3 style={{ margin: '0 0 12px', fontSize: '15px', color: 'var(--primary-navy)' }}>
+                      <i className="fa-solid fa-bullhorn" style={{ color: 'var(--primary-red)', marginRight: '8px' }} />
+                      Top Website Announcement Bar
+                    </h3>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Badge Pill Text</label>
+                        <input name="alert_pill" defaultValue={settings.alert_pill || 'CAMPAIGN UPDATE'} placeholder="CAMPAIGN UPDATE" />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0, gridColumn: 'span 2' }}>
+                        <label>Announcement Banner Message</label>
+                        <input
+                          name="alert_text"
+                          defaultValue={settings.alert_text || "Help us build Gitombo Village's first Senior School — 220+ learners thriving across ECD, Primary & Junior School."}
+                          placeholder="Enter top website banner message..."
+                        />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Banner Button Label</label>
+                        <input name="alert_cta_text" defaultValue={settings.alert_cta_text || 'Support Campaign'} placeholder="Support Campaign" />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Banner Button Link</label>
+                        <input name="alert_cta_link" defaultValue={settings.alert_cta_link || '/donate#senior-school'} placeholder="/donate#senior-school" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* GROUP B: HOMEPAGE INTRO & FINAL CTA */}
+                  <div style={{ gridColumn: '1 / -1', background: '#f8fafc', border: '1px solid #e2e8f0', borderLeft: '4px solid var(--primary-navy)', borderRadius: '6px', padding: '16px' }}>
+                    <h3 style={{ margin: '0 0 12px', fontSize: '15px', color: 'var(--primary-navy)' }}>
+                      <i className="fa-solid fa-house-flag" style={{ color: 'var(--primary-navy)', marginRight: '8px' }} />
+                      Homepage Editorial Intro, Closing Invitation &amp; Footer Summary
+                    </h3>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Homepage Intro Eyebrow Badge</label>
+                        <input name="home_intro_badge" defaultValue={settings.home_intro_badge || 'OUR SCHOOL • EST. 2014 IN GITOMBO VILLAGE'} />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Homepage Main Section Heading</label>
+                        <input name="home_intro_heading" defaultValue={settings.home_intro_heading || 'Where Rural Barriers Yield to Christ-Centered Opportunity'} />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0, gridColumn: '1 / -1' }}>
+                        <label>Homepage Lead Quote / Highlight</label>
+                        <textarea
+                          name="home_intro_lead"
+                          rows={2}
+                          defaultValue={settings.home_intro_lead || '“What began as three children and one teacher inside a small iron-sheet classroom now anchors hope for over 220 learners and their entire community.”'}
+                        />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0, gridColumn: '1 / -1' }}>
+                        <label>Homepage Story Paragraph</label>
+                        <textarea
+                          name="home_intro_body"
+                          rows={3}
+                          defaultValue={settings.home_intro_body || "Founded in 2014 in Gitombo 'B', Komothai, Kiambu County by Wanjiru Mukunga, PAAV-Gitombo removes financial barriers to education through daily nutritious meals, clean water, CBC textbooks, ICT literacy, spiritual mentorship, and 100% high school & college scholarships."}
+                        />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Homepage Bottom CTA Eyebrow</label>
+                        <input name="home_cta_eyebrow" defaultValue={settings.home_cta_eyebrow || 'BECOME A PART OF OUR VICTORY STORY'} />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Homepage Bottom CTA Heading</label>
+                        <input name="home_cta_title" defaultValue={settings.home_cta_title || `Admissions Open for ${new Date().getFullYear()} – ${new Date().getFullYear() + 1}`} />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0, gridColumn: '1 / -1' }}>
+                        <label>Homepage Bottom CTA Description</label>
+                        <textarea
+                          name="home_cta_desc"
+                          rows={2}
+                          defaultValue={settings.home_cta_desc || 'Experience a caring Christian community raising scholars, innovators, and godly leaders from Baby Class through Junior School.'}
+                        />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0, gridColumn: '1 / -1' }}>
+                        <label>Footer Institutional Summary</label>
+                        <textarea
+                          name="footer_summary"
+                          rows={2}
+                          defaultValue={settings.footer_summary || "Registered Community Primary & Junior School located in Gitombo 'B', Komothai, Kiambu County (Kenya). Nurturing excellence from ECDE through Grade 9 with daily meals, ICT literacy, spiritual mentorship, and 100% high school scholarships."}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* GROUP C: SENIOR SCHOOL CAMPAIGN, M-PESA PAYBILLS & FLYER */}
+                  <div style={{ gridColumn: '1 / -1', background: '#fffbeb', border: '1px solid #fde68a', borderLeft: '4px solid var(--gold-accent)', borderRadius: '6px', padding: '16px' }}>
+                    <h3 style={{ margin: '0 0 12px', fontSize: '15px', color: 'var(--primary-navy)' }}>
+                      <i className="fa-solid fa-hand-holding-heart" style={{ color: 'var(--primary-red)', marginRight: '8px' }} />
+                      Donate Page, Senior School Campaign &amp; M-Pesa Paybill Details
+                    </h3>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Campaign Title</label>
+                        <input name="campaign_title" defaultValue={settings.campaign_title || "Help Build Gitombo Village's First Senior School"} />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Target Goal (KES Numeric)</label>
+                        <input name="campaign_target_kes" type="number" min="1" defaultValue={settings.campaign_target_kes || '15000000'} />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Amount Raised So Far (KES Numeric)</label>
+                        <input name="campaign_raised_kes" type="number" min="0" defaultValue={settings.campaign_raised_kes || '6850000'} />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0, gridColumn: '1 / -1' }}>
+                        <label>Campaign Goal Description</label>
+                        <textarea
+                          name="campaign_goal_desc"
+                          rows={2}
+                          defaultValue={settings.campaign_goal_desc || 'Our pioneer Grade 9 graduates transition to Senior School soon. Partner with us to construct permanent science laboratories, classrooms, and computer labs.'}
+                        />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Tai SACCO Paybill Number</label>
+                        <input name="tai_paybill" defaultValue={settings.tai_paybill || '644700'} />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Tai SACCO Account Number</label>
+                        <input name="tai_account" defaultValue={settings.tai_account || '005003818401'} />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Equity Bank Paybill Number</label>
+                        <input name="equity_paybill" defaultValue={settings.equity_paybill || '247247'} />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Equity Bank Account Number</label>
+                        <input name="equity_account" defaultValue={settings.equity_account || '0721674622'} />
+                      </div>
+                      <div className="form-group" style={{ marginBottom: 0, gridColumn: '1 / -1' }}>
+                        <label>International / ColoradoGives Donation Link</label>
+                        <input name="donate_international_url" defaultValue={settings.donate_international_url || 'https://www.coloradogives.org/donate/Paav-gitombo'} />
+                      </div>
+                      <MediaFileInput
+                        name="donate_flyer_image_file"
+                        accept="image/*"
+                        type="image"
+                        maxSizeMB={50}
+                        label="Upload New Donate Campaign Flyer Image"
+                        helpText="Optional: upload a replacement fundraiser poster shown on the Donate page"
+                      />
+                      <div className="form-group" style={{ marginBottom: 0 }}>
+                        <label>Or Donate Flyer Image URL</label>
+                        <input name="donate_flyer_image" defaultValue={settings.donate_flyer_image || '/images/campus/senior-fundraiser-flyer.jpg'} />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', gap: '12px', alignItems: 'center' }}>
+                    <FormSubmitButton
+                      label="Save All Website Content & Sync Live"
+                      pendingLabel="Saving & Syncing..."
+                      successLabel="✓ Website Updated Live!"
+                      variant="gold"
+                    />
+                  </div>
+                </form>
+              </section>
+            )}
 
           {/* 1. CAMPUSES & CATEGORIES DATA (POPULATION, RATIOS, LEVELS, LOCATION, BRANCH ADMIN) */}
           {!scope && (
@@ -3341,8 +3510,10 @@ export default async function Panel({ scope, edit }) {
                 </table>
               </div>
             )}
+          </section>
 
-            <div id="enquiries" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '15px', paddingTop: '10px', borderTop: '1px solid #edf2f7' }}>
+          <section id="enquiries" className="admin-section-panel" style={{ marginBottom: '45px', background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '6px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '15px' }}>
               <div>
                 <h2 style={{ fontSize: '22px', margin: 0, color: 'var(--primary-navy)' }}>
                   <i className="fa-regular fa-envelope" style={{ color: 'var(--gold-accent)', marginRight: '8px' }} />
@@ -3538,7 +3709,7 @@ export default async function Panel({ scope, edit }) {
             </p>
 
             {/* EMBEDDED GMAIL-STYLE WEBMAIL CLIENT */}
-            <div style={{ marginBottom: '35px' }}>
+            <div style={{ marginBottom: '10px' }}>
               <WebmailClient
                 inboundEmails={inboundEmails}
                 commLogs={commLogs}
@@ -3547,9 +3718,11 @@ export default async function Panel({ scope, edit }) {
                 currentAdminEmail="admin@paavgitomboschool.com"
               />
             </div>
+          </section>
 
-            {/* INTEGRATIONS & CLOUD PLATFORM STATUS (TURSO, RESEND, AFRICA'S TALKING) */}
-            <div id="integrations" style={{ marginBottom: '35px' }}>
+          {/* INTEGRATIONS & CLOUD PLATFORM STATUS (TURSO, RESEND, AFRICA'S TALKING) & SOCIAL MEDIA */}
+          <section id="integrations" className="admin-section-panel" style={{ marginBottom: '45px', background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '6px' }}>
+            <div style={{ marginBottom: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '15px', flexWrap: 'wrap', gap: '10px' }}>
                 <h3 style={{ fontSize: '20px', margin: 0, color: 'var(--primary-navy)' }}>
                   <i className="fa-solid fa-cloud-arrow-up" style={{ color: 'var(--primary-red)', marginRight: '10px' }} />
@@ -3717,9 +3890,11 @@ export default async function Panel({ scope, edit }) {
                 </form>
               </div>
             </div>
+          </section>
 
-            <div id="inbound">
-              <h3 style={{ fontSize: '18px', margin: '20px 0 10px', color: 'var(--primary-navy)' }}>
+          <section id="inbound" className="admin-section-panel" style={{ marginBottom: '45px', background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '6px' }}>
+            <div>
+              <h3 style={{ fontSize: '18px', margin: '0 0 10px', color: 'var(--primary-navy)' }}>
                 <i className="fa-solid fa-headset" style={{ color: 'var(--primary-red)', marginRight: '8px' }} />
                 Telecom SMS Gateways &amp; Real-Time Telemetry
               </h3>
@@ -3839,6 +4014,7 @@ export default async function Panel({ scope, edit }) {
               </div>
             )}
           </section>
+          </AdminDashboardShell>
         </div>
       </div>
     </main>

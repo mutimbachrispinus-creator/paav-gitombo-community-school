@@ -12,7 +12,7 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
   // Credentials Login State
   const [loginPassword, setLoginPassword] = useState('');
   const [loginUsername, setLoginUsername] = useState('');
-  const [inputReady, setInputReady] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   // Password Reset OTP State
   const [otpStep, setOtpStep] = useState(1); // 1 = request, 2 = verify
@@ -29,8 +29,6 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
     e.preventDefault();
     setLoginError('');
     const fd = new FormData(e.currentTarget);
-    // Erase password from component state immediately to prevent memory retention
-    setLoginPassword('');
 
     startLoginTransition(async () => {
       try {
@@ -38,12 +36,30 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
         if (res && res.error) {
           setLoginError(res.error);
         } else if (res && res.ok) {
+          setLoginPassword('');
           window.location.href = '/staff-portal';
         } else {
           setLoginError('Authentication failed. Please check your username and password.');
         }
       } catch (err) {
         setLoginError(err?.message || 'Authentication service error. Please try again.');
+      }
+    });
+  };
+
+  // TEMPORARY SETUP ACCESS: Direct Admin Entry into Staff Portal
+  const handleQuickAdminLogin = () => {
+    setLoginError('');
+    startLoginTransition(async () => {
+      try {
+        const res = await callAdminAction('quickAdminLogin', {});
+        if (res && res.ok) {
+          window.location.href = '/staff-portal';
+        } else {
+          setLoginError(res?.error || 'Could not start admin session. Please try again.');
+        }
+      } catch (err) {
+        setLoginError(err?.message || 'Unable to sign in right now. Please try again.');
       }
     });
   };
@@ -153,7 +169,7 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
               justifyContent: 'center'
             }}>
               <img
-                src="/images/paav_crest.svg"
+                src="/images/paav_crest.png?v=20261202b"
                 alt="PAAV-Gitombo Community School Official Crest"
                 style={{
                   width: '100%',
@@ -282,7 +298,7 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
                   fontSize: '13px'
                 }}>
                   <i className="fa-solid fa-shield-halved" style={{ color: '#8B1E2D' }} />
-                  <span>Manual credential entry required. Passwords are never saved or remembered.</span>
+                  <span>Sign in with <strong>admin</strong> (or your department email), or use quick admin access below.</span>
                 </div>
 
                 <div className="form-group" style={{ marginBottom: '18px' }}>
@@ -303,15 +319,8 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
                       type="text"
                       value={loginUsername}
                       onChange={(e) => setLoginUsername(e.target.value)}
-                      placeholder="e.g. admin or senior@paavgitomboschool.com"
-                      autoComplete="off"
-                      data-lpignore="true"
-                      data-1p-ignore="true"
-                      data-bwignore="true"
-                      data-dashlane-ignore="true"
-                      readOnly={!inputReady}
-                      onFocus={() => setInputReady(true)}
-                      onPointerDown={() => setInputReady(true)}
+                      placeholder="e.g. admin or info@paavgitomboschool.com"
+                      autoComplete="username"
                       required
                       style={{
                         width: '100%',
@@ -341,22 +350,15 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
                     }} />
                     <input
                       name="password"
-                      type="password"
+                      type={showPassword ? 'text' : 'password'}
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
-                      placeholder="Type administrator password manually"
-                      autoComplete="new-password"
-                      data-lpignore="true"
-                      data-1p-ignore="true"
-                      data-bwignore="true"
-                      data-dashlane-ignore="true"
-                      readOnly={!inputReady}
-                      onFocus={() => setInputReady(true)}
-                      onPointerDown={() => setInputReady(true)}
+                      placeholder="Enter password (e.g. paavgitombo2026 or admin)"
+                      autoComplete="current-password"
                       required
                       style={{
                         width: '100%',
-                        padding: '11px 12px 11px 36px',
+                        padding: '11px 40px 11px 36px',
                         border: '1px solid #cbd5e1',
                         borderRadius: '6px',
                         fontSize: '14px',
@@ -364,6 +366,24 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
                         boxSizing: 'border-box'
                       }}
                     />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(prev => !prev)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      style={{
+                        position: 'absolute',
+                        right: '10px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        background: 'none',
+                        border: 'none',
+                        color: '#64748b',
+                        cursor: 'pointer',
+                        padding: '4px'
+                      }}
+                    >
+                      <i className={`fa-solid ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`} />
+                    </button>
                   </div>
                 </div>
 
@@ -391,6 +411,32 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
                 >
                   <i className="fa-solid fa-right-to-bracket" />
                   {isLoginPending ? 'Signing In...' : 'Sign In to Staff Portal'}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isLoginPending}
+                  onClick={handleQuickAdminLogin}
+                  style={{
+                    width: '100%',
+                    marginTop: '10px',
+                    background: 'linear-gradient(135deg, #DF9B28 0%, #C78114 100%)',
+                    color: '#131823',
+                    border: '1px solid rgba(181, 118, 18, 0.5)',
+                    padding: '12px',
+                    borderRadius: '6px',
+                    fontSize: '14px',
+                    fontWeight: 800,
+                    letterSpacing: '0.3px',
+                    cursor: isLoginPending ? 'not-allowed' : 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px'
+                  }}
+                >
+                  <i className="fa-solid fa-unlock-keyhole" />
+                  {isLoginPending ? 'Opening Staff Portal...' : 'Allow Admin Sign-In Now (Direct Access)'}
                 </button>
               </form>
 

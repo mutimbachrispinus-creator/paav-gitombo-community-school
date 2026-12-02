@@ -1,6 +1,7 @@
 import Page from '@/components/Page';
 import Link from 'next/link';
 import PictorialGallery from '@/components/PictorialGallery';
+import PhotoEngagementBar from '@/components/PhotoEngagementBar';
 import { S, getExamResults, getPhotos, getLeadershipMessages, getYearsOfExistence } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -107,6 +108,16 @@ export default async function About() {
                 <p style={{ fontSize: '14.5px', color: '#444', lineHeight: 1.7, margin: 0, whiteSpace: 'pre-line' }}>
                   {lm.message}
                 </p>
+                <div style={{ marginTop: '14px', marginLeft: '-24px', marginRight: '-24px', marginBottom: '-24px' }}>
+                  <PhotoEngagementBar
+                    photoKey={`leadership:${lm.id}`}
+                    image={lm.image || '/images/campus/page-header-students.png'}
+                    title={lm.name}
+                    caption={lm.quote || lm.message?.slice(0, 180) || ''}
+                    category={lm.role || 'Leadership'}
+                    compact={true}
+                  />
+                </div>
               </div>
             ))}
           </div>

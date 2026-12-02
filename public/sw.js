@@ -1,12 +1,13 @@
-const CACHE_NAME = 'paav-gitombo-v1';
+const CACHE_NAME = 'paav-gitombo-v3';
 const STATIC_ASSETS = [
   '/manifest.json',
-  '/favicon.ico?v=20261129',
-  '/icon.png?v=20261129',
-  '/images/pwa_icon_192.png?v=20261129',
-  '/images/pwa_icon_512.png?v=20261129',
-  '/images/pwa_maskable_192.png?v=20261129',
-  '/images/pwa_maskable_512.png?v=20261129',
+  '/favicon.ico?v=20261202b',
+  '/icon.png?v=20261202b',
+  '/images/pwa_icon_192.png?v=20261202b',
+  '/images/pwa_icon_512.png?v=20261202b',
+  '/images/pwa_maskable_192.png?v=20261202b',
+  '/images/pwa_maskable_512.png?v=20261202b',
+  '/images/paav_crest.png?v=20261202b',
   '/images/paav_crest.svg'
 ];
 

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Page from '@/components/Page';
 import CampusExplorer from '@/components/CampusExplorer';
+import PhotoEngagementBar from '@/components/PhotoEngagementBar';
 import { S, getYearsOfExistence } from '@/lib/db';
 
 export const metadata = {
@@ -149,6 +150,13 @@ export default async function FacilitiesPage() {
                   ))}
                 </ul>
               </div>
+              <PhotoEngagementBar
+                photoKey={`facility:${f.id}`}
+                image={f.image}
+                title={f.title}
+                caption={f.desc}
+                category={f.tag || 'Campus Facility'}
+              />
             </div>
           ))}
         </div>

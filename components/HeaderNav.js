@@ -76,10 +76,10 @@ export default function HeaderNav({
           <div className="disd-alert-strip">
             <div className="wrapper disd-alert-inner">
               <div className="disd-alert-msg">
-                <span className="disd-alert-pill">CAMPAIGN UPDATE</span>
-                <span>Help us build Gitombo Village&apos;s first Senior School &mdash; 220+ learners thriving across ECD, Primary &amp; Junior School.</span>
-                <Link href="/donate#senior-school" className="disd-alert-cta">
-                  Support Campaign &rarr;
+                <span className="disd-alert-pill">{settings.alert_pill || 'CAMPAIGN UPDATE'}</span>
+                <span>{settings.alert_text || "Help us build Gitombo Village's first Senior School — 220+ learners thriving across ECD, Primary & Junior School."}</span>
+                <Link href={settings.alert_cta_link || '/donate#senior-school'} className="disd-alert-cta">
+                  {settings.alert_cta_text || 'Support Campaign'} &rarr;
                 </Link>
               </div>
               <button
@@ -99,9 +99,9 @@ export default function HeaderNav({
           <div className="wrapper topbar-inner">
             <div className="topbar-announcement">
               <span className="topbar-pulse-dot" aria-hidden="true" />
-              <span>Gitombo &apos;B&apos;, Kiambu County</span>
+              <span>{settings.location || "Gitombo 'B', Kiambu County"}</span>
               <span className="topbar-sep">&bull;</span>
-              <span>Mon – Fri: 8:00 AM – 6:00 PM</span>
+              <span>{settings.hours || 'Mon – Fri: 8:00 AM – 6:00 PM'}</span>
             </div>
 
             <div className="top-nav">
@@ -172,7 +172,7 @@ export default function HeaderNav({
             <Link href="/" className="brand-logo" title="PAAV-Gitombo Community School - More Than Academics">
               <div className="brand-crest-container">
                 <img
-                  src="/images/paav_crest.svg"
+                  src="/images/paav_crest.png?v=20261202b"
                   alt="PAAV-Gitombo Community School Official Crest"
                   className="brand-crest-img"
                 />
@@ -351,7 +351,7 @@ export default function HeaderNav({
         <div className="drawer-top">
           <div className="drawer-brand">
             <img
-              src="/images/paav_crest.svg"
+              src="/images/paav_crest.png?v=20261202b"
               alt="PAAV-Gitombo Community School Crest"
               className="drawer-crest"
             />

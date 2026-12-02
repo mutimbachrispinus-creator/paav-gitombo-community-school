@@ -57,33 +57,42 @@ export default async function DonatePage() {
               Urgent Capital Campaign
             </span>
             <h3 style={{ color: '#ffffff', fontSize: '26px', fontWeight: 800, marginBottom: '14px', lineHeight: 1.3 }}>
-              Building the PAAV Senior School (Grades 10–12)
+              {s.campaign_title || 'Building the PAAV Senior School (Grades 10–12)'}
             </h3>
             <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '15px', lineHeight: 1.7, marginBottom: '20px' }}>
-              In line with Kenya&apos;s Competency Based Education (CBE) transition, our learners need equipped classrooms, STEM laboratories, and creative arts facilities right here in Gitombo. Your contribution directly funds bricks, roofing, lab apparatus, and student bursaries.
+              {s.campaign_goal_desc ||
+                "In line with Kenya's Competency Based Education (CBE) transition, our learners need equipped classrooms, STEM laboratories, and creative arts facilities right here in Gitombo. Your contribution directly funds bricks, roofing, lab apparatus, and student bursaries."}
             </p>
             <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
               <a href="#giving-channels" className="btn-primary" style={{ background: '#ffffff', color: 'var(--primary-red)', fontWeight: 800, padding: '12px 24px' }}>
                 <i className="fa-solid fa-hand-holding-heart" style={{ marginRight: '8px' }} /> Give via M-Pesa / Bank
               </a>
-              <a href={s.social_partner || 'https://www.coloradogives.org/organization/HopeGitombo'} target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ borderColor: 'rgba(255,255,255,0.7)', color: '#ffffff', padding: '12px 24px' }}>
+              <a href={s.donate_international_url || s.social_partner || 'https://www.coloradogives.org/donate/Paav-gitombo'} target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ borderColor: 'rgba(255,255,255,0.7)', color: '#ffffff', padding: '12px 24px' }}>
                 <i className="fa-solid fa-globe" style={{ marginRight: '8px' }} /> International 501(c)(3) Giving
               </a>
             </div>
           </div>
           <div style={{ textAlign: 'center' }}>
-            <Image
-              src="/images/campus/senior-fundraiser-flyer.jpg"
+            <img
+              src={s.donate_flyer_image || '/images/campus/senior-fundraiser-flyer.jpg'}
               alt="PAAV Senior School Fundraiser Flyer"
-              width={450}
-              height={320}
               style={{ width: '100%', height: 'auto', maxHeight: '380px', objectFit: 'contain', borderRadius: '8px', background: 'rgba(0,0,0,0.2)' }}
             />
           </div>
         </div>
 
         {/* INTERACTIVE DONATE & SPONSORSHIP HUB */}
-        <DonateInteractiveHub partnerUrl={s.social_partner || 'https://www.coloradogives.org/organization/HopeGitombo'} />
+        <DonateInteractiveHub
+          partnerUrl={s.donate_international_url || s.social_partner || 'https://www.coloradogives.org/donate/Paav-gitombo'}
+          initialTarget={Number(s.campaign_target_kes) || 15000000}
+          initialRaised={Number(s.campaign_raised_kes) || 6850000}
+          campaignFundTitle={s.campaign_title || 'PAAV Senior School Construction Fund'}
+          campaignGoalDesc={s.campaign_goal_desc || 'Goal: Construct 4 Senior Classrooms, Integrated Science Lab & STEM Workshop'}
+          taiPaybill={s.tai_paybill || '644700'}
+          taiAccount={s.tai_account || '005003818401'}
+          equityPaybill={s.equity_paybill || '247247'}
+          equityAccount={s.equity_account || '0721674622'}
+        />
 
         {/* GIVING CHANNELS */}
         <h3 id="giving-channels" style={{ marginBottom: '10px' }}>Convenient Ways to Give</h3>
@@ -126,11 +135,11 @@ export default async function DonatePage() {
             <div style={{ background: '#ffffff', borderRadius: '8px', padding: '16px', border: '1px solid var(--border-grey)', marginBottom: '18px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #f0f0f0' }}>
                 <span style={{ color: 'var(--text-muted)', fontSize: '14px' }}>Business No. (Paybill):</span>
-                <strong style={{ fontSize: '17px', color: 'var(--primary-red)', letterSpacing: '1px' }}>644700</strong>
+                <strong style={{ fontSize: '17px', color: 'var(--primary-red)', letterSpacing: '1px' }}>{s.tai_paybill || '644700'}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0' }}>
                 <span style={{ color: 'var(--text-muted)', fontSize: '14px' }}>Account No.:</span>
-                <strong style={{ fontSize: '16px', color: 'var(--text-dark)', letterSpacing: '0.5px' }}>005003818401</strong>
+                <strong style={{ fontSize: '16px', color: 'var(--text-dark)', letterSpacing: '0.5px' }}>{s.tai_account || '005003818401'}</strong>
               </div>
               <div style={{ padding: '6px 0', fontSize: '12px', color: 'var(--text-muted)', fontStyle: 'italic' }}>
                 Account Name: PAAV Gitombo Community School
@@ -181,11 +190,11 @@ export default async function DonatePage() {
             <div style={{ background: '#ffffff', borderRadius: '8px', padding: '16px', border: '1px solid var(--border-grey)', marginBottom: '18px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #f0f0f0' }}>
                 <span style={{ color: 'var(--text-muted)', fontSize: '14px' }}>Business No. (Paybill):</span>
-                <strong style={{ fontSize: '17px', color: 'var(--primary-red)', letterSpacing: '1px' }}>247247</strong>
+                <strong style={{ fontSize: '17px', color: 'var(--primary-red)', letterSpacing: '1px' }}>{s.equity_paybill || '247247'}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0' }}>
                 <span style={{ color: 'var(--text-muted)', fontSize: '14px' }}>Account No.:</span>
-                <strong style={{ fontSize: '16px', color: 'var(--text-dark)', letterSpacing: '0.5px' }}>0721674622</strong>
+                <strong style={{ fontSize: '16px', color: 'var(--text-dark)', letterSpacing: '0.5px' }}>{s.equity_account || '0721674622'}</strong>
               </div>
               <div style={{ padding: '6px 0', fontSize: '12px', color: 'var(--text-muted)', fontStyle: 'italic' }}>
                 Account Name: PAAV Gitombo Community School

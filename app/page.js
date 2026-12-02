@@ -3,6 +3,7 @@ import Slider from '@/components/Slider';
 import VmvSlideshow from '@/components/VmvSlideshow';
 import VideoShowcase from '@/components/VideoShowcase';
 import PictorialGallery from '@/components/PictorialGallery';
+import PhotoEngagementBar from '@/components/PhotoEngagementBar';
 import AnimatedWordPlay from '@/components/AnimatedWordPlay';
 import AudienceRoleHub from '@/components/AudienceRoleHub';
 import InteractiveMinistryTabs from '@/components/InteractiveMinistryTabs';
@@ -379,48 +380,67 @@ export default async function Home({ searchParams }) {
       {/* OUR SCHOOL INTRODUCTION & SENIOR SCHOOL CAMPAIGN SPOTLIGHT */}
       <section className="text-component">
         <div className="wrapper">
-          <span className="lead-badge reveal-on-scroll">OUR SCHOOL &bull; EST. 2014 IN GITOMBO VILLAGE</span>
+          <span className="lead-badge reveal-on-scroll">
+            {st.home_intro_badge || 'OUR SCHOOL • EST. 2014 IN GITOMBO VILLAGE'}
+          </span>
           <h2 className="reveal-on-scroll">
-            Transforming Lives, One Child at a Time &ndash; Raising Godly{' '}
-            <AnimatedWordPlay words={['Leaders', 'Scholars', 'Innovators', 'Stewards', 'Visionaries']} />
+            {st.home_intro_heading ? (
+              st.home_intro_heading
+            ) : (
+              <>
+                Transforming Lives, One Child at a Time &ndash; Raising Godly{' '}
+                <AnimatedWordPlay words={['Leaders', 'Scholars', 'Innovators', 'Stewards', 'Visionaries']} />
+              </>
+            )}
           </h2>
           <div className="gold-divider reveal-on-scroll" />
           <p className="lead scroll-word-reveal">
-            At PAAV-Gitombo Community School, education goes beyond classrooms &mdash; it is a ministry of hope. Birthed from the vision of Gitombo native Wanjiru Mukunga in 2003 and opened in 2014 with just three learners and one teacher in a small mabati classroom, the school has grown to over 220+ children and 20+ dedicated teachers and staff.
+            {st.home_intro_lead ||
+              'At PAAV-Gitombo Community School, education goes beyond classrooms — it is a ministry of hope. Birthed from the vision of Gitombo native Wanjiru Mukunga in 2003 and opened in 2014 with just three learners and one teacher in a small mabati classroom, the school has grown to over 220+ children and 20+ dedicated teachers and staff.'}
           </p>
           <p className="body-text scroll-word-reveal" style={{ fontSize: '16.5px', lineHeight: 1.85, color: '#475569' }}>
-            Officially registered in 2022 as <strong>PAAV-Gitombo Community Primary and Junior School</strong>, we deliver Kenya&apos;s Competency-Based Curriculum (CBC) across <strong>ECD Education</strong>, <strong>Primary School</strong>, and <strong>Junior School</strong>. Our approach is holistic: we provide academic excellence, nurture spiritual growth, and encourage learners to explore their talents through music, sports, Thursday debates, ICT computer training, and 4K agriculture. By ensuring each child receives nutritious daily meals and textbooks, we remove barriers that often hinder education in rural communities.
+            {st.home_intro_body ||
+              "Officially registered in 2022 as PAAV-Gitombo Community Primary and Junior School, we deliver Kenya's Competency-Based Curriculum (CBC) across ECD Education, Primary School, and Junior School. Our approach is holistic: we provide academic excellence, nurture spiritual growth, and encourage learners to explore their talents through music, sports, Thursday debates, ICT computer training, and 4K agriculture. By ensuring each child receives nutritious daily meals and textbooks, we remove barriers that often hinder education in rural communities."}
           </p>
 
           {/* SENIOR SCHOOL CAPITAL CAMPAIGN SPOTLIGHT CARD */}
-          <div className="home-campaign-spotlight reveal-on-scroll">
-            <div className="hcs-left">
-              <span className="hcs-eyebrow">
-                <i className="fa-solid fa-seedling" /> FLAGSHIP CAPITAL CAMPAIGN
-              </span>
-              <h3>Help Build Gitombo Village&apos;s First Senior School</h3>
-              <p>
-                Join friends and partners worldwide to ensure zero Grade 9 graduates drop out for lack of fees. Support classroom construction, STEM labs, or sponsor a scholar directly via M-Pesa (<strong>644700</strong>) or US 501(c)(3).
-              </p>
-            </div>
-            <div className="hcs-right">
-              <div className="hcs-progress-head">
-                <strong>KES 6,850,000 Raised</strong>
-                <span>46% of KES 15M Goal</span>
+          {(() => {
+            const targetKes = Math.max(1, Number(st.campaign_target_kes) || 15000000);
+            const raisedKes = Math.max(0, Number(st.campaign_raised_kes) || 6850000);
+            const pct = Math.min(100, Math.round((raisedKes / targetKes) * 100));
+            const taiPaybill = st.tai_paybill || '644700';
+            return (
+              <div className="home-campaign-spotlight reveal-on-scroll">
+                <div className="hcs-left">
+                  <span className="hcs-eyebrow">
+                    <i className="fa-solid fa-seedling" /> FLAGSHIP CAPITAL CAMPAIGN
+                  </span>
+                  <h3>{st.campaign_title || "Help Build Gitombo Village's First Senior School"}</h3>
+                  <p>
+                    {st.campaign_goal_desc ||
+                      `Join friends and partners worldwide to ensure zero Grade 9 graduates drop out for lack of fees. Support classroom construction, STEM labs, or sponsor a scholar directly via M-Pesa (${taiPaybill}) or US 501(c)(3).`}
+                  </p>
+                </div>
+                <div className="hcs-right">
+                  <div className="hcs-progress-head">
+                    <strong>KES {raisedKes.toLocaleString()} Raised</strong>
+                    <span>{pct}% of KES {(targetKes / 1000000).toFixed(targetKes % 1000000 === 0 ? 0 : 1)}M Goal</span>
+                  </div>
+                  <div className="hcs-progress-track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+                    <div className="hcs-progress-fill" style={{ width: `${pct}%` }} />
+                  </div>
+                  <div className="hcs-actions">
+                    <Link href="/donate" className="button button-gold" style={{ padding: '11px 22px', fontSize: '13px', borderRadius: '999px' }}>
+                      <i className="fa-solid fa-hand-holding-heart" /> Donate or Sponsor
+                    </Link>
+                    <Link href="/facilities#virtual-campus-tour" className="hcs-tour-link">
+                      Explore Future Wing &rarr;
+                    </Link>
+                  </div>
+                </div>
               </div>
-              <div className="hcs-progress-track" role="progressbar" aria-valuenow={46} aria-valuemin={0} aria-valuemax={100}>
-                <div className="hcs-progress-fill" style={{ width: '46%' }} />
-              </div>
-              <div className="hcs-actions">
-                <Link href="/donate" className="button button-gold" style={{ padding: '11px 22px', fontSize: '13px', borderRadius: '999px' }}>
-                  <i className="fa-solid fa-hand-holding-heart" /> Donate or Sponsor
-                </Link>
-                <Link href="/facilities#virtual-campus-tour" className="hcs-tour-link">
-                  Explore Future Wing &rarr;
-                </Link>
-              </div>
-            </div>
-          </div>
+            );
+          })()}
         </div>
       </section>
 
@@ -458,6 +478,13 @@ export default async function Home({ searchParams }) {
                   Academic Curriculum <i className="fa-solid fa-arrow-right-long" />
                 </Link>
               </div>
+              <PhotoEngagementBar
+                photoKey="pillar:minds"
+                image="/images/campus/our-school-1.png"
+                title="Minds – CBC Excellence"
+                category="Pillar I"
+                compact={true}
+              />
             </div>
 
             {/* PILLAR 2: HEARTS */}
@@ -478,6 +505,13 @@ export default async function Home({ searchParams }) {
                   Meals &amp; Ministries <i className="fa-solid fa-arrow-right-long" />
                 </Link>
               </div>
+              <PhotoEngagementBar
+                photoKey="pillar:hearts"
+                image="/images/campus/club-agriculture.jpg"
+                title="Hearts – Daily Meals & Care"
+                category="Pillar II"
+                compact={true}
+              />
             </div>
 
             {/* PILLAR 3: BODIES */}
@@ -498,6 +532,13 @@ export default async function Home({ searchParams }) {
                   Sports Fixtures &amp; Clubs <i className="fa-solid fa-arrow-right-long" />
                 </Link>
               </div>
+              <PhotoEngagementBar
+                photoKey="pillar:bodies"
+                image="/images/campus/sports-exercise.jpg"
+                title="Bodies – Sports & Adventure"
+                category="Pillar III"
+                compact={true}
+              />
             </div>
 
             {/* PILLAR 4: SOULS */}
@@ -518,6 +559,13 @@ export default async function Home({ searchParams }) {
                   Christian Ethos <i className="fa-solid fa-arrow-right-long" />
                 </Link>
               </div>
+              <PhotoEngagementBar
+                photoKey="pillar:souls"
+                image="/images/campus/hero-prayer.jpg"
+                title="Souls – Christian Character"
+                category="Pillar IV"
+                compact={true}
+              />
             </div>
           </div>
         </div>
@@ -591,6 +639,14 @@ export default async function Home({ searchParams }) {
                     </Link>
                   </div>
                 </div>
+                <PhotoEngagementBar
+                  photoKey={`school:${s.slug || s.id}`}
+                  image={s.image || '/images/campus/hero-prayer.jpg'}
+                  title={String(s.name || '')}
+                  caption={String(s.tagline || '')}
+                  category={String(s.category || 'CBC Level')}
+                  compact={true}
+                />
               </div>
             ))}
           </div>
@@ -618,7 +674,7 @@ export default async function Home({ searchParams }) {
             <PictorialGallery
               photos={schoolLifePhotos}
               compact={true}
-              maxCompactItems={9}
+              maxCompactItems={12}
               fullPictorialHref="/pictorial"
               fullPictorialLabel="Explore Full School Pictorial"
             />
@@ -640,6 +696,16 @@ export default async function Home({ searchParams }) {
                 <div className="director-frame-badge">
                   <i className="fa-solid fa-award" style={{ marginRight: '8px', color: 'var(--gold-accent)' }} />
                   {years} Years of Existence
+                </div>
+                <div style={{ marginTop: '12px', borderRadius: '12px', overflow: 'hidden', border: '1px solid #e2e8f0' }}>
+                  <PhotoEngagementBar
+                    photoKey={`leadership:${primaryLeader.id || 'primary'}`}
+                    image={primaryLeader.image || '/images/campus/page-header-students.png'}
+                    title={primaryLeader.name}
+                    caption={primaryLeader.quote || ''}
+                    category={primaryLeader.role || 'Leadership'}
+                    compact={true}
+                  />
                 </div>
               </div>
 
@@ -803,6 +869,14 @@ export default async function Home({ searchParams }) {
                       {p.created ? p.created.slice(0, 10) : '2026-11-01'}
                     </span>
                   </div>
+                  <PhotoEngagementBar
+                    photoKey={`news:${p.slug || p.id}`}
+                    image={p.image || '/images/campus/our-school-1.png'}
+                    title={p.title}
+                    caption={p.body ? p.body.slice(0, 200) : ''}
+                    category={p.category || p.sname || 'School News'}
+                    compact={true}
+                  />
                 </div>
               ))}
             </div>
@@ -1144,6 +1218,14 @@ export default async function Home({ searchParams }) {
                     )}
                   </div>
                 </div>
+                <PhotoEngagementBar
+                  photoKey={`student:${l.id || idx}`}
+                  image={l.photo_url || '/images/campus/founder-students.jpg'}
+                  title={`${l.name} — ${l.grade_or_class}`}
+                  caption={l.comment}
+                  category="Student Voice"
+                  compact={true}
+                />
               </div>
             ))}
           </div>
@@ -1263,6 +1345,14 @@ export default async function Home({ searchParams }) {
                       </div>
                     )}
                   </div>
+                  <PhotoEngagementBar
+                    photoKey={`alumni:${a.id || idx}`}
+                    image={a.image_url || '/images/campus/founder-students.jpg'}
+                    title={a.name}
+                    caption={a.quote || a.story?.slice(0, 180) || ''}
+                    category={a.grad_year || 'Alumni'}
+                    compact={true}
+                  />
                 </div>
               ))}
             </div>
@@ -1283,6 +1373,16 @@ export default async function Home({ searchParams }) {
                 <Link href="/co-curricular" className="button button-gold">
                   Explore Clubs &amp; Programs
                 </Link>
+                <div style={{ marginTop: '14px', borderRadius: '10px', overflow: 'hidden' }}>
+                  <PhotoEngagementBar
+                    photoKey="spotlight:clubs"
+                    image="/images/campus/club-music.png"
+                    title="Music, 4K Agriculture, Debate, Chess & ICT"
+                    category="Extracurricular Talents"
+                    dark={true}
+                    compact={true}
+                  />
+                </div>
               </div>
             </div>
 
@@ -1295,6 +1395,17 @@ export default async function Home({ searchParams }) {
                 <Link href="/donate#senior-school" className="button button-primary">
                   Click To Donate &rarr;
                 </Link>
+                <div style={{ marginTop: '14px', borderRadius: '10px', overflow: 'hidden' }}>
+                  <PhotoEngagementBar
+                    photoKey="spotlight:senior-school"
+                    image="/images/campus/grade-9-2026.jpg"
+                    title="Help Us Build a Senior School in Gitombo"
+                    category="Senior School Campaign"
+                    donateHref="/donate#senior-school"
+                    dark={true}
+                    compact={true}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -1320,7 +1431,7 @@ export default async function Home({ searchParams }) {
             display: 'inline-block',
             marginBottom: '12px'
           }}>
-            BECOME A PART OF OUR VICTORY STORY
+            {st.home_cta_eyebrow || 'BECOME A PART OF OUR VICTORY STORY'}
           </span>
           <h2 style={{
             color: '#ffffff',
@@ -1329,7 +1440,7 @@ export default async function Home({ searchParams }) {
             margin: '0 0 16px',
             letterSpacing: '-0.01em'
           }}>
-            Admissions Open for {new Date().getFullYear()} – {new Date().getFullYear() + 1}
+            {st.home_cta_title || `Admissions Open for ${new Date().getFullYear()} – ${new Date().getFullYear() + 1}`}
           </h2>
           <div className="gold-divider" style={{ margin: '0 auto 24px auto' }} />
           <p style={{
@@ -1339,7 +1450,8 @@ export default async function Home({ searchParams }) {
             margin: '0 auto 36px auto',
             lineHeight: 1.8
           }}>
-            Give your child the lifelong foundation of Christian character, rigorous academic scholarship, and holistic leadership. Applications are accepted for Playgroup through Senior High School.
+            {st.home_cta_desc ||
+              'Give your child the lifelong foundation of Christian character, rigorous academic scholarship, and holistic leadership. Applications are accepted for Playgroup through Senior High School.'}
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
             <Link href="/admissions#visit" className="button button-gold" style={{ padding: '15px 34px', fontSize: '14.5px', borderRadius: '999px' }}>

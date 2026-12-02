@@ -2,7 +2,17 @@
 
 import { useState } from 'react';
 
-export default function DonateInteractiveHub({ partnerUrl, initialTarget = 15000000, initialRaised = 6850000 }) {
+export default function DonateInteractiveHub({
+  partnerUrl,
+  initialTarget = 15000000,
+  initialRaised = 6850000,
+  campaignFundTitle = 'PAAV Senior School Construction Fund',
+  campaignGoalDesc = 'Goal: Construct 4 Senior Classrooms, Integrated Science Lab & STEM Workshop',
+  taiPaybill = '644700',
+  taiAccount = '005003818401',
+  equityPaybill = '247247',
+  equityAccount = '0721674622'
+}) {
   // Copy state
   const [copiedKey, setCopiedKey] = useState(null);
   const [showMpesaGuide, setShowMpesaGuide] = useState(false);
@@ -64,10 +74,10 @@ export default function DonateInteractiveHub({ partnerUrl, initialTarget = 15000
               Capital Campaign Progress
             </span>
             <h3 style={{ margin: '8px 0 4px', fontSize: '24px', color: 'var(--text-dark)' }}>
-              PAAV Senior School Construction Fund
+              {campaignFundTitle}
             </h3>
             <p style={{ margin: 0, fontSize: '14.5px', color: 'var(--text-muted)' }}>
-              Goal: Construct 4 Senior Classrooms, Integrated Science Lab &amp; STEM Workshop
+              {campaignGoalDesc}
             </p>
           </div>
 
@@ -195,8 +205,8 @@ export default function DonateInteractiveHub({ partnerUrl, initialTarget = 15000
             <ol style={{ margin: 0, paddingLeft: '20px', fontSize: '14px', color: '#14532D', lineHeight: 1.8 }}>
               <li>Open your <strong>M-PESA Menu</strong> (or <strong>M-PESA App</strong>).</li>
               <li>Select <strong>Lipa na M-PESA</strong> &rarr; Select <strong>Paybill</strong>.</li>
-              <li>Enter Business No.: <strong>644700</strong> (Tai Sacco) &bull; <em>or</em> <strong>247247</strong> (Equity Bank).</li>
-              <li>Enter Account No.: <strong>005003818401</strong> (for Tai Sacco) &bull; <em>or</em> <strong>0721674622</strong> (for Equity Bank).</li>
+              <li>Enter Business No.: <strong>{taiPaybill}</strong> (Tai Sacco) &bull; <em>or</em> <strong>{equityPaybill}</strong> (Equity Bank).</li>
+              <li>Enter Account No.: <strong>{taiAccount}</strong> (for Tai Sacco) &bull; <em>or</em> <strong>{equityAccount}</strong> (for Equity Bank).</li>
               <li>Enter the Amount you wish to donate.</li>
               <li>Enter your M-PESA PIN and press <strong>Send</strong>.</li>
               <li>You will receive an official Safaricom confirmation SMS acknowledging payment to <em>PAAV Gitombo Community School</em>.</li>
@@ -231,10 +241,10 @@ export default function DonateInteractiveHub({ partnerUrl, initialTarget = 15000
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f8fafc', padding: '10px 14px', borderRadius: '6px' }}>
                 <div>
                   <small style={{ color: '#64748b', display: 'block', fontSize: '11.5px' }}>Business No. (Paybill)</small>
-                  <strong style={{ fontSize: '18px', color: 'var(--primary-red)', letterSpacing: '1px' }}>644700</strong>
+                  <strong style={{ fontSize: '18px', color: 'var(--primary-red)', letterSpacing: '1px' }}>{taiPaybill}</strong>
                 </div>
                 <button
-                  onClick={() => handleCopy('644700', 'tai_paybill')}
+                  onClick={() => handleCopy(taiPaybill, 'tai_paybill')}
                   style={{
                     background: copiedKey === 'tai_paybill' ? '#16a34a' : '#ffffff',
                     color: copiedKey === 'tai_paybill' ? '#ffffff' : '#334155',
@@ -253,10 +263,10 @@ export default function DonateInteractiveHub({ partnerUrl, initialTarget = 15000
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f8fafc', padding: '10px 14px', borderRadius: '6px' }}>
                 <div>
                   <small style={{ color: '#64748b', display: 'block', fontSize: '11.5px' }}>Account No.</small>
-                  <strong style={{ fontSize: '16px', color: '#1e293b', letterSpacing: '0.5px' }}>005003818401</strong>
+                  <strong style={{ fontSize: '16px', color: '#1e293b', letterSpacing: '0.5px' }}>{taiAccount}</strong>
                 </div>
                 <button
-                  onClick={() => handleCopy('005003818401', 'tai_account')}
+                  onClick={() => handleCopy(taiAccount, 'tai_account')}
                   style={{
                     background: copiedKey === 'tai_account' ? '#16a34a' : '#ffffff',
                     color: copiedKey === 'tai_account' ? '#ffffff' : '#334155',
@@ -298,10 +308,10 @@ export default function DonateInteractiveHub({ partnerUrl, initialTarget = 15000
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f8fafc', padding: '10px 14px', borderRadius: '6px' }}>
                 <div>
                   <small style={{ color: '#64748b', display: 'block', fontSize: '11.5px' }}>Business No. (Paybill)</small>
-                  <strong style={{ fontSize: '18px', color: 'var(--primary-red)', letterSpacing: '1px' }}>247247</strong>
+                  <strong style={{ fontSize: '18px', color: 'var(--primary-red)', letterSpacing: '1px' }}>{equityPaybill}</strong>
                 </div>
                 <button
-                  onClick={() => handleCopy('247247', 'equity_paybill')}
+                  onClick={() => handleCopy(equityPaybill, 'equity_paybill')}
                   style={{
                     background: copiedKey === 'equity_paybill' ? '#16a34a' : '#ffffff',
                     color: copiedKey === 'equity_paybill' ? '#ffffff' : '#334155',
@@ -320,10 +330,10 @@ export default function DonateInteractiveHub({ partnerUrl, initialTarget = 15000
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f8fafc', padding: '10px 14px', borderRadius: '6px' }}>
                 <div>
                   <small style={{ color: '#64748b', display: 'block', fontSize: '11.5px' }}>Account No.</small>
-                  <strong style={{ fontSize: '16px', color: '#1e293b', letterSpacing: '0.5px' }}>0721674622</strong>
+                  <strong style={{ fontSize: '16px', color: '#1e293b', letterSpacing: '0.5px' }}>{equityAccount}</strong>
                 </div>
                 <button
-                  onClick={() => handleCopy('0721674622', 'equity_account')}
+                  onClick={() => handleCopy(equityAccount, 'equity_account')}
                   style={{
                     background: copiedKey === 'equity_account' ? '#16a34a' : '#ffffff',
                     color: copiedKey === 'equity_account' ? '#ffffff' : '#334155',

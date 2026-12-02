@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Page from '@/components/Page';
+import PhotoEngagementBar from '@/components/PhotoEngagementBar';
 import { getAlumniStories, getYearsOfExistence } from '@/lib/db';
 
 export const metadata = {
@@ -90,6 +91,13 @@ export default async function AlumniPage() {
                   </div>
                 )}
               </div>
+              <PhotoEngagementBar
+                photoKey={`alumni:${a.id || idx}`}
+                image={a.image_url || '/images/campus/founder-students.jpg'}
+                title={a.name}
+                caption={a.quote || a.story?.slice(0, 180) || ''}
+                category={a.grad_year || 'Alumni'}
+              />
             </div>
           ))}
         </div>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Page from '@/components/Page';
+import PhotoEngagementBar from '@/components/PhotoEngagementBar';
 import { getYearsOfExistence, getLearnerTestimonials } from '@/lib/db';
 
 export const metadata = {
@@ -192,6 +193,16 @@ export default async function StudentLifePage() {
                       )}
                     </div>
                   )}
+                  <div style={{ marginTop: '14px', marginLeft: '-24px', marginRight: '-24px', marginBottom: '-24px' }}>
+                    <PhotoEngagementBar
+                      photoKey={`student:${l.id || idx}`}
+                      image={l.photo_url || '/images/campus/founder-students.jpg'}
+                      title={`${l.name} — ${l.grade_or_class}`}
+                      caption={l.comment}
+                      category="Student Voice"
+                      compact={true}
+                    />
+                  </div>
                 </div>
               ))}
             </div>
