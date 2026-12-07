@@ -18,14 +18,14 @@ export default function DeleteButton({
     const onStart = () => setApiPending(true);
     const onDone = () => setApiPending(false);
 
-    form.addEventListener('pvs:form-start', onStart);
-    form.addEventListener('pvs:form-success', onDone);
-    form.addEventListener('pvs:form-error', onDone);
+    form.addEventListener('paav:form-start', onStart);
+    form.addEventListener('paav:form-success', onDone);
+    form.addEventListener('paav:form-error', onDone);
 
     return () => {
-      form.removeEventListener('pvs:form-start', onStart);
-      form.removeEventListener('pvs:form-success', onDone);
-      form.removeEventListener('pvs:form-error', onDone);
+      form.removeEventListener('paav:form-start', onStart);
+      form.removeEventListener('paav:form-success', onDone);
+      form.removeEventListener('paav:form-error', onDone);
     };
   }, []);
 

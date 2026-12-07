@@ -30,7 +30,7 @@ export default function AdminSyncNotice() {
       if (form.dataset.submitting === 'true') return;
 
       form.dataset.submitting = 'true';
-      form.dispatchEvent(new CustomEvent('pvs:form-start'));
+      form.dispatchEvent(new CustomEvent('paav:form-start'));
 
       try {
         // 1. Check MediaFileInput wrappers inside this form
@@ -118,7 +118,7 @@ export default function AdminSyncNotice() {
         }
 
         form.dataset.submitting = 'false';
-        form.dispatchEvent(new CustomEvent('pvs:form-success', { detail: res }));
+        form.dispatchEvent(new CustomEvent('paav:form-success', { detail: res }));
 
         if (form.getAttribute('data-reset-on-save') === 'true') {
           form.reset();
@@ -137,7 +137,7 @@ export default function AdminSyncNotice() {
         });
       } catch (err) {
         form.dataset.submitting = 'false';
-        form.dispatchEvent(new CustomEvent('pvs:form-error', { detail: { error: err?.message } }));
+        form.dispatchEvent(new CustomEvent('paav:form-error', { detail: { error: err?.message } }));
         showNotice(
           {
             type: 'error',

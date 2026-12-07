@@ -1546,7 +1546,7 @@ section.testimonials-section {
   letter-spacing: 1px;
 }
 
-/* FACILITIES SPOTLIGHT (BOARDING & TRANSPORT) */
+/* CAMPUS LIFE & CAMPAIGN SPOTLIGHT */
 section.facilities-spotlight {
   padding: clamp(60px, 6vw, 100px) 0;
   background: #ffffff;
@@ -4825,17 +4825,18 @@ main, .subpage-body, .director-welcome-section, .schools-overview, .video-showca
 }
 .brand-text h1 {
   font-family: var(--font-serif);
-  font-size: clamp(14px, 1.05vw, 17.5px);
-  letter-spacing: 0.75px;
+  font-size: clamp(13.5px, 1vw, 17px);
+  letter-spacing: 0.65px;
   line-height: 1.18;
-  max-width: 248px;
+  max-width: 310px;
   color: #ffffff;
 }
 .brand-text small {
   color: var(--gold-accent);
-  font-size: 9.5px;
-  letter-spacing: 1.8px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 /* Topbar pill refinements */
@@ -5148,7 +5149,7 @@ main, .subpage-body, .director-welcome-section, .schools-overview, .video-showca
   .hero {
     min-height: 600px;
     height: auto;
-    padding-top: 105px;
+    padding-top: 158px;
     padding-bottom: 70px;
   }
   .hero-controls-bar {
@@ -7311,5 +7312,791 @@ html.a11y-reduce-motion *::after {
     flex-shrink: 0;
     white-space: nowrap;
     padding: 9px 12px;
+  }
+}
+
+/* ==========================================================================
+   ST. ANDREW'S TURI EDITORIAL ARCHITECTURE & HOMEPAGE REFINEMENTS
+   ========================================================================== */
+
+/* Dual High-Contrast Header CTAs (Book a Visit + Donate Now) */
+.nav-visit-btn {
+  padding: 8px 16px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.4px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: all 0.22s ease;
+}
+
+.nav-visit-btn:hover {
+  background: #ffffff !important;
+  color: var(--heading-ink) !important;
+  border-color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Docked "I am a..." Quick Pathway Switcher Directly Beneath Hero */
+.turi-hero-pathway-dock .audience-role-section {
+  padding: 0 0 36px;
+  margin-top: -42px;
+  position: relative;
+  z-index: 32;
+  background: transparent;
+}
+
+main section[id],
+#founder-vision,
+#schools,
+#senior-school,
+#pillars,
+#news,
+#events,
+#parent-reviews {
+  scroll-margin-top: 110px;
+}
+
+@media (max-width: 991px) {
+  .turi-hero-pathway-dock .audience-role-section {
+    margin-top: 16px;
+    padding-bottom: 24px;
+  }
+}
+
+/* 2. Founder's Vision & Key Stats */
+.turi-founder-section {
+  padding: clamp(64px, 6vw, 108px) 0;
+  background: #ffffff;
+  border-top: 1px solid var(--border-grey);
+}
+
+.turi-founder-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 410px) 1fr;
+  gap: clamp(32px, 4.5vw, 68px);
+  align-items: center;
+}
+
+.turi-founder-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(14, 18, 26, 0.12);
+  border-bottom: 4px solid var(--gold-accent);
+  background: var(--obsidian);
+}
+
+.turi-founder-img {
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.turi-founder-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: rgba(14, 18, 26, 0.86);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  border: 1px solid rgba(223, 155, 40, 0.45);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.turi-founder-badge i {
+  color: var(--gold-accent);
+}
+
+.turi-card-engage-wrap {
+  margin-top: 10px;
+  border: 1px solid var(--border-grey);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ivory-bg);
+}
+
+.turi-founder-copy h2 {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.16;
+  margin-top: 8px;
+}
+
+.turi-founder-quote {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--heading-ink);
+  border-left: 3px solid var(--primary-red);
+  padding-left: 18px;
+  margin: 0 0 20px;
+}
+
+.turi-founder-body {
+  font-size: 16px;
+  line-height: 1.82;
+  color: var(--medium-grey);
+  margin-bottom: 26px;
+}
+
+.turi-founder-sig-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-grey);
+}
+
+.turi-founder-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--heading-ink);
+}
+
+.turi-founder-role {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.turi-founder-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.turi-text-link {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary-red);
+  text-decoration: none;
+}
+
+.turi-text-link:hover {
+  text-decoration: underline;
+}
+
+.turi-stats-strip {
+  margin-top: clamp(44px, 4.5vw, 64px);
+  padding-top: clamp(32px, 3.5vw, 44px);
+  border-top: 1px solid var(--border-grey);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.turi-stat-item {
+  padding-left: 18px;
+  border-left: 3px solid var(--gold-accent);
+}
+
+.turi-stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 800;
+  color: var(--primary-red);
+  line-height: 1.05;
+}
+
+.turi-stat-label {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--heading-ink);
+  margin: 6px 0 3px;
+}
+
+.turi-stat-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* 3. Turi 4-Card Division & Campaign Grid */
+.turi-divisions-section {
+  padding: clamp(68px, 6.5vw, 112px) 0;
+  background: var(--ivory-bg);
+  border-top: 1px solid var(--border-grey);
+}
+
+.turi-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 38px;
+}
+
+.turi-section-head h2 {
+  margin-top: 6px;
+  font-size: clamp(26px, 2.8vw, 40px);
+}
+
+.turi-four-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.turi-division-card {
+  background: #ffffff;
+  border: 1px solid var(--border-grey);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 28px rgba(14, 18, 26, 0.05);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.turi-division-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px rgba(14, 18, 26, 0.11);
+  border-color: rgba(223, 155, 40, 0.55);
+}
+
+.turi-division-card.is-campaign-card {
+  border-color: rgba(223, 155, 40, 0.65);
+  border-top: 4px solid var(--gold-accent);
+}
+
+.turi-division-media {
+  position: relative;
+  height: 230px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.turi-division-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 14, 22, 0.22) 0%, rgba(10, 14, 22, 0.84) 100%);
+  transition: opacity 0.3s ease;
+}
+
+.turi-division-overlay.is-campaign {
+  background: linear-gradient(180deg, rgba(82, 8, 19, 0.25) 0%, rgba(14, 18, 26, 0.9) 100%);
+}
+
+.turi-division-tag {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  background: rgba(14, 18, 26, 0.78);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.turi-division-tag.is-gold {
+  background: var(--gold-accent);
+  color: #0E121A;
+  border-color: var(--gold-accent);
+}
+
+.turi-division-media-foot {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+}
+
+.turi-division-media-foot h3 {
+  color: #ffffff;
+  font-size: 22px;
+  margin: 0 0 4px;
+}
+
+.turi-division-media-foot span {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 600;
+}
+
+.turi-division-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.turi-division-body p {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--medium-grey);
+  margin: 0;
+}
+
+.turi-division-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  background: var(--ivory-bg);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--heading-ink);
+}
+
+.turi-division-meta i {
+  color: var(--primary-red);
+  margin-right: 6px;
+}
+
+.turi-campaign-meter {
+  background: var(--gold-soft);
+  border: 1px solid rgba(223, 155, 40, 0.38);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+
+.turi-campaign-meter-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 6px;
+  color: var(--heading-ink);
+}
+
+.turi-campaign-track {
+  height: 7px;
+  background: rgba(14, 18, 26, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.turi-campaign-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-red), var(--gold-accent));
+  border-radius: 999px;
+}
+
+.turi-paybill-note {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-dark);
+}
+
+.turi-division-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-grey);
+}
+
+.turi-card-link {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--heading-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.turi-card-link.is-crimson,
+.turi-card-link:hover {
+  color: var(--primary-red);
+}
+
+.turi-card-sublink {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.turi-card-sublink:hover {
+  color: var(--primary-red);
+}
+
+/* 4. Sub-Page Gateway Strip (Gallery, Leadership, Alumni) */
+.turi-subpage-gateway {
+  padding: 48px 0;
+  background: #ffffff;
+  border-top: 1px solid var(--border-grey);
+  border-bottom: 1px solid var(--border-grey);
+}
+
+.turi-gateway-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.turi-gateway-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: 12px;
+  background: var(--ivory-bg);
+  border: 1px solid var(--border-grey);
+  transition: all 0.25s ease;
+}
+
+.turi-gateway-card:hover {
+  background: #ffffff;
+  border-color: var(--primary-red);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(14, 18, 26, 0.08);
+}
+
+.turi-gateway-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(128, 16, 32, 0.1);
+  color: var(--primary-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.turi-gateway-eyebrow {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--primary-red);
+  margin-bottom: 2px;
+}
+
+.turi-gateway-card h4 {
+  font-size: 16.5px;
+  margin: 0 0 3px;
+  color: var(--heading-ink);
+}
+
+.turi-gateway-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.turi-gateway-arrow {
+  margin-left: auto;
+  color: var(--light-grey);
+  font-size: 14px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.turi-gateway-card:hover .turi-gateway-arrow {
+  transform: translateX(4px);
+  color: var(--primary-red);
+}
+
+/* 5. News, Events & Parent Voices Row */
+.turi-news-events-section {
+  padding: clamp(68px, 6vw, 104px) 0;
+  background: var(--ivory-bg);
+}
+
+.turi-news-events-layout {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: clamp(28px, 3.5vw, 48px);
+  align-items: start;
+}
+
+.turi-col-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.turi-col-header h3 {
+  margin-top: 4px;
+  font-size: clamp(24px, 2.3vw, 32px);
+}
+
+.turi-news-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.turi-news-card {
+  background: #ffffff;
+  border: 1px solid var(--border-grey);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(14, 18, 26, 0.04);
+}
+
+.turi-news-img-link {
+  position: relative;
+  display: block;
+  height: 185px;
+  overflow: hidden;
+}
+
+.turi-news-img-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.turi-news-card:hover .turi-news-img-link img {
+  transform: scale(1.04);
+}
+
+.turi-news-cat {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(14, 18, 26, 0.82);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.turi-news-body {
+  padding: 18px;
+  flex: 1;
+}
+
+.turi-news-date {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.turi-news-body h4 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.32;
+  margin-bottom: 8px;
+}
+
+.turi-news-body h4 a:hover {
+  color: var(--primary-red);
+}
+
+.turi-news-body p {
+  font-size: 13.5px;
+  color: var(--medium-grey);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.turi-events-list {
+  background: #ffffff;
+  border: 1px solid var(--border-grey);
+  border-radius: 12px;
+  padding: 8px 18px;
+  box-shadow: 0 8px 24px rgba(14, 18, 26, 0.04);
+}
+
+.turi-event-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-grey);
+}
+
+.turi-event-row:last-child {
+  border-bottom: 0;
+}
+
+.turi-event-date-box {
+  width: 52px;
+  height: 56px;
+  border-radius: 8px;
+  background: var(--obsidian);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-bottom: 3px solid var(--gold-accent);
+}
+
+.turi-event-date-box strong {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.turi-event-date-box span {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--gold-accent);
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.turi-event-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--primary-red);
+  letter-spacing: 0.6px;
+}
+
+.turi-event-info h4 {
+  font-size: 15px;
+  margin: 2px 0 3px;
+  color: var(--heading-ink);
+}
+
+.turi-event-info small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.turi-parent-voice-box {
+  margin-top: 20px;
+  background: #ffffff;
+  border: 1px solid var(--border-grey);
+  border-left: 4px solid var(--gold-accent);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.turi-review-toast {
+  background: #dcfce7;
+  color: #166534;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.turi-mini-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--heading-ink);
+  margin: 8px 0;
+}
+
+.turi-mini-author {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* 6. Closing Invitation Strip */
+.turi-closing-cta {
+  background: linear-gradient(135deg, #0E121A 0%, #171D2B 60%, var(--dark-red) 100%);
+  color: #ffffff;
+  padding: clamp(56px, 5.5vw, 84px) 0;
+  border-top: 3px solid var(--gold-accent);
+}
+
+.turi-closing-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.turi-closing-eyebrow {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--gold-accent);
+  margin-bottom: 8px;
+}
+
+.turi-closing-cta h2 {
+  color: #ffffff;
+  font-size: clamp(26px, 2.8vw, 38px);
+  margin-bottom: 10px;
+  max-width: 660px;
+}
+
+.turi-closing-cta p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15.5px;
+  max-width: 640px;
+  margin: 0;
+}
+
+.turi-closing-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Responsive Breakpoints for Turi Editorial Sections */
+@media (max-width: 1180px) {
+  .turi-four-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .turi-founder-grid,
+  .turi-news-events-layout,
+  .turi-gateway-grid {
+    grid-template-columns: 1fr;
+  }
+  .turi-stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .turi-four-card-grid,
+  .turi-stats-strip {
+    grid-template-columns: 1fr;
   }
 }

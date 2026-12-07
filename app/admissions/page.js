@@ -5,7 +5,7 @@ import { schools, S, getSchoolMapsUrl } from '@/lib/db';
 
 export const metadata = {
   title: 'Admissions & Campus Visits | PAAV-Gitombo Community School',
-  description: 'Apply for admission, explore curriculum requirements, review official fee guidelines, and schedule a campus walking tour across our Early Learning, Primary, Junior Secondary (JSS), and Senior High Schools in Gitombo, Kiambu County.'
+  description: 'Apply for day-school admission, review curriculum requirements, learn about daily meals and textbook provision, and book a campus visit across ECD, Primary, and Junior School in Gitombo, Kiambu County.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -48,8 +48,8 @@ export default async function AdmissionsPage({ searchParams }) {
       a: 'Our curriculum strictly aligns with the Ministry of Education CBE framework. We emphasize practical competency mastery, digital literacy, critical thinking, values education, and STEM integration with fully equipped Integrated Science and Pre-Technical laboratories.'
     },
     {
-      q: 'What areas are covered by the PAAV-Gitombo school transport fleet?',
-      a: 'Our modern, monitored fleet of school buses serves routes across Gitombo, Komothai, Ruiru, Kiambu Town, and surrounding environs. Every bus is operated by a vetted professional driver accompanied by a trained bus warden.'
+      q: 'Does PAAV-Gitombo offer school transport or on-campus boarding?',
+      a: 'No. PAAV-Gitombo Community School serves families living within Gitombo Village and neighboring Komothai communities as a neighbourhood Community Day School — children walk safely to campus and receive nutritious mid-morning porridge, hot lunches, clean borehole water, and textbooks every day.'
     },
     {
       q: 'What documentation is required upon admission?',
@@ -123,7 +123,7 @@ export default async function AdmissionsPage({ searchParams }) {
         {/* INTRODUCTORY SECTION */}
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 40px auto' }}>
           <span className="lead-badge">THE ADMISSIONS JOURNEY</span>
-          <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 44px)', margin: '8px 0 14px' }}>Begin Your Child&apos;s Victory Journey</h2>
+          <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 44px)', margin: '8px 0 14px' }}>Begin Your Child&apos;s Learning Journey</h2>
           <div className="gold-divider" style={{ margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '17px', color: '#4b5563', lineHeight: 1.8 }}>
             Choosing the right school for your child is one of the most important investments you will make. At PAAV-Gitombo Community School, we welcome families into a warm Christian community committed to academic distinction, moral fortitude, and leadership excellence.
@@ -203,7 +203,7 @@ export default async function AdmissionsPage({ searchParams }) {
 
           <div className="requirements-grid">
             <div className="requirement-card">
-              <h4><i className="fa-solid fa-shapes" /> Early Learning (Crèche &amp; PP1/PP2)</h4>
+              <h4><i className="fa-solid fa-shapes" /> ECD Education (Playgroup, PP1 &amp; PP2)</h4>
               <ul>
                 <li><i className="fa-solid fa-check" /> Playgroup entry from age 2.5 years</li>
                 <li><i className="fa-solid fa-check" /> PP1 entry from age 4 years; PP2 from age 5</li>
@@ -238,7 +238,7 @@ export default async function AdmissionsPage({ searchParams }) {
             <div className="requirement-card">
               <h4><i className="fa-solid fa-graduation-cap" /> After Grade 9: Sponsorship &amp; Future Senior School</h4>
               <ul>
-                <li><i className="fa-solid fa-check" /> KJSEA / KCPE completion and official slip</li>
+                <li><i className="fa-solid fa-check" /> KJSEA Grade 9 completion &amp; official learner profile</li>
                 <li><i className="fa-solid fa-check" /> Academic evaluation and school leaving certificate</li>
                 <li><i className="fa-solid fa-check" /> Choice of Senior pathway: STEM, Arts &amp; Sports, Social Sciences</li>
                 <li><i className="fa-solid fa-check" /> 100% external secondary/college sponsorship for eligible graduates</li>
@@ -287,10 +287,10 @@ export default async function AdmissionsPage({ searchParams }) {
             </div>
             <div style={{ background: 'var(--soft-bg)', padding: '20px', borderRadius: '8px', borderLeft: '4px solid var(--primary-red)' }}>
               <strong style={{ display: 'block', fontSize: '16px', color: 'var(--dark-grey)', marginBottom: '4px' }}>
-                Transport Fleet (Day Scholars)
+                Community Day Access (Walkable Local Catchment)
               </strong>
               <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>
-                Zoned, door-to-door or central pickup points across Gitombo, Komothai, Ruiru, and Kiambu environs.
+                Conveniently situated in Gitombo &apos;B&apos;, Komothai within walking distance for neighbourhood families across our two-kilometer catchment.
               </p>
             </div>
           </div>
@@ -375,7 +375,7 @@ export default async function AdmissionsPage({ searchParams }) {
 
               <div className="form-group">
                 <label>Learner Grade / Class Level</label>
-                <input name="grade" placeholder="e.g. Grade 1, Grade 7 JSS, Form 1" />
+                <input name="grade" placeholder="e.g. Playgroup, Grade 4, Grade 7 JSS" />
               </div>
 
               <div className="form-group">

@@ -25,18 +25,18 @@ export default async function QuickLinkPage({ params }) {
 
   if (slug === 'term-dates') {
     return (
-      <Page
-        title="Term Dates & VISOs"
-        subtitle="2026 ACADEMIC CALENDAR & VISITING SUNDAYS"
+        <Page
+        title="Term Dates &amp; Open Days"
+        subtitle="2026 ACADEMIC CALENDAR &amp; PARENT DAYS"
         image="/images/campus/our-school-1.png"
       >
         <div className="quick-link-content">
           <span className="lead-badge">ACADEMIC SCHEDULE</span>
-          <h2>2026 Academic Term Dates &amp; Visiting Days (VISOs)</h2>
+          <h2>2026 Academic Term Dates &amp; Community Calendar</h2>
           <div className="gold-divider" style={{ marginLeft: 0 }} />
 
           <p className="lead" style={{ fontSize: '17px', color: '#444', lineHeight: 1.7, marginBottom: '25px' }}>
-            PAAV-Gitombo Community School operates a structured Christian-ethos calendar balancing rigorous Competency Based Education (CBE) delivery, formative assessments, co-curricular adventures, and designated parent visiting days (VISOs).
+            PAAV-Gitombo Community School operates a structured Christ-centred community day school calendar balancing Competency Based Curriculum (CBC) learning, formative assessments, Sunday School, co-curricular clubs, and parent open days.
           </p>
 
           <div style={{ display: 'grid', gap: '25px', margin: '30px 0' }}>
@@ -49,10 +49,9 @@ export default async function QuickLinkPage({ params }) {
                 </span>
               </div>
               <ul style={{ lineHeight: 2, color: '#555', paddingLeft: '20px' }}>
-                <li><strong>Learners Reporting:</strong> Monday, 6th January 2026 (8:00 AM)</li>
-                <li><strong>Day Scholars Resumption:</strong> Tuesday, 7th January 2026 (7:30 AM)</li>
-                <li><strong>Mid-Term Break &amp; VISO:</strong> 19th &ndash; 23rd February 2026</li>
-                <li><strong>Parent Visiting Sunday (VISO):</strong> Sunday, 22nd February 2026 (1:00 PM &ndash; 5:00 PM)</li>
+                <li><strong>Day Learners Reporting:</strong> Monday, 6th January 2026 (7:45 AM)</li>
+                <li><strong>Parent Open Day &amp; Academic Clinic:</strong> February 2026</li>
+                <li><strong>Pillars Parents Entrepreneurship Fellowship:</strong> Weekly Sundays at Baraka House</li>
                 <li><strong>Term I Closing Date:</strong> Friday, 3rd April 2026</li>
               </ul>
             </div>
@@ -60,16 +59,15 @@ export default async function QuickLinkPage({ params }) {
             {/* TERM 2 */}
             <div style={{ background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '8px', padding: '25px', borderLeft: '5px solid var(--gold-accent)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '15px' }}>
-                <h3 style={{ margin: 0, color: 'var(--gold-dark)' }}>Term II (Winter &amp; Music/Drama Festivals)</h3>
+                <h3 style={{ margin: 0, color: 'var(--gold-dark)' }}>Term II (Music, Debate &amp; Sports)</h3>
                 <span style={{ background: 'var(--soft-bg)', padding: '4px 12px', borderRadius: '20px', fontWeight: 700, fontSize: '13px', color: 'var(--gold-dark)' }}>
                   14 Weeks Duration
                 </span>
               </div>
               <ul style={{ lineHeight: 2, color: '#555', paddingLeft: '20px' }}>
                 <li><strong>Term Opening:</strong> Monday, 4th May 2026</li>
-                <li><strong>Mid-Term Break &amp; VISO:</strong> 18th &ndash; 22nd June 2026</li>
-                <li><strong>Annual Inter-House Sports Gala:</strong> Saturday, 11th July 2026</li>
-                <li><strong>Parent Visiting Sunday (VISO):</strong> Sunday, 21st June 2026</li>
+                <li><strong>Mid-Term Academic Review Day:</strong> June 2026</li>
+                <li><strong>Inter-House Sports &amp; Chess Gala:</strong> Baraka &amp; Imani Houses (July 2026)</li>
                 <li><strong>Term II Closing Date:</strong> Friday, 7th August 2026</li>
               </ul>
             </div>
@@ -77,16 +75,16 @@ export default async function QuickLinkPage({ params }) {
             {/* TERM 3 */}
             <div style={{ background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '8px', padding: '25px', borderLeft: '5px solid #28a745' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '15px' }}>
-                <h3 style={{ margin: 0, color: '#155724' }}>Term III (National Examinations &amp; Valedictory)</h3>
+                <h3 style={{ margin: 0, color: '#155724' }}>Term III (KPSEA, KJSEA &amp; Graduation)</h3>
                 <span style={{ background: '#d4edda', padding: '4px 12px', borderRadius: '20px', fontWeight: 700, fontSize: '13px', color: '#155724' }}>
                   9 Weeks Duration
                 </span>
               </div>
               <ul style={{ lineHeight: 2, color: '#555', paddingLeft: '20px' }}>
                 <li><strong>Term Opening:</strong> Monday, 24th August 2026</li>
-                <li><strong>KPSEA &amp; KJSEA Rehearsals:</strong> October 2026</li>
-                <li><strong>KCSE Maiden Candidate Preparation:</strong> October &ndash; November 2026</li>
-                <li><strong>School Closing / Graduation:</strong> Friday, 23rd October 2026</li>
+                <li><strong>Grade 6 KPSEA &amp; Grade 9 KJSEA Assessments:</strong> October &ndash; November 2026</li>
+                <li><strong>Grade 9 Transition &amp; Sponsorship Interviews:</strong> November 2026</li>
+                <li><strong>Closing Day &amp; Thanksgiving Assembly:</strong> Friday, 23rd October 2026</li>
               </ul>
             </div>
           </div>
@@ -136,7 +134,7 @@ export default async function QuickLinkPage({ params }) {
           <div style={{ background: 'var(--soft-bg)', padding: '25px', borderRadius: '8px', borderLeft: '4px solid var(--gold-accent)', margin: '30px 0' }}>
             <h4 style={{ marginBottom: '8px' }}><i className="fa-solid fa-clock" style={{ color: 'var(--gold-dark)', marginRight: '8px' }} /> Daily Reporting Routine</h4>
             <p style={{ margin: 0, fontSize: '14.5px', color: '#555', lineHeight: 1.6 }}>
-              Day scholar buses pick up from 6:00 AM across monitored Gitombo, Ruiru, and Kiambu routes. Morning devotion starts promptly at 7:45 AM. Afternoon departures begin at 3:45 PM (Early Learning) and 4:45 PM (Primary, JSS &amp; High School).
+              Learners arrive from surrounding Gitombo &amp; Komothai neighbourhoods by 7:45 AM for morning devotion across ECD, Primary, and Junior School. Nutritious mid-morning porridge and hot lunches are served on campus, with afternoon dismissal at 3:30 PM (ECD) and 4:45 PM (Primary &amp; Junior School).
             </p>
           </div>
 
@@ -178,7 +176,7 @@ export default async function QuickLinkPage({ params }) {
 
             <div style={{ background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '8px', padding: '22px', borderLeft: '4px solid var(--gold-accent)' }}>
               <h4 style={{ color: 'var(--gold-dark)', marginBottom: '8px' }}>🏀 Basketball &amp; Volleyball League</h4>
-              <p style={{ margin: '0 0 10px', color: '#555', fontSize: '14.5px' }}>Weekly inter-school matches for Junior Secondary and Senior School squads.</p>
+              <p style={{ margin: '0 0 10px', color: '#555', fontSize: '14.5px' }}>Weekly inter-school matches for Primary and Junior School squads.</p>
               <span style={{ fontSize: '13px', color: '#888' }}><i className="fa-regular fa-calendar" /> Saturdays 9:00 AM &bull; PAAV-Gitombo Sports Pavilion</span>
             </div>
 

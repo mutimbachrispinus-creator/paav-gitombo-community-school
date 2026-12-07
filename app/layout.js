@@ -265,7 +265,7 @@ export default async function RootLayout({ children }) {
                 <li><Link href="/co-curricular">Sports, Arts &amp; 4K Clubs</Link></li>
                 <li><Link href="/alumni">Alumni &amp; Sponsored Cohort</Link></li>
                 <li><Link href="/history">{years} Years of History &amp; Heritage</Link></li>
-                <li><Link href="/leadership">Leadership &amp; Governance</Link></li>
+                <li><Link href="/about/leadership">Leadership &amp; Governance</Link></li>
               </ul>
             </div>
 
@@ -281,7 +281,7 @@ export default async function RootLayout({ children }) {
                     </li>
                   );
                 })}
-                <li><Link href="/pictorial">School Pictorial &amp; Gallery</Link></li>
+                <li><Link href="/gallery">School Photo Gallery</Link></li>
                 <li><Link href="/news">Latest News &amp; Notices</Link></li>
                 <li><Link href="/admissions#visit">Book Campus Tour</Link></li>
                 <li><Link href="/careers">Working at PAAV-Gitombo</Link></li>

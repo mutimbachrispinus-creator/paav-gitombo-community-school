@@ -18,7 +18,7 @@ export default function DonateInteractiveHub({
   const [showMpesaGuide, setShowMpesaGuide] = useState(false);
 
   // Calculator state
-  const [scholarTier, setScholarTier] = useState('day'); // 'day', 'boarding', 'full'
+  const [scholarTier, setScholarTier] = useState('day'); // 'day', 'sponsorship', 'full'
   const [duration, setDuration] = useState('term'); // 'month', 'term', 'year'
   const [childCount, setChildCount] = useState(1);
 
@@ -30,7 +30,7 @@ export default function DonateInteractiveHub({
   // Pricing matrix in KES
   const rates = {
     day: { month: 4000, term: 12000, year: 36000 },
-    boarding: { month: 11700, term: 35000, year: 105000 },
+    sponsorship: { month: 11700, term: 35000, year: 105000 },
     full: { month: 15000, term: 45000, year: 135000 }
   };
 
@@ -418,7 +418,7 @@ export default function DonateInteractiveHub({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {[
                 { id: 'day', label: 'Primary / Junior Day Scholar (Meals & Books)', sub: 'KES 12,000 / term' },
-                { id: 'boarding', label: 'High School / College Sponsorship (100% Fees)', sub: 'KES 35,000 / term' },
+                { id: 'sponsorship', label: 'High School / College Sponsorship (100% Fees)', sub: 'KES 35,000 / term' },
                 { id: 'full', label: 'Full Scholar + Senior School Building Share', sub: 'KES 45,000 / term' }
               ].map(opt => (
                 <button

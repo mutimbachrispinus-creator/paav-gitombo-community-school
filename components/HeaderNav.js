@@ -107,6 +107,28 @@ export default function HeaderNav({
             <div className="top-nav">
               <ul>
                 <li>
+                  <Link href="/donate" className="top-honors-chip" title="Support PAAV-Gitombo & Senior School Campaign">
+                    <i className="fa-solid fa-heart" />
+                    <span>Donate &amp; Sponsor</span>
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="top-wa-link"
+                    title="Admissions WhatsApp: +254 758 922 915"
+                  >
+                    <i className="fa-brands fa-whatsapp" /> WhatsApp
+                  </a>
+                </li>
+                <li>
+                  <Link href={adminPath} className="top-portal-link">
+                    <i className="fa-solid fa-user-shield" /> Staff Portal
+                  </Link>
+                </li>
+                <li>
                   <button
                     type="button"
                     onClick={() => {
@@ -122,44 +144,6 @@ export default function HeaderNav({
                     <span>Search</span>
                     <kbd className="search-kbd">⌘K</kbd>
                   </button>
-                </li>
-                <li>
-                  <Link href="/donate" className="top-honors-chip" title="Support PAAV-Gitombo & Senior School Campaign">
-                    <i className="fa-solid fa-heart" />
-                    <span>Donate &amp; Sponsor</span>
-                  </Link>
-                </li>
-                <li>
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="top-wa-link"
-                    title="Admissions WhatsApp: 0758 922 915"
-                  >
-                    <i className="fa-brands fa-whatsapp" /> WhatsApp
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="top-maps-link"
-                    title="Google Maps Campus Directions"
-                  >
-                    <i className="fa-solid fa-location-dot" /> Directions
-                  </a>
-                </li>
-                <li>
-                  <a href={`tel:${phone.replace(/\s+/g, '')}`} className="top-phone-link">
-                    <i className="fa-solid fa-phone" /> {phone}
-                  </a>
-                </li>
-                <li>
-                  <Link href={adminPath} className="top-portal-link">
-                    <i className="fa-solid fa-user-shield" /> Staff Portal
-                  </Link>
                 </li>
               </ul>
             </div>
@@ -192,7 +176,7 @@ export default function HeaderNav({
                     <ul className="sub-menu">
                       <li><Link href="/about"><strong>Who We Are (PAAV-Gitombo)</strong></Link></li>
                       <li><Link href="/history">Our {years}-Year Faith Journey (Est. 2014)</Link></li>
-                      <li><Link href="/leadership">Founder Wanjiru Mukunga &amp; Team</Link></li>
+                      <li><Link href="/about/leadership">Founder Wanjiru Mukunga &amp; Leadership</Link></li>
                       <li><Link href="/about#vision">Vision, Mission &amp; Values</Link></li>
                       <li><Link href="/student-life">4 Community Ministries &amp; Meals</Link></li>
                       <li><Link href="/facilities">Science, ICT Lab &amp; Library</Link></li>
@@ -255,7 +239,8 @@ export default function HeaderNav({
                       <li><Link href="/student-life"><strong>Sunday School, Pillars &amp; Daily Meals</strong></Link></li>
                       <li><Link href="/co-curricular">4K Agriculture, Debate, Music &amp; ICT</Link></li>
                       <li><Link href="/facilities">Campus Facilities &amp; Virtual Tour</Link></li>
-                      <li><Link href="/pictorial">Our Story in Pictures (Gallery)</Link></li>
+                      <li><Link href="/gallery">School Photo Gallery (22 Moments)</Link></li>
+                      <li><Link href="/pictorial">Our Story in Pictures (Pictorial)</Link></li>
                       <li><Link href="/quick-links/term-dates">PAAV Events &amp; Term Dates</Link></li>
                     </ul>
                   </li>
@@ -272,20 +257,21 @@ export default function HeaderNav({
                     </ul>
                   </li>
 
-                  {/* 6. DONATE */}
-                  <li className={isActive(['/donate']) ? 'is-active' : ''}>
-                    <Link href="/donate">Donate</Link>
-                  </li>
-
-                  {/* 7. CONTACT */}
+                  {/* 6. CONTACT */}
                   <li className={isActive(['/contact']) ? 'is-active' : ''}>
                     <Link href="/contact">Contact</Link>
                   </li>
 
-                  {/* PROMINENT GOLDEN CTA BUTTON */}
+                  {/* HIGH-CONTRAST DUAL TURI HEADER CTAS */}
                   <li className="nav-cta-item">
+                    <Link href="/admissions#visit" className="button nav-visit-btn">
+                      <i className="fa-regular fa-calendar-check" />
+                      Book a Visit
+                    </Link>
+                  </li>
+                  <li className="nav-cta-item" style={{ marginLeft: '4px' }}>
                     <Link href="/donate" className="button button-gold nav-cta-btn">
-                      <i className="fa-solid fa-heart" style={{ marginRight: '6px' }} />
+                      <i className="fa-solid fa-heart" />
                       Donate Now
                     </Link>
                   </li>
@@ -436,8 +422,8 @@ export default function HeaderNav({
               <Link href="/history" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
                 Our {years}-Year Faith Journey (Est. 2014)
               </Link>
-              <Link href="/leadership" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
-                Founder Wanjiru Mukunga &amp; Team
+              <Link href="/about/leadership" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
+                Founder Wanjiru Mukunga &amp; Leadership
               </Link>
               <Link href="/student-life" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
                 Sunday School, Pillars &amp; Daily Meals
@@ -468,8 +454,11 @@ export default function HeaderNav({
               <Link href="/co-curricular" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
                 4K Agriculture, Debate, Music &amp; ICT
               </Link>
-              <Link href="/pictorial" onClick={() => setMobileMenuOpen(false)} className="accordion-item" style={{ fontWeight: 700, color: 'var(--gold-accent)' }}>
-                Our Story in Pictures (Gallery)
+              <Link href="/gallery" onClick={() => setMobileMenuOpen(false)} className="accordion-item" style={{ fontWeight: 700, color: 'var(--gold-accent)' }}>
+                School Photo Gallery (22 Moments)
+              </Link>
+              <Link href="/pictorial" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
+                Full School Pictorial
               </Link>
               <Link href="/quick-links/term-dates" onClick={() => setMobileMenuOpen(false)} className="accordion-item">
                 PAAV Events &amp; Calendar
@@ -522,12 +511,21 @@ export default function HeaderNav({
 
           <div className="drawer-actions">
             <Link
+              href="/admissions#visit"
+              className="button"
+              onClick={() => setMobileMenuOpen(false)}
+              style={{ width: '100%', padding: '12px', textAlign: 'center', background: '#ffffff', borderColor: '#ffffff', color: 'var(--primary-navy)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '14px', borderRadius: '999px', fontWeight: 800 }}
+            >
+              <i className="fa-regular fa-calendar-check" /> Book a Visit
+            </Link>
+
+            <Link
               href="/donate#senior-school"
               className="button button-gold"
               onClick={() => setMobileMenuOpen(false)}
               style={{ width: '100%', padding: '13px', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '14px', borderRadius: '999px' }}
             >
-              <i className="fa-solid fa-hand-holding-heart" /> Donate &amp; Build Senior School
+              <i className="fa-solid fa-hand-holding-heart" /> Donate Now
             </Link>
 
             <a

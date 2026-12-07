@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
             Personal information collected is processed exclusively on the following lawful grounds:
           </p>
           <ul style={{ lineHeight: 1.85, color: '#555', paddingLeft: '22px', fontSize: '14.5px' }}>
-            <li><strong>Educational Delivery:</strong> Administering classroom learning, national assessment registrations (KPSEA, KJSEA, KCSE, KSSEA), and co-curricular enrichment.</li>
+            <li><strong>Educational Delivery:</strong> Administering classroom learning, national assessment registrations (KPSEA &amp; KJSEA), and co-curricular enrichment.</li>
             <li><strong>Child Health &amp; Safety:</strong> Managing school sanatorium records, dietary allergies, and emergency medical response.</li>
             <li><strong>Statutory Compliance:</strong> Mandatory reporting to the Ministry of Education, Kenya National Examinations Council (KNEC), and educational regulatory authorities.</li>
             <li><strong>Institutional Communication:</strong> Dispatching urgent SMS alerts, fee statements, academic reports, and campus announcements to verified parent contacts.</li>

@@ -13,8 +13,8 @@ const MINISTRIES = [
     description:
       'PAAV-Gitombo provides joyful spiritual guidance for children through our Sunday School and weekday chapel program. Every Sunday, our teachers take turns teaching chapters of the Bible in engaging, interactive sessions.',
     bullets: [
-      'Roughly 100 children from Gitombo attend Sunday School every week',
-      'Marked growth in confidence, Scripture knowledge, and godly character',
+      'Roughly 100 children from Gitombo attend Sunday School every week at Baraka & Imani Houses',
+      'Clean drinking water from our 820-foot 2013 borehole & nutritious daily campus meals',
       'Annual Bible Week celebrations and Youth With a Difference mentorship'
     ],
     ctaLabel: 'Explore Student Spiritual Life',
@@ -69,7 +69,7 @@ const MINISTRIES = [
       'Creating dignified local employment for families in Kiambu County'
     ],
     ctaLabel: 'Meet Our Leadership & Team',
-    ctaHref: '/leadership'
+    ctaHref: '/about/leadership'
   }
 ];
 
@@ -123,7 +123,7 @@ const CLUBS = [
       'Drama and creative performances during term closing days and chapel'
     ],
     ctaLabel: 'See Music & Arts Gallery',
-    ctaHref: '/pictorial'
+    ctaHref: '/gallery'
   },
   {
     id: 'sports',

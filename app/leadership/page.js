@@ -117,7 +117,7 @@ export default async function LeadershipPage() {
                 Child Protection &amp; Safety
               </strong>
               <p style={{ fontSize: '13.5px', color: '#64748b', margin: 0 }}>
-                Strict child safeguarding policies, 24/7 security perimeter controls, monitored transport, and health protocols.
+                Strict child safeguarding policies, safe fenced campus supervision, pastoral care, and health protocols.
               </p>
             </div>
 
@@ -126,7 +126,7 @@ export default async function LeadershipPage() {
                 Parent Advisory &amp; Partnership
               </strong>
               <p style={{ fontSize: '13.5px', color: '#64748b', margin: 0 }}>
-                Termly Visiting Sundays (VISOs), academic clinics, and open communication channels between school leadership and families.
+                Parent fellowship meetings, Sunday School (100+ children), Pillars parent ministry, and academic clinics connecting leadership and families.
               </p>
             </div>
           </div>

@@ -1124,7 +1124,7 @@ export default function WebmailClient({
                 <textarea
                   name="body"
                   rows="4"
-                  defaultValue="Dear Admissions Desk,\n\nWe would like to register our son for Grade 7 JSS next term. Could you kindly share the fee structure and indicate whether school bus transport is available from Ruiru?\n\nSincerely,\nDr. Elizabeth Wambui"
+                  defaultValue="Dear Admissions Desk,\n\nWe would like to register our son for Grade 7 Junior School next term. Could you kindly share Term 1 reporting dates and the CBC subject list for Gitombo residents?\n\nSincerely,\nMrs. Elizabeth Wambui"
                   required
                   style={{ width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '13px', fontFamily: 'inherit' }}
                 />

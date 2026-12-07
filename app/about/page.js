@@ -184,7 +184,7 @@ export default async function About() {
         <ul style={{ lineHeight: 2, color: '#444', paddingLeft: '20px' }}>
           <li><i className="fa-solid fa-file-pdf" style={{ color: 'var(--gold-accent)', marginRight: '8px' }} /> <strong>Ministry Quality Assurance &amp; Standards Report:</strong> Rated Exemplary</li>
           <li><i className="fa-solid fa-shield-halved" style={{ color: 'var(--primary-navy)', marginRight: '8px' }} /> <strong>Child Safeguarding &amp; Anti-Bullying Charter:</strong> Zero tolerance policy</li>
-          <li><i className="fa-solid fa-notes-medical" style={{ color: '#28a745', marginRight: '8px' }} /> <strong>Health &amp; Sanatorium Protocol:</strong> Resident nurse and certified clinic</li>
+          <li><i className="fa-solid fa-notes-medical" style={{ color: '#28a745', marginRight: '8px' }} /> <strong>Health &amp; First Aid Care:</strong> Clean borehole drinking water and campus first-aid readiness</li>
         </ul>
       </div>
 
@@ -195,7 +195,7 @@ export default async function About() {
           Academic Assessment &amp; Examination Distinctions
         </h3>
         <p style={{ lineHeight: 1.8, fontSize: '15.5px', color: '#555', marginBottom: '24px' }}>
-          PAAV-Gitombo Community School maintains exemplary assessment benchmarks managed directly by our academic administration. Below are the verified results for both external national examinations (KPSEA, KJSEA, Senior KCSE) and our continuous in-school formative evaluations.
+          PAAV-Gitombo Community School maintains exemplary assessment benchmarks managed directly by our academic administration. Below are our external national assessments (Grade 6 KPSEA and Grade 9 KJSEA) alongside continuous formative evaluations and high school sponsorship progression.
         </p>
 
         {/* NATIONAL EXTERNAL EXAMS */}

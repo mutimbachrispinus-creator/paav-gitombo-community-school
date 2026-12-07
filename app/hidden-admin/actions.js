@@ -49,6 +49,7 @@ const done = () => {
     revalidatePath('/about', 'page');
     revalidatePath('/leadership', 'layout');
     revalidatePath('/leadership', 'page');
+    revalidatePath('/about/leadership', 'page');
     revalidatePath('/pictorial', 'page');
     revalidatePath('/gallery', 'page');
     revalidatePath('/news', 'page');

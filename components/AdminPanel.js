@@ -257,7 +257,7 @@ export default async function Panel({ scope, edit }) {
                       </div>
                       <div className="form-group" style={{ marginBottom: 0 }}>
                         <label>Homepage Bottom CTA Eyebrow</label>
-                        <input name="home_cta_eyebrow" defaultValue={settings.home_cta_eyebrow || 'BECOME A PART OF OUR VICTORY STORY'} />
+                        <input name="home_cta_eyebrow" defaultValue={settings.home_cta_eyebrow || 'ADOPT, EMPOWER & TRANSFORM'} />
                       </div>
                       <div className="form-group" style={{ marginBottom: 0 }}>
                         <label>Homepage Bottom CTA Heading</label>
@@ -526,7 +526,7 @@ export default async function Panel({ scope, edit }) {
                   </div>
                   <div className="form-group">
                     <label>Level / Grades *</label>
-                    <input name="level" placeholder="e.g. Grades 10 – 12 (Form 1 – 4)" defaultValue="Grades 10 – 12" required />
+                    <input name="level" placeholder="e.g. Grades 7 – 9 (Junior School)" defaultValue="Grades 7 – 9" required />
                   </div>
                   <div className="form-group">
                     <label>Operating Admin Username / Email</label>
@@ -544,7 +544,7 @@ export default async function Panel({ scope, edit }) {
                   </div>
                   <div className="form-group">
                     <label>School Location / Physical Address *</label>
-                    <input name="location" placeholder="e.g. Ruiru, Kiambu County or Gitombo Main Campus" defaultValue="Gitombo 'B', Komothai, Kiambu County" required />
+                    <input name="location" placeholder="e.g. Gitombo 'B', Komothai, Kiambu County" defaultValue="Gitombo 'B', Komothai, Kiambu County" required />
                     <small style={{ color: '#888', fontSize: '11px', display: 'block', marginTop: '2px' }}>
                       Town, road, subcounty, or landmark displayed on school cards and contact pages.
                     </small>
@@ -749,7 +749,7 @@ export default async function Panel({ scope, edit }) {
                   Academic Examination Results Manager (National &amp; In-School)
                 </h2>
                 <p style={{ color: '#666', fontSize: '14px', margin: '4px 0 0' }}>
-                  Manage external national assessment statistics (KPSEA, KJSEA, Senior KCSE) and internal school formative exam series displayed on /about#academics.
+                  Manage external national assessment statistics (KPSEA, KJSEA, and graduate progression) and internal school formative exam series displayed on /about#academics.
                 </p>
               </div>
             </div>
@@ -826,7 +826,7 @@ export default async function Panel({ scope, edit }) {
                 <div className="form-group">
                   <label>Assessment Category *</label>
                   <select name="exam_category" required>
-                    <option value="national">National External Exam (KPSEA / KJSEA / KCSE / KSSEA)</option>
+                    <option value="national">National External Exam (KPSEA / KJSEA / Sponsorship)</option>
                     <option value="internal">In-School Internal Exam (Continuous / Mocks / STEM)</option>
                   </select>
                 </div>
@@ -853,7 +853,7 @@ export default async function Panel({ scope, edit }) {
 
                 <div className="form-group">
                   <label>Mean Score / Benchmark *</label>
-                  <input name="mean_grade" placeholder="e.g. EE (Exceeding Expectations) or B+ (9.42 Points)" required />
+                  <input name="mean_grade" placeholder="e.g. EE (Exceeding Expectations) or ME1" required />
                 </div>
 
                 <div className="form-group">
@@ -1024,7 +1024,7 @@ export default async function Panel({ scope, edit }) {
                 </div>
                 <div className="form-group">
                   <label>Grade / School *</label>
-                  <input name="grade_or_division" placeholder="e.g. Grade 8 JSS / Form 2 Senior School" required />
+                  <input name="grade_or_division" placeholder="e.g. Grade 5 Primary / Grade 8 JSS" required />
                 </div>
                 <div className="form-group">
                   <label>Star Rating</label>
@@ -1196,7 +1196,7 @@ export default async function Panel({ scope, edit }) {
                 </div>
                 <div className="form-group">
                   <label>Grade / Class *</label>
-                  <input name="grade_or_class" placeholder="e.g. Form 3 Senior Girls or Grade 8 JSS" required />
+                  <input name="grade_or_class" placeholder="e.g. Grade 5 Primary or Grade 8 JSS" required />
                 </div>
                 <div className="form-group">
                   <label>School *</label>
@@ -1636,7 +1636,7 @@ export default async function Panel({ scope, edit }) {
                         Metric Card #{idx + 1}
                       </div>
                       <div className="form-group" style={{ marginBottom: '10px' }}>
-                        <label>Stat Value (e.g. {years}, EE &amp; ME1, KCSE B+, 1:20)</label>
+                        <label>Stat Value (e.g. {years}, 220+, EE &amp; ME1, 1:15)</label>
                         <input name={`metric_${idx + 1}_val`} defaultValue={m.stat_value} style={{ fontWeight: 800, fontSize: '16px' }} required />
                       </div>
                       <div className="form-group" style={{ marginBottom: '10px' }}>
@@ -2289,7 +2289,7 @@ export default async function Panel({ scope, edit }) {
                             {m.role && ![
                               'Director', 'Head of Institution (HOI)', 'Campus Principal', 'Dean of Studies',
                               'Sports Master', 'Coordinator', 'Dean of Students', 'Head of Curriculum',
-                              'Head of Boarding', 'Sponsorship & Pillars Lead', 'Senior Teacher', 'Chaplain', 'Guidance & Counseling', 'Board of Management (BOM)'
+                              'Student Welfare', 'Sponsorship & Pillars Lead', 'Senior Teacher', 'Chaplain', 'Guidance & Counseling', 'Board of Management (BOM)'
                             ].includes(m.role) && (
                               <option value={m.role}>{m.role}</option>
                             )}
@@ -2303,7 +2303,7 @@ export default async function Panel({ scope, edit }) {
                             defaultValue={![
                               'Director', 'Head of Institution (HOI)', 'Campus Principal', 'Dean of Studies',
                               'Sports Master', 'Coordinator', 'Dean of Students', 'Head of Curriculum',
-                              'Head of Boarding', 'Sponsorship & Pillars Lead', 'Senior Teacher', 'Chaplain', 'Guidance & Counseling', 'Board of Management (BOM)'
+                              'Student Welfare', 'Sponsorship & Pillars Lead', 'Senior Teacher', 'Chaplain', 'Guidance & Counseling', 'Board of Management (BOM)'
                             ].includes(m.role) ? (m.role || '') : ''}
                             placeholder="e.g. Dean of Studies, Sports Master, Science Lead..."
                             style={{ fontSize: '12px', padding: '5px 7px' }}
@@ -3084,7 +3084,7 @@ export default async function Panel({ scope, edit }) {
                 </div>
                 <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                   <label>Slide Subtext *</label>
-                  <input name="sub" placeholder="e.g. Outstanding KPSEA (EE) and KJSEA (ME1) distinction, with maiden KCSE B+ university transition" required />
+                  <input name="sub" placeholder="e.g. Christ-centered CBC learning across ECD, Primary & Junior School" required />
                 </div>
                 <MediaFileInput
                   name="image"
@@ -3363,7 +3363,7 @@ export default async function Panel({ scope, edit }) {
                     </div>
                     <div className="form-group" style={{ marginBottom: 0 }}>
                       <label>Grade Interested</label>
-                      <input name="grade" placeholder="e.g. Grade 7 JSS, Form 1" />
+                      <input name="grade" placeholder="e.g. Playgroup, Grade 4, Grade 7 JSS" />
                     </div>
                     <div className="form-group" style={{ marginBottom: 0, gridColumn: '1 / -1' }}>
                       <label>Notes (Optional)</label>
@@ -3561,7 +3561,7 @@ export default async function Panel({ scope, edit }) {
                     </div>
                     <div className="form-group" style={{ marginBottom: 0 }}>
                       <label>Grade Interested</label>
-                      <input name="grade" placeholder="e.g. PP2, Grade 4, Form 1" />
+                      <input name="grade" placeholder="e.g. PP2, Grade 4, Grade 7 JSS" />
                     </div>
                     <div className="form-group" style={{ marginBottom: 0, gridColumn: '1 / -1' }}>
                       <label>Enquiry Details *</label>

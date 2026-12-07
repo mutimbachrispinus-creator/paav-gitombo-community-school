@@ -11,10 +11,10 @@ const ROLES = [
     headline: 'Christ-Centered Day Education with Daily Meals & Textbooks',
     summary: 'Officially registered as PAAV-Gitombo Community Primary and Junior School — serving Playgroup to Grade 9 as a supportive day school where every child receives nutritious meals and learning materials.',
     links: [
-      { label: 'Explore 3 CBC Levels', sub: 'ECD, Primary & Junior School', href: '/#schools', icon: 'fa-solid fa-graduation-cap' },
+      { label: 'Explore 4 Pathways', sub: 'ECD, Primary, Junior & Campaign', href: '/#schools', icon: 'fa-solid fa-graduation-cap' },
       { label: 'Admissions & Enrolment', sub: 'Playgroup through Grade 9', href: '/admissions', icon: 'fa-solid fa-file-signature' },
       { label: 'Pillars Parent Program', sub: 'Business training & micro-loans', href: '/student-life#pillars', icon: 'fa-solid fa-seedling' },
-      { label: 'Visit Gitombo Campus', sub: 'Mon – Fri: 8:00 AM – 6:00 PM', href: '/contact#visit', icon: 'fa-regular fa-calendar-check' }
+      { label: 'Book a Campus Visit', sub: 'Mon – Fri: 8:00 AM – 6:00 PM', href: '/admissions#visit', icon: 'fa-regular fa-calendar-check' }
     ]
   },
   {
@@ -28,7 +28,7 @@ const ROLES = [
       { label: 'CBC & Career Navigator', sub: 'KPSEA, KJSEA & Senior Pathways', href: '/academics', icon: 'fa-solid fa-compass' },
       { label: '5 Extracurricular Clubs', sub: '4K Agri, Debate, Music, ICT & Sports', href: '/co-curricular', icon: 'fa-solid fa-music' },
       { label: 'Virtual Campus Tour', sub: 'Library, Science & ICT Lab', href: '/facilities#virtual-campus-tour', icon: 'fa-solid fa-flask-vial' },
-      { label: 'Our Story in Pictures', sub: 'Trips, Camps & Graduations', href: '/pictorial', icon: 'fa-solid fa-camera-retro' }
+      { label: 'School Photo Gallery', sub: '22 campus & club moments', href: '/gallery', icon: 'fa-solid fa-camera-retro' }
     ]
   },
   {
@@ -55,8 +55,8 @@ const ROLES = [
     links: [
       { label: 'Staff & Admin Portal', sub: 'Secure console sign-in', href: '/staff-portal', icon: 'fa-solid fa-user-shield' },
       { label: 'Join Our Team (Careers)', sub: 'careers@paavgitomboschool.com', href: '/careers', icon: 'fa-solid fa-briefcase' },
-      { label: 'Academic Curriculum Hub', sub: 'CBC facilitation & assessments', href: '/academics', icon: 'fa-solid fa-book-open' },
-      { label: 'Term Calendar & Events', sub: 'Bible Week, Trips & Closing Day', href: '/quick-links/term-dates', icon: 'fa-regular fa-calendar-days' }
+      { label: 'Leadership & Governance', sub: 'Founder & teaching team bios', href: '/about/leadership', icon: 'fa-solid fa-users' },
+      { label: 'Term Calendar & Events', sub: 'Open Days, Trips & Closing Day', href: '/quick-links/term-dates', icon: 'fa-regular fa-calendar-days' }
     ]
   },
   {

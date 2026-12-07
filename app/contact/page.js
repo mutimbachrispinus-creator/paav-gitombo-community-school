@@ -119,7 +119,7 @@ export default async function ContactPage({ searchParams }) {
               </div>
               <h3 style={{ fontSize: '24px', marginBottom: '10px' }}>Official School Fees &amp; Guidelines</h3>
               <p style={{ fontSize: '14.5px', color: '#555', marginBottom: '20px', lineHeight: 1.6 }}>
-                PAAV-Gitombo Community School offers transparent and competitive fee schedules tailored for Early Learning, Primary CBE, Junior Secondary (JSS), and Senior Girls School. Our fee structures encompass quality academic instruction, modern labs, co-curricular sports, and holistic student care.
+                PAAV-Gitombo Community School offers transparent and community-friendly support across ECD Education, Primary School, and Junior School (Grades 1–9). Every enrolled learner receives nutritious daily meals, clean borehole water, and textbooks.
               </p>
 
               <div style={{ background: 'var(--soft-bg)', padding: '18px', borderRadius: '6px', border: '1px solid #dde2ec', marginBottom: '20px' }}>
@@ -240,7 +240,7 @@ export default async function ContactPage({ searchParams }) {
 
                 <div className="form-group">
                   <label>Prospective Student Grade / Class Interested In</label>
-                  <input name="grade" placeholder="e.g. Grade 1, Grade 7 JSS, Form 1 Girls Senior School" style={{ padding: '12px', fontSize: '14px' }} />
+                  <input name="grade" placeholder="e.g. Playgroup, Grade 4, Grade 7 JSS" style={{ padding: '12px', fontSize: '14px' }} />
                 </div>
 
                 <input name="website" className="hp" tabIndex="-1" autoComplete="off" style={{ display: 'none' }} />
@@ -269,7 +269,7 @@ export default async function ContactPage({ searchParams }) {
               </div>
               <h3 style={{ fontSize: '24px', marginBottom: '10px' }}>Have a Question? Send Us a Message</h3>
               <p style={{ fontSize: '14.5px', color: '#555', marginBottom: '25px', lineHeight: 1.6 }}>
-                Have questions regarding fees, CBE curriculum requirements, daily meals programme, or school transport routes? Our admissions desk is on standby.
+                Have questions regarding admissions, CBC curriculum requirements, daily meals, or graduate sponsorships? Our administration desk is on standby.
               </p>
 
               <form action="/api/public/submit?action=enquire" method="POST" data-public-action="enquire">
@@ -288,7 +288,7 @@ export default async function ContactPage({ searchParams }) {
                   </div>
                   <div className="form-group">
                     <label>Prospective Grade / Class (Optional)</label>
-                    <input name="grade" placeholder="e.g. PP2, Grade 4, Grade 7, Form 1" style={{ padding: '12px', fontSize: '14px' }} />
+                    <input name="grade" placeholder="e.g. PP2, Grade 4, Grade 7 JSS" style={{ padding: '12px', fontSize: '14px' }} />
                   </div>
                 </div>
 

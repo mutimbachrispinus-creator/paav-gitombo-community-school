@@ -180,7 +180,7 @@ export default function ScrollReveal() {
 
                 requestAnimationFrame(animateCount);
               } else {
-                // Non-pure numeric values (e.g. "EE & ME1", "KCSE B+")
+                // Non-pure numeric values (e.g. "EE & ME1", "1:15", "220+")
                 // Provide high-class badge pulse & shine
                 targetEl.classList.add('is-counting');
                 setTimeout(() => {

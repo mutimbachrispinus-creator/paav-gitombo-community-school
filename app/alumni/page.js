@@ -25,7 +25,7 @@ export default async function AlumniPage() {
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 40px auto' }}>
           <span className="lead-badge">THE LIVING LEGACY</span>
           <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 44px)', margin: '8px 0 14px' }}>
-            Where Our Aim for Victory Leads
+            Where &ldquo;More Than Academics&rdquo; Leads
           </h2>
           <div className="gold-divider" style={{ margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '17px', color: '#4b5563', lineHeight: 1.8 }}>
@@ -140,7 +140,7 @@ export default async function AlumniPage() {
               <i className="fa-solid fa-handshake-angle" style={{ color: '#fda4af', marginRight: '8px' }} /> Alumni Mentorship Program
             </h4>
             <p style={{ fontSize: '14px', color: '#cbd5e1', lineHeight: 1.6, margin: 0 }}>
-              Our Senior School and JSS scholars regularly benefit from career talks, internship shadowing, and university preparation clinics delivered by distinguished alumni doctors, engineers, attorneys, and tech entrepreneurs.
+              Our Primary and Junior School scholars regularly benefit from career talks, PAAV Boot Camp mentorship (led alongside James Macharia), Youth With a Difference fellowships, and external high school &amp; college guidance.
             </p>
           </div>
         </div>

@@ -38,14 +38,14 @@ export default function InlineActionButton({
       setShowSuccess(false);
     };
 
-    form.addEventListener('pvs:form-start', onStart);
-    form.addEventListener('pvs:form-success', onSuccess);
-    form.addEventListener('pvs:form-error', onError);
+    form.addEventListener('paav:form-start', onStart);
+    form.addEventListener('paav:form-success', onSuccess);
+    form.addEventListener('paav:form-error', onError);
 
     return () => {
-      form.removeEventListener('pvs:form-start', onStart);
-      form.removeEventListener('pvs:form-success', onSuccess);
-      form.removeEventListener('pvs:form-error', onError);
+      form.removeEventListener('paav:form-start', onStart);
+      form.removeEventListener('paav:form-success', onSuccess);
+      form.removeEventListener('paav:form-error', onError);
       if (timer) clearTimeout(timer);
     };
   }, []);

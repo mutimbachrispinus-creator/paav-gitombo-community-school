@@ -5,8 +5,8 @@ import AcademicPathwayNavigator from '@/components/AcademicPathwayNavigator';
 import { schools, S, getExamResults, getSeniorAssessmentInfo, getYearsOfExistence } from '@/lib/db';
 
 export const metadata = {
-  title: 'Academics & CBE Curriculum Eminence | PAAV-Gitombo Community School',
-  description: 'Discover the academic pathways, Competency Based Education (CBE) curriculum, Integrated Science laboratories, KPSEA & KJSEA honors, and Senior School KSSEA/KCSE transitions at PAAV-Gitombo Community School in Kiambu County.'
+  title: 'Academics & CBC Curriculum | PAAV-Gitombo Community School',
+  description: 'Explore Competency Based Education (CBC) across ECD Education, Primary School (KPSEA), and Junior School (KJSEA), plus our ICT lab, Science Room, and 100% graduate sponsorships at PAAV-Gitombo Community School.'
 };
 
 export const dynamic = 'force-dynamic';
@@ -75,12 +75,12 @@ export default async function AcademicsPage() {
 
           <div style={{ textAlign: 'center' }}>
             <span className="stat-num" style={{ display: 'block', fontSize: '36px', fontWeight: 800, color: 'var(--primary-red)', fontFamily: 'var(--font-serif)' }}>
-              B+ Mean
+              25+
             </span>
             <strong style={{ display: 'block', fontSize: '15px', color: 'var(--dark-grey)', marginTop: '4px' }}>
-              Senior School Transition
+              Sponsored High School &amp; College Scholars
             </strong>
-            <small style={{ color: '#64748b' }}>Direct University Admission Benchmark</small>
+            <small style={{ color: '#64748b' }}>6 College Graduates in 2025–2026 Cohort</small>
           </div>
 
           <div style={{ textAlign: 'center' }}>
@@ -176,17 +176,17 @@ export default async function AcademicsPage() {
 
             {/* STAGE 4: SENIOR SCHOOL */}
             <div className="pathway-card">
-              <span className="pathway-stage-badge">Stage IV &bull; University Preparation</span>
-              <h3>Future Senior School (Campaign)</h3>
-              <div className="pathway-grades">Grades 10 – 12 / Form 1 – 4 (KSSEA &amp; KCSE)</div>
+              <span className="pathway-stage-badge">Stage IV &bull; Capital Campaign &amp; Sponsorships</span>
+              <h3>Senior School Readiness &amp; Campaign</h3>
+              <div className="pathway-grades">Grades 10 – 12 Planned Expansion &amp; Graduate Sponsorships</div>
               <p>
-                Advanced academic streams preparing scholars for top global and local universities. High standards of self-discipline, academic rigor, and moral leadership.
+                While our on-campus classes serve Playgroup through Grade 9, we mentor Junior School graduates into STEM, Social Sciences, and Arts pathways with 100% external secondary scholarships as we build Gitombo&apos;s first Senior School.
               </p>
               <ul className="pathway-features">
-                <li><i className="fa-solid fa-check" /> Historic maiden B+ mean grade distinction</li>
-                <li><i className="fa-solid fa-check" /> STEM, Social Sciences &amp; Arts pathways</li>
-                <li><i className="fa-solid fa-check" /> Full university admissions mentorship</li>
-                <li><i className="fa-solid fa-check" /> 100% external secondary/college sponsorship</li>
+                <li><i className="fa-solid fa-check" /> 100% external high school &amp; college sponsorships</li>
+                <li><i className="fa-solid fa-check" /> STEM, Social Sciences &amp; Arts pathway guidance</li>
+                <li><i className="fa-solid fa-check" /> 6 sponsored college graduates in 2025–2026</li>
+                <li><i className="fa-solid fa-check" /> KES 15M Senior School construction campaign</li>
               </ul>
               <Link href="/donate#senior-school" className="button button-tertiary" style={{ width: '100%', padding: '10px', fontSize: '13px' }}>
                 Support the Senior School Campaign &rarr;

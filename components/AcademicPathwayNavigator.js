@@ -91,7 +91,7 @@ export default function AcademicPathwayNavigator() {
       title: 'Medical Doctor / Surgeon',
       pathway: 'stem',
       subjects: ['Biology', 'Chemistry', 'Physics', 'Mathematics'],
-      paavPrep: 'Integrated Science lab dissections, health hygiene projects, and high KCSE/KSSEA science grades.'
+      paavPrep: 'Integrated Science lab experiments, health hygiene projects, and strong KJSEA science foundations.'
     },
     {
       id: 'engineer',

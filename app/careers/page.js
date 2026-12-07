@@ -58,7 +58,7 @@ export default async function CareersPage({ searchParams }) {
               Inspire the Leaders of Tomorrow
             </h2>
             <p style={{ fontSize: '16.5px', lineHeight: 1.7, color: 'rgba(255,255,255,0.92)' }}>
-              At PAAV-Gitombo Community School, we believe an exceptional education begins with exceptional people. We foster an uplifting, collegiate work culture with continuous professional development, competitive compensation, and a shared commitment to Christian character and academic victory.
+              At PAAV-Gitombo Community School, we believe an exceptional education begins with exceptional people. We foster an uplifting, collaborative Christian work culture with weekly Wednesday Bible fellowship, professional growth, and a shared commitment to Christ-centered excellence — More Than Academics.
             </p>
             <div style={{ display: 'flex', gap: '25px', marginTop: '25px', flexWrap: 'wrap' }}>
               <div>

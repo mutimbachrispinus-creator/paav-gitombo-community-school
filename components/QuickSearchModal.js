@@ -177,10 +177,20 @@ const SEARCH_ITEMS = [
     title: 'Leadership & School Heads',
     category: 'About Us',
     badge: 'Governance',
-    desc: 'Messages and guidance from Directors, Headteachers, and Academic Principals.',
-    url: '/leadership',
+    desc: 'Messages and guidance from Founder Wanjiru Mukunga, Headteacher Samuel Kivwalu, and team.',
+    url: '/about/leadership',
     icon: 'fa-solid fa-user-tie',
-    tags: ['leadership', 'director', 'principal', 'headteacher', 'headmistress', 'management', 'board']
+    tags: ['leadership', 'director', 'principal', 'headteacher', 'founder', 'management', 'board', 'staff']
+  },
+  {
+    id: 'campus-gallery',
+    title: '22-Photo School Gallery & Pictorial',
+    category: 'Campus Life',
+    badge: 'Gallery',
+    desc: 'Full school photo archive with likes, community comments, and campus moments.',
+    url: '/gallery',
+    icon: 'fa-solid fa-camera-retro',
+    tags: ['gallery', 'pictorial', 'photos', 'pictures', 'albums']
   },
   {
     id: 'parent-testimonials',

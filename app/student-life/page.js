@@ -40,7 +40,7 @@ export default async function StudentLifePage() {
           </h2>
           <div className="gold-divider" style={{ margin: '0 auto 20px auto' }} />
           <p style={{ fontSize: '17px', color: '#4b5563', lineHeight: 1.8 }}>
-            Education at PAAV-Gitombo Community School extends far beyond the classroom walls. We cultivate an uplifting community where learners discover their God-given gifts, forge lifelong friendships, and develop the moral strength to lead lives of purpose and victory.
+            Education at PAAV-Gitombo Community School extends far beyond the classroom walls. We cultivate an uplifting community where learners discover their God-given gifts, forge lifelong friendships, and develop the moral strength to lead lives of purpose, faith, and service.
           </p>
         </div>
 

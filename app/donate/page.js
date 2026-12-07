@@ -248,7 +248,7 @@ export default async function DonatePage() {
             </div>
 
             <a
-              href={s.social_partner || 'https://www.coloradogives.org/organization/HopeGitombo'}
+              href={s.donate_international_url || 'https://www.coloradogives.org/donate/Paav-gitombo'}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary"
@@ -306,10 +306,10 @@ export default async function DonatePage() {
             Our Founder, Wanjiru Mukunga, and Headteacher, Samuel Kivwalu, would be honored to speak with you personally, share learner profiles, or arrange a campus visit to Gitombo &apos;B&apos;.
           </p>
           <div style={{ display: 'flex', gap: '15px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="tel:+254722883318" className="btn-primary" style={{ padding: '10px 22px' }}>
-              <i className="fa-solid fa-phone" style={{ marginRight: '8px' }} /> Call +254 722 883 318
+            <a href={`tel:${(s.phone || '+254758922915').replace(/\s+/g, '')}`} className="btn-primary" style={{ padding: '10px 22px' }}>
+              <i className="fa-solid fa-phone" style={{ marginRight: '8px' }} /> Call {s.phone || '+254 758 922 915'}
             </a>
-            <a href="https://wa.me/254722883318" target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ padding: '10px 22px' }}>
+            <a href={s.whatsapp_url || 'https://wa.me/254758922915'} target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ padding: '10px 22px' }}>
               <i className="fa-brands fa-whatsapp" style={{ marginRight: '8px', color: '#25D366' }} /> WhatsApp Us
             </a>
             <Link href="/contact" className="btn-secondary" style={{ padding: '10px 22px' }}>

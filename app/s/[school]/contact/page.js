@@ -28,7 +28,7 @@ export default async function P({ params, searchParams }) {
           </div>
           <div className="form-group">
             <label>Prospective Student Grade / Class (Optional)</label>
-            <input name="grade" placeholder="e.g. PP2, Grade 4, Grade 7, Form 1" />
+            <input name="grade" placeholder="e.g. Playgroup, PP2, Grade 4, Grade 7 JSS" />
           </div>
           <div className="form-group">
             <label>Your Message / Enquiry *</label>

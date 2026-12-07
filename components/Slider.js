@@ -6,14 +6,21 @@ import { getYearsOfExistence, syncHeritageYearsText } from '@/lib/heritage';
 
 export default function Slider({ slides = [], base = '' }) {
   const [years, setYears] = useState(() => getYearsOfExistence());
-  const [videoMode, setVideoMode] = useState(!base); // Autoplaying video reel on main homepage hero
-  const [videoPlaying, setVideoPlaying] = useState(true);
+  const [videoMode, setVideoMode] = useState(false); // Full-bleed Turi-style campus photography by default
   const [filmModalOpen, setFilmModalOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const videoRef = useRef(null);
 
   useEffect(() => {
     setMounted(true);
+    try {
+      if (
+        document.documentElement.classList.contains('a11y-reduce-motion') ||
+        window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+      ) {
+        setVideoMode(false);
+      }
+    } catch {}
   }, []);
 
   useEffect(() => {
@@ -48,29 +55,29 @@ export default function Slider({ slides = [], base = '' }) {
     {
       image: '/images/campus/hero-prayer.jpg',
       headline: 'Transforming the Gitombo Community: One Child, One Family at a Time',
-      sub: 'Your support helps us equip over 220+ learners with Christ-centered CBC skills, nutritious daily meals, textbooks, hope, and opportunities for a brighter future.',
-      button_text: 'Donate & Support',
+      sub: 'Equipping over 220+ day learners across ECD, Primary, and Junior School with Christ-centered CBC instruction, nutritious daily meals, and textbooks.',
+      button_text: 'Donate Now',
       button_link: '/donate',
-      button_alt_text: 'Discover Our Story',
-      button_alt_link: '/about'
+      button_alt_text: 'Book a Visit',
+      button_alt_link: '/admissions#visit'
     },
     {
       image: '/images/campus/hero-kindergarten.jpg',
-      headline: 'Empowering Our Learners to Fulfill Their Potential',
-      sub: 'Every Child Matters — from ECD, Primary & Junior School academics to music, Thursday debates, sports, ICT, and 4K agriculture, our learners enjoy a holistic school experience.',
-      button_text: 'Take a Photo Tour',
-      button_link: '/pictorial',
-      button_alt_text: 'Explore 3 CBC Levels',
-      button_alt_link: '/academics'
+      headline: 'Empowering Every Learner to Fulfill Their God-Given Potential',
+      sub: 'From Baraka & Imani Houses to 4K Agriculture, Thursday Debates, Music, and our ICT Lab — nurturing whole-child character since 2014.',
+      button_text: 'Explore 4 Pathways',
+      button_link: '/#schools',
+      button_alt_text: 'View School Gallery',
+      button_alt_link: '/gallery'
     },
     {
       image: '/images/campus/hero-whole-school.jpg',
-      headline: 'Empowering the Future Through Christ-Centered Education Today',
-      sub: 'Join us in making a lasting difference in Gitombo Village — empowering children to grow spiritually and academically while building Gitombo’s first Senior School.',
-      button_text: 'Build Senior School',
+      headline: "Partner With Us to Build Gitombo Village's First Senior School",
+      sub: 'Join friends worldwide in our KES 15M Capital Campaign and 100% High School & College Sponsorship Program for Gitombo graduates.',
+      button_text: 'Support Senior Campaign',
       button_link: '/donate#senior-school',
-      button_alt_text: 'Visit Gitombo Campus',
-      button_alt_link: '/contact#visit'
+      button_alt_text: 'Book a Visit',
+      button_alt_link: '/admissions#visit'
     }
   ];
 
@@ -100,21 +107,6 @@ export default function Slider({ slides = [], base = '' }) {
     }, 6000);
     return () => clearInterval(timer);
   }, [total, isPaused, nextSlide]);
-
-  const toggleAmbientVideo = () => {
-    const v = videoRef.current;
-    if (!v) {
-      setVideoMode(prev => !prev);
-      return;
-    }
-    if (v.paused) {
-      v.play().catch(() => {});
-      setVideoPlaying(true);
-    } else {
-      v.pause();
-      setVideoPlaying(false);
-    }
-  };
 
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX;
@@ -267,16 +259,6 @@ export default function Slider({ slides = [], base = '' }) {
         <div className="hero-controls-bar">
           {!base && (
             <>
-              <button
-                type="button"
-                onClick={toggleAmbientVideo}
-                className="hero-video-ctrl-btn"
-                aria-label={videoMode && videoPlaying ? 'Pause background video' : 'Play background video'}
-                title={videoMode && videoPlaying ? 'Pause Ambient Video' : 'Play Ambient Video'}
-              >
-                <i className={`fa-solid ${videoMode && videoPlaying ? 'fa-pause' : 'fa-play'}`} />
-                <span>{videoMode && videoPlaying ? 'Motion On' : 'Paused'}</span>
-              </button>
               <button
                 type="button"
                 onClick={() => setVideoMode(prev => !prev)}
