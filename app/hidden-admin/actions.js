@@ -14,8 +14,8 @@ import {
   getSchoolEmailFromName,
   S,
   syncPhotoToPictorial,
-  normalizePictorialCategory,
-  categorizePhoto
+  PICTORIAL_CATEGORIES,
+  normalizePictorialCategory
 } from '@/lib/db';
 import { getAdmin, eq, checkPw, hashPw, startSession, endSession, limited, clearLoginLimit } from '@/lib/auth';
 import { sendEmail, sendSMS } from '@/lib/notify';
@@ -79,6 +79,13 @@ const getUploadedName = (fd, ...keys) => {
     if (val) return val;
   }
   return '';
+};
+const resolveStrictPictorialCategory = (rawCat, fallbackCategory = 'Campus & Facilities') => {
+  const raw = String(rawCat || '').trim();
+  if (!raw || raw.toLowerCase() === 'auto') return fallbackCategory;
+  const exact = PICTORIAL_CATEGORIES.find(c => c.toLowerCase() === raw.toLowerCase());
+  if (exact) return exact;
+  return normalizePictorialCategory(raw) || raw;
 };
 
 export async function quickAdminLogin() {
@@ -262,18 +269,6 @@ export async function addSchool(fd) {
 
   const schoolId = Number(res?.lastInsertRowid || 0);
 
-  if (uploadedSchoolImg) {
-    await syncPhotoToPictorial({
-      image: uploadedSchoolImg,
-      schoolId,
-      fileName: getUploadedName(fd, 'image_uploaded_name', 'image_file_uploaded_name'),
-      title: name,
-      caption: String(fd.get('tagline') || `${name} — ${cat}`).trim(),
-      sourceCategory: cat,
-      sectionHint: 'school'
-    });
-  }
-
   await qWrite(
     'INSERT OR REPLACE INTO admins(name, email, password, role, school_id, school_name, phone, is_active) VALUES(?,?,?,?,?,?,?,1)',
     [adminName, adminEmail, adminPassword || 'paavgitombo2026', 'Branch Administrator', schoolId, name, fd.get('phone') || '+254 758 922 915']
@@ -364,15 +359,17 @@ export async function saveSchool(fd) {
       await client.batch(stmts, 'write');
     }
   } else {
+    const [existingSchool] = await q('SELECT image FROM schools WHERE id=?', [id]);
     const preImg = String(fd.get('image_file_uploaded_url') || fd.get('image_uploaded_url') || '').trim();
     const uploadedImg = preImg || (await saveImg(fd.get('image_file')));
     const rawImgField = fd.get('image');
-    const imgUrl = String(fd.get('image_url') || (typeof rawImgField === 'string' ? rawImgField : '') || '').trim();
+    const chosenUrl = String(fd.get('image_url') || (typeof rawImgField === 'string' ? rawImgField : '') || '').trim();
+    const nextImg = uploadedImg || (chosenUrl && chosenUrl !== existingSchool?.image ? chosenUrl : '') || existingSchool?.image || '';
     const stmts = [];
-    if (uploadedImg || imgUrl) {
+    if (nextImg) {
       stmts.push({
         sql: 'UPDATE schools SET image=? WHERE id=?',
-        args: [uploadedImg || imgUrl, id]
+        args: [nextImg, id]
       });
     }
     const updateCols = [];
@@ -392,18 +389,6 @@ export async function saveSchool(fd) {
     }
     if (stmts.length) {
       await client.batch(stmts, 'write');
-    }
-    if (uploadedImg || imgUrl) {
-      await syncPhotoToPictorial({
-        image: uploadedImg || imgUrl,
-        schoolId: id,
-        fileName: getUploadedName(fd, 'image_file_uploaded_name', 'image_uploaded_name'),
-        title: String(fd.get('name') || '').trim(),
-        caption: String(fd.get('tagline') || fd.get('welcome') || '').trim(),
-        body: String(fd.get('about') || '').trim(),
-        sourceCategory: String(fd.get('category') || '').trim(),
-        sectionHint: 'school'
-      });
     }
   }
   done();
@@ -454,18 +439,6 @@ export async function addVideo(fd) {
     'INSERT INTO videos(school_id, title, youtube_url, category, description, thumbnail, featured, sort) VALUES(?,?,?,?,?,?,?,?)',
     [schoolId, title, youtubeUrl, category, description, thumbnail, featured, sort]
   );
-
-  if (uploadedThumb || (thumbUrl && thumbUrl !== '/images/campus/club-computer.png')) {
-    await syncPhotoToPictorial({
-      image: thumbnail,
-      schoolId,
-      fileName: getUploadedName(fd, 'thumbnail_file_uploaded_name'),
-      title,
-      caption: description,
-      sourceCategory: category,
-      sectionHint: 'video'
-    });
-  }
 
   done();
   return { ok: true, message: 'Video published to public showcase!' };
@@ -526,18 +499,6 @@ export async function updateVideo(fd) {
     'UPDATE videos SET school_id=?, title=?, youtube_url=?, category=?, description=?, thumbnail=?, featured=?, sort=? WHERE id=?',
     [schoolId, title, youtubeUrl, category, description, thumbnail, featured, sort, id]
   );
-
-  if (uploadedThumb || (thumbUrl && thumbUrl !== existing.thumbnail)) {
-    await syncPhotoToPictorial({
-      image: thumbnail,
-      schoolId,
-      fileName: getUploadedName(fd, 'thumbnail_file_uploaded_name'),
-      title,
-      caption: description,
-      sourceCategory: category,
-      sectionHint: 'video'
-    });
-  }
 
   done();
   return { ok: true, message: 'Video and thumbnail updated and synced live!' };
@@ -708,19 +669,6 @@ export async function addLeadershipMessage(fd) {
     [schoolId, role, name, title, quote, message, image, sort]
   );
 
-  if (uploadedImg || (imgUrl && imgUrl !== '/images/campus/page-header-students.png')) {
-    await syncPhotoToPictorial({
-      image,
-      schoolId,
-      fileName: getUploadedName(fd, 'image_file_uploaded_name', 'image_uploaded_name'),
-      title: `${name} — ${role}`,
-      caption: quote || title,
-      body: message,
-      sourceCategory: role,
-      sectionHint: 'leadership'
-    });
-  }
-
   done();
   return { ok: true, message: 'Leadership message published and synced live!' };
 }
@@ -764,19 +712,6 @@ export async function updateLeadershipMessage(fd) {
     [schoolId, role, name, title, quote, message, image, sort, id]
   );
 
-  if (uploadedImg || (imgUrl && imgUrl !== existing.image)) {
-    await syncPhotoToPictorial({
-      image,
-      schoolId,
-      fileName: getUploadedName(fd, 'image_file_uploaded_name', 'image_uploaded_name'),
-      title: `${name} — ${role}`,
-      caption: quote || title,
-      body: message,
-      sourceCategory: role,
-      sectionHint: 'leadership'
-    });
-  }
-
   done();
   return { ok: true, message: 'Leadership message and portrait photo updated and synced live!' };
 }
@@ -807,19 +742,6 @@ export async function addPost(fd) {
     [postSchoolId, (slugify(t) || 'news') + '-' + Date.now().toString(36), t, body, img, cat]
   );
 
-  if (uploaded || (chosenUrl && chosenUrl !== '/images/campus/our-school-1.png')) {
-    await syncPhotoToPictorial({
-      image: img,
-      schoolId: postSchoolId,
-      fileName: getUploadedName(fd, 'image_file_uploaded_name', 'image_uploaded_name'),
-      title: t,
-      caption: body ? body.slice(0, 220) : cat,
-      body,
-      sourceCategory: cat,
-      sectionHint: 'news'
-    });
-  }
-
   done();
   return { ok: true, message: 'News story published and synced live!' };
 }
@@ -847,19 +769,6 @@ export async function updatePost(fd) {
     sc ? [postSchoolId, t, body, img, cat, id, sc] : [postSchoolId, t, body, img, cat, id]
   );
 
-  if (uploaded || (chosenUrl && chosenUrl !== existing.image)) {
-    await syncPhotoToPictorial({
-      image: img,
-      schoolId: postSchoolId,
-      fileName: getUploadedName(fd, 'image_file_uploaded_name', 'image_uploaded_name'),
-      title: t,
-      caption: body ? body.slice(0, 220) : cat,
-      body,
-      sourceCategory: cat,
-      sectionHint: 'news'
-    });
-  }
-
   done();
   return { ok: true, message: 'News story and photo updated and synced live!' };
 }
@@ -884,18 +793,6 @@ export async function addHero(fd) {
     'INSERT INTO hero(school_id, image, headline, sub, button_text, button_link, button_alt_text, button_alt_link, sort) VALUES(?,?,?,?,?,?,?,?,?)',
     [heroSchoolId, img, headline, sub, bText, bLink, bAltText, bAltLink, sort]
   );
-
-  if (uploaded || (chosenUrl && chosenUrl !== '/images/campus/hero-prayer.jpg')) {
-    await syncPhotoToPictorial({
-      image: img,
-      schoolId: heroSchoolId,
-      fileName: getUploadedName(fd, 'image_file_uploaded_name', 'image_uploaded_name'),
-      title: headline,
-      caption: sub,
-      buttonLink: bLink,
-      sectionHint: 'hero'
-    });
-  }
 
   done();
   return { ok: true, message: 'Hero banner slide published and synced live!' };
@@ -928,25 +825,13 @@ export async function updateHero(fd) {
     sc ? [img, headline, sub, bText, bLink, bAltText, bAltLink, sort, targetSchoolId, id, sc] : [img, headline, sub, bText, bLink, bAltText, bAltLink, sort, targetSchoolId, id]
   );
 
-  if (uploaded || (chosenUrl && chosenUrl !== existing.image)) {
-    await syncPhotoToPictorial({
-      image: img,
-      schoolId: targetSchoolId,
-      fileName: getUploadedName(fd, 'image_file_uploaded_name', 'image_uploaded_name'),
-      title: headline,
-      caption: sub,
-      buttonLink: bLink,
-      sectionHint: 'hero'
-    });
-  }
-
   done();
   return { ok: true, message: 'Hero banner slide and picture updated and synced live!' };
 }
 
 export async function addPhotos(fd) {
   const sc = await A();
-  const rawCat = String(fd.get('category') || 'auto').trim();
+  const category = resolveStrictPictorialCategory(fd.get('category'), 'Campus & Facilities');
   const title = String(fd.get('title') || '').trim();
   const caption = String(fd.get('caption') || '').trim();
   const schoolId = sid(fd, sc);
@@ -957,31 +842,29 @@ export async function addPhotos(fd) {
     await syncPhotoToPictorial({
       image: preUrls[i],
       schoolId,
-      explicitCategory: rawCat,
+      explicitCategory: category,
       fileName: preNames[i] || '',
       title,
       caption,
-      sectionHint: 'gallery',
-      forceNewRow: true
+      sectionHint: 'gallery'
     });
   }
   for (const f of fd.getAll('image')) {
-    const img = await saveImg(f, { skipPictorialSync: true });
+    const img = await saveImg(f);
     if (img) {
       await syncPhotoToPictorial({
         image: img,
         schoolId,
-        explicitCategory: rawCat,
+        explicitCategory: category,
         fileName: f?.name || '',
         title,
         caption,
-        sectionHint: 'gallery',
-        forceNewRow: true
+        sectionHint: 'gallery'
       });
     }
   }
   done();
-  return { ok: true, message: 'Photos published to School Pictorial!' };
+  return { ok: true, category, message: `Photos published to School Pictorial under "${category}"!` };
 }
 
 export async function del(fd) {
@@ -1335,11 +1218,11 @@ export async function saveGlanceMetrics(fd) {
 
 export async function addSchoolLifePhoto(fd) {
   const sc = await A();
-  const rawCategory = String(fd.get('category') || 'auto').trim();
+  const category = resolveStrictPictorialCategory(fd.get('category'), 'Campus & Facilities');
   const title = String(fd.get('title') || '').trim();
   const caption = String(fd.get('caption') || '').trim();
   const preImg = String(fd.get('image_file_uploaded_url') || fd.get('image_uploaded_url') || '').trim();
-  const uploaded = preImg || (await saveImg(fd.get('image_file') || fd.get('image'), { skipPictorialSync: true }));
+  const uploaded = preImg || (await saveImg(fd.get('image_file') || fd.get('image')));
   const chosenUrl = String(fd.get('image_url') || '').trim();
   const image = uploaded || chosenUrl;
 
@@ -1351,16 +1234,15 @@ export async function addSchoolLifePhoto(fd) {
   const synced = await syncPhotoToPictorial({
     image,
     schoolId,
-    explicitCategory: rawCategory,
+    explicitCategory: category,
     fileName: getUploadedName(fd, 'image_file_uploaded_name', 'image_uploaded_name'),
     title,
     caption,
-    sectionHint: 'gallery',
-    forceNewRow: true
+    sectionHint: 'gallery'
   });
 
   done();
-  const assignedCat = synced?.category || 'Pictorial';
+  const assignedCat = synced?.category || category;
   return {
     ok: true,
     category: assignedCat,
@@ -1376,33 +1258,9 @@ export async function updatePhotoCategory(fd) {
   const [existing] = await q('SELECT * FROM photos WHERE id=?', [id]);
   if (!existing) return { ok: false, error: 'Photo not found.' };
 
-  const rawCat = String(fd.get('category') || '').trim();
   const nextTitle = fd.get('title') != null ? String(fd.get('title')).trim() : (existing.title || '');
   const nextCaption = fd.get('caption') != null ? String(fd.get('caption')).trim() : (existing.caption || '');
-
-  let finalCategory = '';
-  if (!rawCat || rawCat.toLowerCase() === 'auto') {
-    let fileName = '';
-    let visualHint = '';
-    const imgMatch = String(existing.image || '').match(/^\/img\/(\d+)(?:\?.*)?$/);
-    if (imgMatch) {
-      const [imgMeta] = await q('SELECT filename, visual_hint FROM images WHERE id=?', [Number(imgMatch[1])]);
-      if (imgMeta) {
-        fileName = String(imgMeta.filename || '');
-        visualHint = String(imgMeta.visual_hint || '');
-      }
-    }
-    finalCategory = categorizePhoto({
-      fileName,
-      imageUrl: existing.image || '',
-      title: nextTitle,
-      caption: nextCaption,
-      sectionHint: existing.source_section || 'gallery',
-      visualHint
-    });
-  } else {
-    finalCategory = normalizePictorialCategory(rawCat, `${nextTitle} ${nextCaption}`) || rawCat;
-  }
+  const finalCategory = resolveStrictPictorialCategory(fd.get('category'), existing.category || 'Campus & Facilities');
 
   await qWrite(
     'UPDATE photos SET category=?, title=?, caption=? WHERE id=?',
@@ -1421,38 +1279,14 @@ export async function updatePhoto(fd) {
   if (!existing) return { ok: false, error: 'Photo not found.' };
 
   const preImg = String(fd.get('image_file_uploaded_url') || fd.get('image_uploaded_url') || '').trim();
-  const uploaded = preImg || (await saveImg(fd.get('image_file') || fd.get('image'), { skipPictorialSync: true }));
+  const uploaded = preImg || (await saveImg(fd.get('image_file') || fd.get('image')));
   const chosenUrl = String(fd.get('image_url') || '').trim();
   const image = uploaded || (chosenUrl && chosenUrl !== existing.image ? chosenUrl : '') || existing.image;
 
   const nextTitle = fd.get('title') != null ? String(fd.get('title')).trim() : (existing.title || '');
   const nextCaption = fd.get('caption') != null ? String(fd.get('caption')).trim() : (existing.caption || '');
-  const rawCat = String(fd.get('category') || '').trim();
   const targetSchoolId = fd.get('school_id') != null ? sid(fd, sc) : existing.school_id;
-
-  let finalCategory = '';
-  if (!rawCat || rawCat.toLowerCase() === 'auto') {
-    let fileName = getUploadedName(fd, 'image_file_uploaded_name', 'image_uploaded_name') || '';
-    let visualHint = '';
-    const imgMatch = String(image || '').match(/^\/img\/(\d+)(?:\?.*)?$/);
-    if (imgMatch) {
-      const [imgMeta] = await q('SELECT filename, visual_hint FROM images WHERE id=?', [Number(imgMatch[1])]);
-      if (imgMeta) {
-        fileName = fileName || String(imgMeta.filename || '');
-        visualHint = String(imgMeta.visual_hint || '');
-      }
-    }
-    finalCategory = categorizePhoto({
-      fileName,
-      imageUrl: image,
-      title: nextTitle,
-      caption: nextCaption,
-      sectionHint: existing.source_section || 'gallery',
-      visualHint
-    });
-  } else {
-    finalCategory = normalizePictorialCategory(rawCat, `${nextTitle} ${nextCaption}`) || rawCat;
-  }
+  const finalCategory = resolveStrictPictorialCategory(fd.get('category'), existing.category || 'Campus & Facilities');
 
   await qWrite(
     'UPDATE photos SET image=?, category=?, title=?, caption=?, school_id=? WHERE id=?' + (sc ? ' AND school_id=?' : ''),
@@ -1644,19 +1478,6 @@ export async function saveAlumniStory(fd) {
     );
   }
 
-  if (uploaded || (chosenUrl && chosenUrl !== existing?.image_url)) {
-    await syncPhotoToPictorial({
-      image: imageUrl,
-      schoolId: 0,
-      fileName: getUploadedName(fd, 'image_file_uploaded_name', 'image_uploaded_name'),
-      title: `${name} (${gradYear})`,
-      caption: quote || `${currentRole}${universityOrCompany ? ` — ${universityOrCompany}` : ''}`,
-      body: story,
-      sourceCategory: 'Alumni',
-      sectionHint: 'alumni'
-    });
-  }
-
   done();
   return { ok: true, message: id > 0 ? 'Alumni story and media updated!' : 'Alumni story published and synced live!' };
 }
@@ -1710,19 +1531,6 @@ export async function saveLearnerTestimonial(fd) {
       'INSERT INTO learner_testimonials(name, grade_or_class, school_id, school_name, comment, photo_url, favorite_subject, future_aspiration, sort, is_published) VALUES(?,?,?,?,?,?,?,?,?,?)',
       [name, gradeOrClass, schoolId, schoolName, comment, photoUrl, favoriteSubject, futureAspiration, sort, isPublished]
     );
-  }
-
-  if (uploaded || (chosenUrl && chosenUrl !== existing?.photo_url)) {
-    await syncPhotoToPictorial({
-      image: photoUrl,
-      schoolId,
-      fileName: getUploadedName(fd, 'image_file_uploaded_name', 'image_uploaded_name'),
-      title: `${name} — ${gradeOrClass}`,
-      caption: comment ? comment.slice(0, 220) : `${favoriteSubject} ${futureAspiration}`.trim(),
-      body: `${comment} ${favoriteSubject} ${futureAspiration}`,
-      sourceCategory: 'Student Voice',
-      sectionHint: 'learner'
-    });
   }
 
   done();

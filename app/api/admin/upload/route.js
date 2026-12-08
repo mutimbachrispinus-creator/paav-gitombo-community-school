@@ -1,19 +1,8 @@
 import { NextResponse } from 'next/server';
-import { revalidatePath } from 'next/cache';
-import { db, q, qWrite, init, normalizeMediaMime, syncPhotoToPictorial } from '@/lib/db';
+import { db, q, qWrite, init, normalizeMediaMime } from '@/lib/db';
 import { getAdmin } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
-
-function revalidatePictorial() {
-  try {
-    revalidatePath('/', 'layout');
-    revalidatePath('/', 'page');
-    revalidatePath('/pictorial');
-    revalidatePath('/about');
-    revalidatePath('/staff-portal', 'page');
-  } catch {}
-}
 
 export async function POST(req) {
   try {
@@ -61,41 +50,12 @@ export async function POST(req) {
       }
 
       const url = `/img/${id}`;
-      let detectedCategory = '';
-      if (mime.startsWith('image/') && uint8.byteLength >= 32) {
-        try {
-          const title = searchParams.get('title') || '';
-          const caption = searchParams.get('cap') || '';
-          const sourceCategory = searchParams.get('cat') || '';
-          const explicitCategory = searchParams.get('ecat') || '';
-          const sectionHint = searchParams.get('sec') || 'upload';
-          const schoolId = Number(searchParams.get('sid')) || Number(admin.scope) || 0;
-
-          const syncRes = await syncPhotoToPictorial({
-            image: url,
-            schoolId,
-            explicitCategory,
-            fileName,
-            title,
-            caption,
-            sourceCategory,
-            sectionHint,
-            visualHint,
-            isInitialUpload: !title && !caption
-          });
-          detectedCategory = syncRes?.category || '';
-          revalidatePictorial();
-        } catch (syncErr) {
-          console.warn('[Single Upload Pictorial Sync Notice]:', syncErr?.message);
-        }
-      }
 
       return NextResponse.json({
         ok: true,
         id,
         url,
-        size: uint8.byteLength,
-        category: detectedCategory
+        size: uint8.byteLength
       });
     }
 
@@ -212,42 +172,13 @@ export async function POST(req) {
       }
 
       const url = `/img/${id}`;
-      let detectedCategory = '';
-      if (String(meta.mime || '').toLowerCase().startsWith('image/') && actualSize >= 32) {
-        try {
-          const title = searchParams.get('title') || '';
-          const caption = searchParams.get('cap') || '';
-          const sourceCategory = searchParams.get('cat') || '';
-          const explicitCategory = searchParams.get('ecat') || '';
-          const sectionHint = searchParams.get('sec') || 'upload';
-          const schoolId = Number(searchParams.get('sid')) || Number(admin.scope) || 0;
-
-          const syncRes = await syncPhotoToPictorial({
-            image: url,
-            schoolId,
-            explicitCategory,
-            fileName: meta.filename || '',
-            title,
-            caption,
-            sourceCategory,
-            sectionHint,
-            visualHint: meta.visual_hint || searchParams.get('vh') || '',
-            isInitialUpload: !title && !caption
-          });
-          detectedCategory = syncRes?.category || '';
-          revalidatePictorial();
-        } catch (syncErr) {
-          console.warn('[Chunked Upload Pictorial Sync Notice]:', syncErr?.message);
-        }
-      }
 
       return NextResponse.json({
         ok: true,
         verified: true,
         id,
         url,
-        size: actualSize,
-        category: detectedCategory
+        size: actualSize
       });
     }
 

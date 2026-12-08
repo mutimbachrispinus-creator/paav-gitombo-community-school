@@ -339,7 +339,11 @@ export default async function Panel({ scope, edit }) {
                       />
                       <div className="form-group" style={{ marginBottom: 0 }}>
                         <label>Or Donate Flyer Image URL</label>
-                        <input name="donate_flyer_image" defaultValue={settings.donate_flyer_image || '/images/campus/senior-fundraiser-flyer.jpg'} />
+                        <input
+                          key={settings.donate_flyer_image || 'default-flyer'}
+                          name="donate_flyer_image"
+                          defaultValue={settings.donate_flyer_image || '/images/campus/senior-fundraiser-flyer.jpg'}
+                        />
                       </div>
                     </div>
                   </div>
@@ -1156,7 +1160,7 @@ export default async function Panel({ scope, edit }) {
                         />
                         <div className="form-group">
                           <label style={{ fontSize: '10.5px', fontWeight: 700 }}>Or Photo URL</label>
-                          <input name="image_url" defaultValue={l.photo_url || ''} style={{ fontSize: '11px', padding: '4px 6px' }} />
+                          <input key={l.photo_url || 'empty'} name="image_url" defaultValue={l.photo_url || ''} style={{ fontSize: '11px', padding: '4px 6px' }} />
                         </div>
                         <div className="form-group">
                           <label style={{ fontSize: '11px', fontWeight: 700 }}>Perspective / Comment *</label>
@@ -1363,7 +1367,7 @@ export default async function Panel({ scope, edit }) {
                           />
                           <div className="form-group">
                             <label style={{ fontSize: '10.5px', fontWeight: 700 }}>Or Photo URL</label>
-                            <input name="image_url" defaultValue={a.image_url || ''} style={{ fontSize: '11.5px', padding: '4px 6px' }} />
+                            <input key={a.image_url || 'empty'} name="image_url" defaultValue={a.image_url || ''} style={{ fontSize: '11.5px', padding: '4px 6px' }} />
                           </div>
                           <MediaFileInput
                             name="video_file"
@@ -1375,7 +1379,7 @@ export default async function Panel({ scope, edit }) {
                           />
                           <div className="form-group">
                             <label style={{ fontSize: '10.5px', fontWeight: 700 }}>Or Video URL / YouTube Link</label>
-                            <input name="video_url" defaultValue={a.video_url || ''} style={{ fontSize: '11.5px', padding: '4px 6px' }} />
+                            <input key={a.video_url || 'empty'} name="video_url" defaultValue={a.video_url || ''} style={{ fontSize: '11.5px', padding: '4px 6px' }} />
                           </div>
                           <div className="form-group">
                             <label style={{ fontSize: '10.5px', fontWeight: 700 }}>Inspirational Quote</label>
@@ -1671,7 +1675,7 @@ export default async function Panel({ scope, edit }) {
                   School Pictorial &amp; Photo Gallery Manager ({schoolLifePhotos.length})
                 </h2>
                 <p style={{ color: '#666', fontSize: '13.5px', margin: '6px 0 0', lineHeight: 1.55 }}>
-                  Every photo uploaded anywhere in the Staff Portal (News, Hero Banners, Student Voices, Alumni, Leadership, Campuses, or directly below) is <strong>automatically included in the School Pictorial</strong> and smart-categorized into <em>Science &amp; Labs</em>, <em>Sports &amp; Athletics</em>, <em>Academics &amp; Classroom</em>, <em>Student Life &amp; Ministry</em>, <em>Clubs, Music &amp; Arts</em>, <em>Events &amp; Chapel</em>, <em>Campus &amp; Facilities</em>, or <em>Community &amp; Leadership</em>. You can also adjust any photo&apos;s category below.
+                  Photos uploaded here publish strictly to the <strong>School Pictorial</strong> under the exact category and campus you select (<em>Science &amp; Labs</em>, <em>Sports &amp; Athletics</em>, <em>Academics &amp; Classroom</em>, <em>Student Life &amp; Ministry</em>, <em>Clubs, Music &amp; Arts</em>, <em>Events &amp; Chapel</em>, <em>Campus &amp; Facilities</em>, or <em>Community &amp; Leadership</em>). Photos uploaded in Leadership, News, Hero Banners, Alumni, or Student Voices remain dedicated to their own sections.
                 </p>
               </div>
               <Link
@@ -1748,15 +1752,15 @@ export default async function Panel({ scope, edit }) {
                           >
                             <input type="hidden" name="id" value={p.id} />
                             <select
+                              key={p.category || 'default-cat'}
                               name="category"
-                              defaultValue={PICTORIAL_CATEGORIES.includes(p.category) ? p.category : PICTORIAL_CATEGORIES[0]}
+                              defaultValue={PICTORIAL_CATEGORIES.includes(p.category) ? p.category : 'Campus & Facilities'}
                               aria-label="Photo category"
                               style={{ flex: 1, padding: '5px 7px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1' }}
                             >
                               {PICTORIAL_CATEGORIES.map(c => (
                                 <option key={c} value={c}>{c}</option>
                               ))}
-                              <option value="auto">✨ Auto-Detect Again</option>
                             </select>
                             <InlineActionButton
                               label="Set"
@@ -1824,7 +1828,7 @@ export default async function Panel({ scope, edit }) {
                             />
                             <div className="form-group">
                               <label style={{ fontSize: '10.5px', fontWeight: 700 }}>Or Image URL</label>
-                              <input name="image_url" defaultValue={p.image} style={{ fontSize: '11px', padding: '4px 6px' }} />
+                              <input key={p.image || 'empty'} name="image_url" defaultValue={p.image} style={{ fontSize: '11px', padding: '4px 6px' }} />
                             </div>
                             <div className="form-group">
                               <label style={{ fontSize: '10.5px', fontWeight: 700 }}>Title</label>
@@ -1836,8 +1840,12 @@ export default async function Panel({ scope, edit }) {
                             </div>
                             <div className="form-group">
                               <label style={{ fontSize: '10.5px', fontWeight: 700 }}>Category</label>
-                              <select name="category" defaultValue={p.category || 'auto'} style={{ fontSize: '11px', padding: '4px 6px' }}>
-                                <option value="auto">✨ Auto-Detect</option>
+                              <select
+                                key={p.category || 'default-edit-cat'}
+                                name="category"
+                                defaultValue={PICTORIAL_CATEGORIES.includes(p.category) ? p.category : 'Campus & Facilities'}
+                                style={{ fontSize: '11px', padding: '4px 6px' }}
+                              >
                                 {PICTORIAL_CATEGORIES.map(c => (
                                   <option key={c} value={c}>{c}</option>
                                 ))}
@@ -1877,9 +1885,8 @@ export default async function Panel({ scope, edit }) {
               <h4 style={{ marginBottom: '12px', color: 'var(--primary-navy)' }}>+ Upload / Add New Picture to School Pictorial</h4>
               <form action="/api/admin/action?action=addSchoolLifePhoto" method="POST" data-admin-action="addSchoolLifePhoto" data-reset-on-save="true" data-pictorial-section="gallery" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '15px' }}>
                 <div className="form-group">
-                  <label>Category (Auto or Manual)</label>
-                  <select name="category" defaultValue="auto">
-                    <option value="auto">✨ Auto-Categorize (Smart Detect: Labs, Sports, Ministries, etc.)</option>
+                  <label>Pictorial Category *</label>
+                  <select name="category" defaultValue="Campus & Facilities" required>
                     {PICTORIAL_CATEGORIES.map(c => (
                       <option key={c} value={c}>{c}</option>
                     ))}
@@ -1913,7 +1920,7 @@ export default async function Panel({ scope, edit }) {
                   maxSizeMB={50}
                   sectionHint="gallery"
                   label="Upload Image File"
-                  helpText="Supports JPG, PNG, WEBP, GIF, AVIF up to 50MB — auto-categorized immediately on upload"
+                  helpText="Supports JPG, PNG, WEBP, GIF, AVIF up to 50MB — saved strictly to your selected Pictorial category"
                 />
                 <div className="form-group">
                   <label>Or Paste Image URL</label>
@@ -2080,6 +2087,7 @@ export default async function Panel({ scope, edit }) {
                 <div className="form-group">
                   <label>School Fees Link / URL</label>
                   <input
+                    key={es ? (es.fees_url || 'empty-fees') : (settings.fees_url || 'default-fees')}
                     name="fees_url"
                     defaultValue={es ? (es.fees_url || '') : (settings.fees_url || '/contact#fees')}
                     placeholder="https://... (e.g. PDF link, Google Drive, payment portal, or /contact#fees)"
@@ -2138,7 +2146,7 @@ export default async function Panel({ scope, edit }) {
                   />
                   <div className="form-group">
                     <label>Or School Cover Photo URL</label>
-                    <input name="image_url" defaultValue={es.image || ''} placeholder="e.g. /images/campus/founder-students.jpg" />
+                    <input key={es.image || 'empty'} name="image_url" defaultValue={es.image || ''} placeholder="e.g. /images/campus/founder-students.jpg" />
                   </div>
                 </>
               )}
@@ -2347,7 +2355,7 @@ export default async function Panel({ scope, edit }) {
                         />
                         <div className="form-group">
                           <label style={{ fontSize: '11px', fontWeight: 700 }}>Or Photo URL</label>
-                          <input name="image_url" defaultValue={m.image || ''} style={{ fontSize: '12px', padding: '5px 7px' }} />
+                          <input key={m.image || 'empty'} name="image_url" defaultValue={m.image || ''} style={{ fontSize: '12px', padding: '5px 7px' }} />
                         </div>
                         {scope ? (
                           <input type="hidden" name="school_id" value={scope} />
@@ -2645,7 +2653,7 @@ export default async function Panel({ scope, edit }) {
                           />
                           <div className="form-group">
                             <label style={{ fontSize: '11px', fontWeight: 700 }}>Or Video URL / YouTube Link</label>
-                            <input name="youtube_url" defaultValue={v.youtube_url} style={{ fontSize: '12px', padding: '5px 7px' }} />
+                            <input key={v.youtube_url || 'empty'} name="youtube_url" defaultValue={v.youtube_url} style={{ fontSize: '12px', padding: '5px 7px' }} />
                           </div>
                           <MediaFileInput
                             name="thumbnail_file"
@@ -2657,7 +2665,7 @@ export default async function Panel({ scope, edit }) {
                           />
                           <div className="form-group">
                             <label style={{ fontSize: '11px', fontWeight: 700 }}>Or Thumbnail URL</label>
-                            <input name="thumbnail_url" defaultValue={v.thumbnail} style={{ fontSize: '12px', padding: '5px 7px' }} />
+                            <input key={v.thumbnail || 'empty'} name="thumbnail_url" defaultValue={v.thumbnail} style={{ fontSize: '12px', padding: '5px 7px' }} />
                           </div>
                           <div className="form-group">
                             <label style={{ fontSize: '11px', fontWeight: 700 }}>Category</label>
@@ -3025,7 +3033,7 @@ export default async function Panel({ scope, edit }) {
                           />
                           <div className="form-group">
                             <label style={{ fontSize: '11px', fontWeight: 700 }}>Or Preset / Custom URL</label>
-                            <input name="image_url" defaultValue={h.image} style={{ fontSize: '12px', padding: '5px 7px' }} />
+                            <input key={h.image || 'empty'} name="image_url" defaultValue={h.image} style={{ fontSize: '12px', padding: '5px 7px' }} />
                           </div>
                           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
                             <div className="form-group">
@@ -3225,7 +3233,7 @@ export default async function Panel({ scope, edit }) {
                             />
                             <div className="form-group">
                               <label style={{ fontSize: '11px', fontWeight: 700 }}>Or Image URL</label>
-                              <input name="image_url" defaultValue={p.image || ''} style={{ fontSize: '12px', padding: '5px 7px' }} />
+                              <input key={p.image || 'empty'} name="image_url" defaultValue={p.image || ''} style={{ fontSize: '12px', padding: '5px 7px' }} />
                             </div>
                             <div className="form-group">
                               <label style={{ fontSize: '11px', fontWeight: 700 }}>Article Content / Body *</label>

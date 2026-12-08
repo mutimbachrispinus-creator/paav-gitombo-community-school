@@ -605,7 +605,7 @@ export default function PictorialGallery({
           <i className="fa-regular fa-images" style={{ fontSize: '32px', color: '#94a3b8', marginBottom: '10px' }} />
           <h4 style={{ margin: '0 0 6px', color: 'var(--primary-navy)' }}>No photos match this filter yet</h4>
           <p style={{ margin: '0 0 16px', fontSize: '14px', color: '#64748b' }}>
-            New photos uploaded anywhere on the website automatically appear in their matching Pictorial category.
+            Try selecting another Pictorial category, campus filter, or search term.
           </p>
           {(activeCategory !== 'All' || activeSchool !== '0' || searchQuery) && (
             <button

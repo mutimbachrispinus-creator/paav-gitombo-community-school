@@ -1,34 +1,6 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-import { uploadMediaFile, callAdminAction } from '@/lib/adminClient';
-
-function mapActionToSectionHint(actionName = '') {
-  const a = String(actionName || '');
-  if (a.includes('Hero')) return 'hero';
-  if (a.includes('Post')) return 'news';
-  if (a.includes('Leadership')) return 'leadership';
-  if (a.includes('Alumni')) return 'alumni';
-  if (a.includes('Learner')) return 'learner';
-  if (a.includes('Video')) return 'video';
-  if (a.includes('School') && !a.includes('SchoolLife')) return 'school';
-  if (a.includes('Photo')) return 'gallery';
-  return 'upload';
-}
-
-function readFormUploadContext(wrapperEl) {
-  const form = wrapperEl?.closest('form');
-  if (!form) return {};
-  const fd = new FormData(form);
-  const actionName = form.getAttribute('data-admin-action') || '';
-  const sectionHint = mapActionToSectionHint(actionName);
-  const title = String(fd.get('title') || fd.get('headline') || fd.get('name') || '').trim();
-  const caption = String(fd.get('caption') || fd.get('sub') || fd.get('description') || fd.get('quote') || '').trim();
-  const rawCat = String(fd.get('category') || '').trim();
-  const explicitCategory = sectionHint === 'gallery' && rawCat && rawCat.toLowerCase() !== 'auto' ? rawCat : '';
-  const sourceCategory = sectionHint !== 'gallery' ? rawCat : '';
-  const schoolId = Number(fd.get('school_id')) || 0;
-  return { sectionHint, title, caption, sourceCategory, explicitCategory, schoolId };
-}
+import { uploadMediaFile } from '@/lib/adminClient';
 
 export default function MediaFileInput({
   name,
@@ -42,24 +14,34 @@ export default function MediaFileInput({
   const effectiveMaxMB = type === 'video' ? Math.max(maxSizeMB, 100) : Math.max(maxSizeMB, 50);
   const [fileInfo, setFileInfo] = useState(null);
   const [uploadedUrl, setUploadedUrl] = useState('');
-  const [detectedCategory, setDetectedCategory] = useState('');
   const [isUploading, setIsUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState('');
   const inputRef = useRef(null);
   const wrapperRef = useRef(null);
   const uploadSeqRef = useRef(0);
+  const previewBlobRef = useRef('');
+
+  const revokePreviewBlob = () => {
+    if (previewBlobRef.current && typeof URL !== 'undefined') {
+      try {
+        URL.revokeObjectURL(previewBlobRef.current);
+      } catch {}
+      previewBlobRef.current = '';
+    }
+  };
 
   useEffect(() => {
     const el = wrapperRef.current;
     const form = el?.closest('form');
-    if (!form) return;
+    if (!form) return () => revokePreviewBlob();
 
     const handleFormReset = () => {
       uploadSeqRef.current += 1;
+      revokePreviewBlob();
+      if (inputRef.current) inputRef.current.value = '';
       setFileInfo(null);
       setUploadedUrl('');
-      setDetectedCategory('');
       setIsUploading(false);
       setProgress(0);
       setError('');
@@ -72,14 +54,19 @@ export default function MediaFileInput({
     };
 
     form.addEventListener('reset', handleFormReset);
-    return () => form.removeEventListener('reset', handleFormReset);
+    form.addEventListener('paav:form-success', handleFormReset);
+    return () => {
+      form.removeEventListener('reset', handleFormReset);
+      form.removeEventListener('paav:form-success', handleFormReset);
+      revokePreviewBlob();
+    };
   }, []);
 
   const handleFileChange = (e) => {
     setError('');
     setUploadedUrl('');
-    setDetectedCategory('');
     setProgress(0);
+    revokePreviewBlob();
 
     const wrapperEl = wrapperRef.current;
     if (wrapperEl) {
@@ -110,6 +97,7 @@ export default function MediaFileInput({
     if (type === 'image' && typeof URL !== 'undefined') {
       try {
         previewUrl = URL.createObjectURL(file);
+        previewBlobRef.current = previewUrl;
       } catch {}
     }
 
@@ -122,11 +110,9 @@ export default function MediaFileInput({
     const seq = ++uploadSeqRef.current;
     setIsUploading(true);
     setProgress(5);
-    const context = type === 'image' ? readFormUploadContext(wrapperEl) : {};
 
     const promise = uploadMediaFile(file, {
       type,
-      context,
       onProgress: (pct) => {
         if (uploadSeqRef.current === seq) {
           setProgress(pct);
@@ -138,7 +124,6 @@ export default function MediaFileInput({
 
       if (res?.ok && res?.url) {
         setUploadedUrl(res.url);
-        setDetectedCategory(res.category || '');
         setProgress(100);
         if (wrapperRef.current) {
           wrapperRef.current.dataset.uploadedUrl = res.url;
@@ -168,14 +153,10 @@ export default function MediaFileInput({
 
   const handleClear = () => {
     uploadSeqRef.current += 1;
-    const prevUrl = uploadedUrl || wrapperRef.current?.dataset?.uploadedUrl || '';
-    if (prevUrl && type === 'image') {
-      callAdminAction('discardUnlinkedUpload', { url: prevUrl }).catch(() => {});
-    }
+    revokePreviewBlob();
     if (inputRef.current) inputRef.current.value = '';
     setFileInfo(null);
     setUploadedUrl('');
-    setDetectedCategory('');
     setIsUploading(false);
     setProgress(0);
     setError('');
@@ -282,9 +263,7 @@ export default function MediaFileInput({
                 ) : uploadedUrl ? (
                   <>
                     <i className="fa-solid fa-circle-check" style={{ marginRight: '5px' }} />
-                    Uploaded &amp; verified ({fileInfo.sizeMB} MB)
-                    {type === 'image' && detectedCategory ? ` • Auto-added to Pictorial (${detectedCategory})` : ''}
-                    {' '}— click Publish/Save below
+                    Uploaded &amp; verified ({fileInfo.sizeMB} MB) — click Publish/Save below
                   </>
                 ) : (
                   `Selected (${fileInfo.sizeMB} MB)`
