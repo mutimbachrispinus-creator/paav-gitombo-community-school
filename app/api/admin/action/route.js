@@ -130,10 +130,15 @@ export async function POST(req) {
   } catch (err) {
     console.error(`[Admin Action API Error: ${actionName}]:`, err);
     const status = err?.statusCode || 500;
+    const rawMsg = String(err?.message || '').trim();
+    const isServerFetchErr = /^(failed to fetch|fetch failed)$/i.test(rawMsg);
+    const errorMsg = isServerFetchErr
+      ? 'Database write could not reach Turso/LibSQL from the server. Check TURSO_URL, TURSO_TOKEN, and database status, then try again.'
+      : (rawMsg || 'Portal operation could not be completed. Please try again.');
     return NextResponse.json(
       {
         ok: false,
-        error: err?.message || 'Portal operation could not be completed. Please try again.'
+        error: errorMsg
       },
       { status }
     );

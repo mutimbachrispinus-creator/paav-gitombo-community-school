@@ -1,5 +1,6 @@
 'use client';
-import { useState, useTransition } from 'react';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { callAdminAction } from '@/lib/adminClient';
 
 export default function TelecomGatewayTester({
@@ -9,23 +10,30 @@ export default function TelecomGatewayTester({
   dbHasAtKey = false,
   dbHasAtUser = false
 }) {
+  const router = useRouter();
   const [atUser, setAtUser] = useState(initialSettings.at_username || '');
   const [atKey, setAtKey] = useState(initialSettings.at_api_key || '');
   const [atSender, setAtSender] = useState(initialSettings.at_sender_id || '');
   const [adminPhone, setAdminPhone] = useState(initialSettings.admin_sms_phone || '+254 758 922 915');
+  const [savedToDb, setSavedToDb] = useState({ key: dbHasAtKey, user: dbHasAtUser });
 
   const [testPhone, setTestPhone] = useState(initialSettings.admin_sms_phone || '+254 758 922 915');
   const [testStatus, setTestStatus] = useState(null);
-  const [isTestPending, startTestTransition] = useTransition();
+  const [isTestPending, setIsTestPending] = useState(false);
 
   const [saveStatus, setSaveStatus] = useState(null);
-  const [isSavePending, startSaveTransition] = useTransition();
+  const [isSavePending, setIsSavePending] = useState(false);
 
-  const keyConfigured = hasEnvAtKey || dbHasAtKey || Boolean(atKey);
-  const userConfigured = hasEnvAtUser || dbHasAtUser || Boolean(atUser);
+  useEffect(() => {
+    setSavedToDb({ key: dbHasAtKey, user: dbHasAtUser });
+  }, [dbHasAtKey, dbHasAtUser]);
 
-  const handleTestSms = (e) => {
+  const keyConfigured = hasEnvAtKey || savedToDb.key || Boolean(atKey.trim());
+  const userConfigured = hasEnvAtUser || savedToDb.user || Boolean(atUser.trim());
+
+  const handleTestSms = async (e) => {
     e.preventDefault();
+    if (isTestPending) return;
     setTestStatus(null);
 
     if (!userConfigured) {
@@ -39,56 +47,67 @@ export default function TelecomGatewayTester({
     const fd = new FormData();
     fd.append('phone', testPhone);
 
-    startTestTransition(async () => {
-      try {
-        const res = await callAdminAction('testAfricasTalking', fd);
-        if (res?.ok) {
-          setTestStatus({
-            type: 'success',
-            message: res.message || `✓ Verification SMS dispatched successfully to ${testPhone}!`
-          });
-        } else {
-          setTestStatus({
-            type: 'error',
-            message: res?.error || "Failed to dispatch SMS through Africa's Talking."
-          });
-        }
-      } catch (err) {
+    setIsTestPending(true);
+    try {
+      const res = await callAdminAction('testAfricasTalking', fd);
+      if (res?.ok) {
+        setTestStatus({
+          type: 'success',
+          message: res.message || `✓ Verification SMS dispatched successfully to ${testPhone}!`
+        });
+      } else {
         setTestStatus({
           type: 'error',
-          message: err?.message || 'Network error communicating with telecom gateway.'
+          message: res?.error || "Failed to dispatch SMS through Africa's Talking."
         });
       }
-    });
+    } catch (err) {
+      setTestStatus({
+        type: 'error',
+        message: err?.message || 'Network error communicating with telecom gateway.'
+      });
+    } finally {
+      setIsTestPending(false);
+    }
   };
 
-  const handleSaveSettings = (e) => {
+  const handleSaveSettings = async (e) => {
     e.preventDefault();
+    if (isSavePending) return;
     setSaveStatus(null);
     const fd = new FormData(e.currentTarget);
 
-    startSaveTransition(async () => {
-      try {
-        const res = await callAdminAction('saveApiIntegrations', fd);
-        if (res?.ok) {
-          setSaveStatus({
-            type: 'success',
-            message: "✓ Africa's Talking credentials and recipient handsets saved and synced live!"
-          });
-          setTimeout(() => setSaveStatus(null), 6000);
-        } else {
-          setSaveStatus({
-            type: 'error',
-            message: res?.error || 'Failed to save settings.'
-          });
+    setIsSavePending(true);
+    try {
+      const res = await callAdminAction('saveApiIntegrations', fd);
+      if (res?.ok) {
+        setSavedToDb(prev => ({
+          key: prev.key || Boolean(String(fd.get('at_api_key') || '').trim()),
+          user: prev.user || Boolean(String(fd.get('at_username') || '').trim())
+        }));
+        if (String(fd.get('admin_sms_phone') || '').trim()) {
+          setTestPhone(String(fd.get('admin_sms_phone')).trim());
         }
-      } catch (err) {
+        setSaveStatus({
+          type: 'success',
+          message: "✓ Africa's Talking credentials and recipient handsets saved and synced live!"
+        });
+        try { router.refresh(); } catch {}
+        setTimeout(() => setSaveStatus(null), 6000);
+      } else {
         setSaveStatus({
           type: 'error',
-          message: err?.message || 'Error saving settings.'
+          message: res?.error || 'Failed to save settings.'
         });
       }
-    });
+    } catch (err) {
+      setSaveStatus({
+        type: 'error',
+        message: err?.message || 'Error saving settings.'
+      });
+    } finally {
+      setIsSavePending(false);
+    }
   };
 
   return (

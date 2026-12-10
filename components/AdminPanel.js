@@ -3949,10 +3949,10 @@ export default async function Panel({ scope, edit }) {
             {/* TELECOM GATEWAY SETTINGS & INTERACTIVE TESTER */}
             <TelecomGatewayTester
               initialSettings={{
-                at_api_key: telecomCreds?.apiKey || vals.at_api_key || '',
-                at_username: telecomCreds?.username || vals.at_username || '',
-                at_sender_id: telecomCreds?.senderId || vals.at_sender_id || '',
-                admin_sms_phone: vals.admin_sms_phone || '+254 758 922 915'
+                at_api_key: telecomCreds?.apiKey || settings.at_api_key || '',
+                at_username: telecomCreds?.username || settings.at_username || '',
+                at_sender_id: telecomCreds?.senderId || settings.at_sender_id || '',
+                admin_sms_phone: settings.admin_sms_phone || D.admin_sms_phone || '+254 758 922 915'
               }}
               hasEnvAtKey={telecomCreds?.apiKeySource === 'environment'}
               hasEnvAtUser={telecomCreds?.usernameSource === 'environment'}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'paav-gitombo-v3';
+const CACHE_NAME = 'paav-gitombo-v4';
 const STATIC_ASSETS = [
   '/manifest.json',
   '/favicon.ico?v=20261202b',

@@ -4,6 +4,7 @@ import { headers } from 'next/headers';
 import {
   q,
   qWrite,
+  qBatchWrite,
   getDb,
   init,
   saveImg,
@@ -344,7 +345,6 @@ export async function saveSchool(fd) {
   await init();
   const sc = await A(),
     id = sc || +fd.get('school_id') || 0;
-  const client = getDb();
   if (!id) {
     const stmts = [];
     for (const k of Object.keys(D)) {
@@ -356,7 +356,7 @@ export async function saveSchool(fd) {
       }
     }
     if (stmts.length) {
-      await client.batch(stmts, 'write');
+      await qBatchWrite(stmts, 'write');
     }
   } else {
     const [existingSchool] = await q('SELECT image FROM schools WHERE id=?', [id]);
@@ -388,7 +388,7 @@ export async function saveSchool(fd) {
       });
     }
     if (stmts.length) {
-      await client.batch(stmts, 'write');
+      await qBatchWrite(stmts, 'write');
     }
   }
   done();
@@ -1194,7 +1194,6 @@ export async function deleteAdminAccount(fd) {
 export async function saveGlanceMetrics(fd) {
   await init();
   await A();
-  const client = getDb();
   const stmts = [];
   for (let i = 1; i <= 6; i++) {
     const val = String(fd.get(`metric_${i}_val`) || '').trim();
@@ -1210,7 +1209,7 @@ export async function saveGlanceMetrics(fd) {
     }
   }
   if (stmts.length) {
-    await client.batch(stmts, 'write');
+    await qBatchWrite(stmts, 'write');
   }
   done();
   return { ok: true, message: 'Distinction metrics saved and synced live!' };
@@ -1828,6 +1827,7 @@ export async function requestPasswordChangeOTP(fd) {
 
 export async function saveApiIntegrations(fd) {
   await C();
+  await init();
   const resendKey = String(fd.get('resend_api_key') || '').trim();
   const resendFrom = String(fd.get('resend_from') || '').trim();
   const atKey = String(fd.get('at_api_key') || '').trim();
@@ -1835,17 +1835,16 @@ export async function saveApiIntegrations(fd) {
   const atSender = String(fd.get('at_sender_id') || '').trim();
   const adminSmsPhone = String(fd.get('admin_sms_phone') || '').trim();
 
-  const client = getDb();
   const batch = [];
   if (resendKey) batch.push({ sql: "INSERT INTO settings(k,v) VALUES('resend_api_key',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", args: [resendKey] });
   if (resendFrom) batch.push({ sql: "INSERT INTO settings(k,v) VALUES('resend_from',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", args: [resendFrom] });
   if (atKey) batch.push({ sql: "INSERT INTO settings(k,v) VALUES('at_api_key',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", args: [atKey] });
   if (atUser) batch.push({ sql: "INSERT INTO settings(k,v) VALUES('at_username',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", args: [atUser] });
-  if (atSender) batch.push({ sql: "INSERT INTO settings(k,v) VALUES('at_sender_id',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", args: [atSender] });
+  if (fd.has('at_sender_id')) batch.push({ sql: "INSERT INTO settings(k,v) VALUES('at_sender_id',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", args: [atSender] });
   if (adminSmsPhone) batch.push({ sql: "INSERT INTO settings(k,v) VALUES('admin_sms_phone',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", args: [adminSmsPhone] });
 
   if (batch.length) {
-    await client.batch(batch, 'write');
+    await qBatchWrite(batch, 'write');
   }
 
   done();
@@ -1879,7 +1878,6 @@ export async function verifyPasswordChangeOTP(fd) {
     const h = hashPw(finalPassword);
     const targetEmail = (otpRecord.target_email || targetKey || '').toLowerCase();
 
-    const client = getDb();
     const batchStmts = [
       {
         sql: "INSERT INTO settings (k, v) VALUES ('admin_master_password', ?) ON CONFLICT(k) DO UPDATE SET v=excluded.v",
@@ -1907,7 +1905,7 @@ export async function verifyPasswordChangeOTP(fd) {
       }
     ];
 
-    await client.batch(batchStmts, 'write');
+    await qBatchWrite(batchStmts, 'write');
 
     done();
     return { ok: true, message: 'Password updated and synchronized successfully! You can now sign in immediately with your new password.' };
@@ -1920,7 +1918,6 @@ export async function verifyPasswordChangeOTP(fd) {
 export async function saveSocialMediaLinks(fd) {
   await A();
   await init();
-  const client = getDb();
   const fields = [
     'social_facebook',
     'social_instagram',
@@ -1944,7 +1941,7 @@ export async function saveSocialMediaLinks(fd) {
     }
   }
   if (stmts.length) {
-    await client.batch(stmts, 'write');
+    await qBatchWrite(stmts, 'write');
   }
   done();
   return { ok: true, message: 'Social media & outreach links saved successfully!' };
@@ -1953,7 +1950,6 @@ export async function saveSocialMediaLinks(fd) {
 export async function saveSiteContent(fd) {
   await A();
   await init();
-  const client = getDb();
   const textFields = [
     'alert_pill',
     'alert_text',
@@ -2001,7 +1997,7 @@ export async function saveSiteContent(fd) {
   }
 
   if (stmts.length) {
-    await client.batch(stmts, 'write');
+    await qBatchWrite(stmts, 'write');
   }
   done();
   return { ok: true, message: 'Homepage, announcement banner, and donation settings saved & synced live!' };
