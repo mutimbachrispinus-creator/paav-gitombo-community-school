@@ -534,7 +534,7 @@ export default async function Panel({ scope, edit }) {
                   </div>
                   <div className="form-group">
                     <label>Operating Admin Username / Email</label>
-                    <input name="admin_email" placeholder="e.g. senior@paavgitomboschool.com" />
+                    <input name="admin_email" placeholder="e.g. senior@paav-gitomboschool.co.ke" />
                     <small style={{ color: '#888', fontSize: '11px', display: 'block', marginTop: '2px' }}>
                       Auto-derived based on first name of school (e.g. senior@...) if left blank.
                     </small>
@@ -689,7 +689,7 @@ export default async function Panel({ scope, edit }) {
                   </div>
                   <div className="form-group">
                     <label>Email Address *</label>
-                    <input name="email" type="email" placeholder="jmwangi@paavgitomboschool.com" required />
+                    <input name="email" type="email" placeholder="jmwangi@paav-gitomboschool.co.ke" required />
                   </div>
                   <div className="form-group">
                     <label>Password *</label>
@@ -739,7 +739,7 @@ export default async function Panel({ scope, edit }) {
               Central administrators (username: <code>admin</code>) and created school operating administrators can update their login credentials. A 6-digit One-Time Password (OTP) is automatically generated and dispatched to the administrator&apos;s verified email address to confirm the update.
             </p>
             <AdminPasswordChange
-              defaultEmail={vals.admin_recovery_email || vals.admin_email || 'admin@paavgitomboschool.com'}
+              defaultEmail={vals.admin_recovery_email || vals.admin_email || 'admin@paav-gitomboschool.co.ke'}
               defaultPhone={vals.admin_recovery_phone || vals.admin_sms_phone || vals.phone || '+254 758 922 915'}
             />
           </section>
@@ -3713,7 +3713,7 @@ export default async function Panel({ scope, edit }) {
               PAAV-Gitombo Webmail Hub (Resend Inbound &amp; Outbound Console)
             </h2>
             <p style={{ color: '#666', fontSize: '14px', marginBottom: '20px' }}>
-              Gmail-inspired webmail client for <code>@paavgitomboschool.com</code> accounts. Receive admissions inquiries, review parent messages, and compose outbound transactional correspondence.
+              Gmail-inspired webmail client for <code>@paav-gitomboschool.co.ke</code> accounts. Receive admissions inquiries, review parent messages, and compose outbound transactional correspondence.
             </p>
 
             {/* EMBEDDED GMAIL-STYLE WEBMAIL CLIENT */}
@@ -3723,7 +3723,7 @@ export default async function Panel({ scope, edit }) {
                 commLogs={commLogs}
                 emailAccounts={emailAccountsList}
                 schools={list}
-                currentAdminEmail="admin@paavgitomboschool.com"
+                currentAdminEmail="admin@paav-gitomboschool.co.ke"
               />
             </div>
           </section>
@@ -3794,7 +3794,7 @@ export default async function Panel({ scope, edit }) {
                     Transactional email delivery for visit bookings, admission inquiries, and guardian alerts.
                   </p>
                   <div style={{ fontSize: '11.5px', color: '#475569', background: '#F8FAFC', padding: '8px', borderRadius: '4px' }}>
-                    Source: <strong>{resendCreds?.apiKeySource || 'Not Configured'}</strong> &bull; From: <code>{resendCreds?.customFromSetting || 'info@paavgitomboschool.com'}</code>
+                    Source: <strong>{resendCreds?.apiKeySource || 'Not Configured'}</strong> &bull; From: <code>{resendCreds?.customFromSetting || 'info@paav-gitomboschool.co.ke'}</code>
                   </div>
                 </div>
 
@@ -3934,7 +3934,7 @@ export default async function Panel({ scope, edit }) {
                 <h4 style={{ marginBottom: '8px' }}>Resend Email Gateway</h4>
                 <p style={{ fontSize: '13px', color: '#666', marginBottom: '10px' }}>Verify outbound transactional email delivery.</p>
                 <form action="/api/admin/action?action=testResend" method="POST" data-admin-action="testResend" style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                  <input name="email" type="email" defaultValue="info@paavgitomboschool.com" style={{ padding: '8px', fontSize: '13px', flex: 1 }} required />
+                  <input name="email" type="email" defaultValue="info@paav-gitomboschool.co.ke" style={{ padding: '8px', fontSize: '13px', flex: 1 }} required />
                   <InlineActionButton
                     label="Send Test"
                     pendingLabel="Sending..."

@@ -76,7 +76,15 @@ export default async function RootLayout({ children }) {
   }
 
   const phone = settings.phone || process.env.SCHOOL_PHONE || '+254 758 922 915';
-  const email = settings.email || process.env.SCHOOL_EMAIL || 'info@paavgitomboschool.com';
+  const email = (settings.email && settings.email !== 'info@paavgitomboschool.com' ? settings.email : null) || process.env.SCHOOL_EMAIL || 'info@paav-gitomboschool.co.ke';
+  const officialEmails = Array.from(new Set([
+    email,
+    'info@paav-gitomboschool.co.ke',
+    'support@paav-gitomboschool.co.ke',
+    'admin@paav-gitomboschool.co.ke',
+    'admissions@paav-gitombo.co.ke',
+    'finance@paav-gitomboschool.co.ke'
+  ].filter(Boolean)));
   const mapsUrl = settings.maps_url || 'https://www.google.com/maps/search/?api=1&query=PAAV-Gitombo+community+school,+XR69%2BP2H,+Gitombo,+Kiambu+County';
   const whatsappUrl = settings.whatsapp_url || 'https://wa.me/254758922915?text=Hello%20PAAV-Gitombo%20Community%20School%2C%20I%20would%20like%20to%20inquire.';
   const adminPath = '/staff-portal';
@@ -249,8 +257,13 @@ export default async function RootLayout({ children }) {
                 <br /><br />
                 <strong style={{ color: '#ffffff' }}>Admissions Desk:</strong><br />
                 <a href={`tel:${phone.replace(/\s+/g, '')}`} className="footer-contact-link">{phone}</a><br /><br />
-                <strong style={{ color: '#ffffff' }}>Official Email:</strong><br />
-                <a href={`mailto:${email}`} className="footer-contact-link">{email}</a>
+                <strong style={{ color: '#ffffff' }}>Official Emails:</strong><br />
+                {officialEmails.map((em, idx) => (
+                  <span key={em}>
+                    <a href={`mailto:${em}`} className="footer-contact-link">{em}</a>
+                    {idx < officialEmails.length - 1 && <br />}
+                  </span>
+                ))}
               </p>
             </div>
 

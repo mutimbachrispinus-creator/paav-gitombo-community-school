@@ -54,7 +54,7 @@ const ROLES = [
     summary: 'Access the Staff & Administrative Console, explore open teaching opportunities, and grow together through our weekly Wednesday Staff Bible Study.',
     links: [
       { label: 'Staff & Admin Portal', sub: 'Secure console sign-in', href: '/staff-portal', icon: 'fa-solid fa-user-shield' },
-      { label: 'Join Our Team (Careers)', sub: 'careers@paavgitomboschool.com', href: '/careers', icon: 'fa-solid fa-briefcase' },
+      { label: 'Join Our Team (Careers)', sub: 'info@paav-gitomboschool.co.ke', href: '/careers', icon: 'fa-solid fa-briefcase' },
       { label: 'Leadership & Governance', sub: 'Founder & teaching team bios', href: '/about/leadership', icon: 'fa-solid fa-users' },
       { label: 'Term Calendar & Events', sub: 'Open Days, Trips & Closing Day', href: '/quick-links/term-dates', icon: 'fa-regular fa-calendar-days' }
     ]

@@ -71,7 +71,7 @@ const MODULE_GROUPS = [
     modules: [
       { id: 'visits', label: 'Campus Visit Bookings', keywords: 'visits tours bookings calendar walk-in' },
       { id: 'enquiries', label: 'Admissions Enquiries', keywords: 'enquiries inquiries parent questions contact' },
-      { id: 'webmail', label: 'Webmail Inbox (@paavgitomboschool)', keywords: 'webmail email inbox resend compose send' },
+      { id: 'webmail', label: 'Webmail Inbox (@paav-gitomboschool.co.ke)', keywords: 'webmail email inbox resend compose send' },
       { id: 'careers', label: 'Jobs & Career Applications', keywords: 'careers jobs vacancies hiring applicants cv' }
     ]
   },

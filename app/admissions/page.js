@@ -29,7 +29,7 @@ export default async function AdmissionsPage({ searchParams }) {
   }
 
   const phone = st.phone || '+254 758 922 915';
-  const email = st.email || 'info@paavgitomboschool.com';
+  const email = (st.email && st.email !== 'info@paavgitomboschool.com' ? st.email : null) || 'info@paav-gitomboschool.co.ke';
   const mapsUrl = st.maps_url || 'https://www.google.com/maps/search/?api=1&query=PAAV-Gitombo+community+school,+XR69%2BP2H,+Gitombo,+Kiambu+County';
   const whatsappUrl = st.whatsapp_url || 'https://wa.me/254758922915?text=Hello%20PAAV-Gitombo%20Community%20School%2C%20I%20would%20like%20to%20inquire.';
   const feesUrl = st.fees_url || '/admissions#fees';

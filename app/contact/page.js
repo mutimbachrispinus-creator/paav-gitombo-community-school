@@ -21,7 +21,7 @@ export default async function ContactPage({ searchParams }) {
   const st = await S();
 
   const phone = st.phone || '+254 758 922 915';
-  const email = st.email || 'info@paavgitomboschool.com';
+  const email = (st.email && st.email !== 'info@paavgitomboschool.com' ? st.email : null) || 'info@paav-gitomboschool.co.ke';
   const location = st.location || "Gitombo 'B', Komothai, Kiambu County";
 
   return (
@@ -452,14 +452,26 @@ export default async function ContactPage({ searchParams }) {
                   }}>
                     <i className="fa-solid fa-envelope" />
                   </div>
-                  <div style={{ fontSize: '13px', lineHeight: 1.5 }}>
+                  <div style={{ fontSize: '13px', lineHeight: 1.55 }}>
                     <div>
-                      <strong style={{ color: '#fda4af', fontSize: '11px' }}>ADMISSIONS:</strong><br />
-                      <a href="mailto:admissions@paavgitomboschool.com" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 600 }}>admissions@paavgitomboschool.com</a>
-                    </div>
-                    <div style={{ marginTop: '4px' }}>
                       <strong style={{ color: '#fda4af', fontSize: '11px' }}>GENERAL INQUIRIES:</strong><br />
-                      <a href="mailto:info@paavgitomboschool.com" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 600 }}>info@paavgitomboschool.com</a>
+                      <a href="mailto:info@paav-gitomboschool.co.ke" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 600 }}>info@paav-gitomboschool.co.ke</a>
+                    </div>
+                    <div style={{ marginTop: '6px' }}>
+                      <strong style={{ color: '#fda4af', fontSize: '11px' }}>ADMISSIONS:</strong><br />
+                      <a href="mailto:admissions@paav-gitombo.co.ke" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 600 }}>admissions@paav-gitombo.co.ke</a>
+                    </div>
+                    <div style={{ marginTop: '6px' }}>
+                      <strong style={{ color: '#fda4af', fontSize: '11px' }}>SUPPORT DESK:</strong><br />
+                      <a href="mailto:support@paav-gitomboschool.co.ke" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 600 }}>support@paav-gitomboschool.co.ke</a>
+                    </div>
+                    <div style={{ marginTop: '6px' }}>
+                      <strong style={{ color: '#fda4af', fontSize: '11px' }}>ADMINISTRATION:</strong><br />
+                      <a href="mailto:admin@paav-gitomboschool.co.ke" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 600 }}>admin@paav-gitomboschool.co.ke</a>
+                    </div>
+                    <div style={{ marginTop: '6px' }}>
+                      <strong style={{ color: '#fda4af', fontSize: '11px' }}>FINANCE &amp; BURSAR:</strong><br />
+                      <a href="mailto:finance@paav-gitomboschool.co.ke" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 600 }}>finance@paav-gitomboschool.co.ke</a>
                     </div>
                   </div>
                 </div>

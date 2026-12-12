@@ -9,8 +9,8 @@ export async function GET() {
     providers: {
       resend: {
         configured: Boolean(process.env.RESEND_API_KEY),
-        from: process.env.MAIL_FROM || 'PAAV-Gitombo Community School <info@paavgitomboschool.com>',
-        schoolEmail: process.env.SCHOOL_EMAIL || 'info@paavgitomboschool.com'
+        from: process.env.MAIL_FROM || 'PAAV-Gitombo Community School <info@paav-gitomboschool.co.ke>',
+        schoolEmail: process.env.SCHOOL_EMAIL || 'info@paav-gitomboschool.co.ke'
       },
       africasTalking: {
         configured: Boolean(process.env.AT_API_KEY || process.env.AFRICASTALKING_API_KEY),

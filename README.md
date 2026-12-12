@@ -27,7 +27,7 @@
 ## School & Admin Endpoints
 
 - **Staff & Admin Portal:** `/staff-portal`
-- **Official Email:** `info@paavgitomboschool.com` / `admissions@paavgitomboschool.com`
+- **Official Emails:** `info@paav-gitomboschool.co.ke` / `support@paav-gitomboschool.co.ke` / `admin@paav-gitomboschool.co.ke` / `admissions@paav-gitombo.co.ke` / `finance@paav-gitomboschool.co.ke`
 - **Phone / WhatsApp Desk:** `+254 758 922 915`
 
 | Endpoint | Method | Description |

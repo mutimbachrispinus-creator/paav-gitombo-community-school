@@ -319,7 +319,7 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
                       type="text"
                       value={loginUsername}
                       onChange={(e) => setLoginUsername(e.target.value)}
-                      placeholder="e.g. admin or info@paavgitomboschool.com"
+                      placeholder="e.g. admin or info@paav-gitomboschool.co.ke"
                       autoComplete="username"
                       required
                       style={{

@@ -8,7 +8,7 @@ export default function WebmailClient({
   commLogs = [],
   emailAccounts = [],
   schools = [],
-  currentAdminEmail = 'admin@paavgitomboschool.com'
+  currentAdminEmail = 'admin@paav-gitomboschool.co.ke'
 }) {
   const [activeFolder, setActiveFolder] = useState('inbox'); // 'inbox' | 'sent' | 'starred' | 'all'
   const [selectedAccount, setSelectedAccount] = useState('all');
@@ -18,17 +18,18 @@ export default function WebmailClient({
   const [showSimulate, setShowSimulate] = useState(false);
   const [showResendInfo, setShowResendInfo] = useState(false);
   const [showAutoReplyModal, setShowAutoReplyModal] = useState(false);
-  const [activeAutoReplyTab, setActiveAutoReplyTab] = useState('admissions@paavgitomboschool.com');
+  const [activeAutoReplyTab, setActiveAutoReplyTab] = useState('admissions@paav-gitombo.co.ke');
   const [toastMsg, setToastMsg] = useState('');
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
   // Pre-seed core accounts if empty
   const coreAccounts = [
-    { email: 'info@paavgitomboschool.com', label: 'Information & General Desk', dept: 'General' },
-    { email: 'admissions@paavgitomboschool.com', label: 'Admissions Office', dept: 'Admissions' },
-    { email: 'finance@paavgitomboschool.com', label: 'Finance & Bursar', dept: 'Finance' },
-    { email: 'admin@paavgitomboschool.com', label: 'Central Administration', dept: 'Admin' }
+    { email: 'info@paav-gitomboschool.co.ke', label: 'Information & General Desk', dept: 'General' },
+    { email: 'support@paav-gitomboschool.co.ke', label: 'Support Desk', dept: 'Support' },
+    { email: 'admin@paav-gitomboschool.co.ke', label: 'Central Administration', dept: 'Admin' },
+    { email: 'admissions@paav-gitombo.co.ke', label: 'Admissions Office', dept: 'Admissions' },
+    { email: 'finance@paav-gitomboschool.co.ke', label: 'Finance & Bursar', dept: 'Finance' }
   ];
 
   // Merge database email_accounts with core and school accounts
@@ -55,7 +56,7 @@ export default function WebmailClient({
     type: 'inbound',
     sender: m.sender_email || m.sender_name || 'Anonymous',
     sender_name: m.sender_name || m.sender_email || 'Prospective Parent',
-    recipient: m.recipient || 'info@paavgitomboschool.com',
+    recipient: m.recipient || 'info@paav-gitomboschool.co.ke',
     subject: m.subject || '(No Subject)',
     body: m.body || m.html || '',
     date: m.created || '',
@@ -69,7 +70,7 @@ export default function WebmailClient({
     .map(c => ({
       id: c.id,
       type: 'outbound',
-      sender: c.sender || 'admin@paavgitomboschool.com',
+      sender: c.sender || 'admin@paav-gitomboschool.co.ke',
       sender_name: 'PAAV-Gitombo Dispatch',
       recipient: c.recipient || '',
       subject: c.subject || '(Outbound Notification)',
@@ -241,7 +242,7 @@ export default function WebmailClient({
               PAAV-Gitombo Official Webmail
             </h3>
             <span style={{ fontSize: '11px', color: '#9CA3AF' }}>
-              Connected to @paavgitomboschool.com &bull; Resend Gateway Ready
+              Connected to @paav-gitomboschool.co.ke &bull; Resend Gateway Ready
             </span>
           </div>
         </div>
@@ -398,7 +399,7 @@ export default function WebmailClient({
                 ✓ Outbound OTP codes, password resets, and visitor alerts are already 100% active via your RESEND_API_KEY.
               </p>
               <p style={{ margin: 0, color: '#64748b', lineHeight: 1.5, fontSize: '12px' }}>
-                You do NOT need this webhook for OTPs. It is only optional if you wish external visitor emails sent to <code>info@paavgitomboschool.com</code> to land inside this webmail inbox:
+                You do NOT need this webhook for OTPs. It is only optional if you wish external visitor emails sent to <code>info@paav-gitomboschool.co.ke</code> to land inside this webmail inbox:
               </p>
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginTop: '8px' }}>
                 <code style={{ background: '#ffffff', border: '1px solid #cbd5e1', padding: '6px 10px', borderRadius: '4px', fontSize: '12px', color: '#1E232A', flex: 1 }}>
@@ -417,7 +418,7 @@ export default function WebmailClient({
               </div>
             </div>
             <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', padding: '10px 14px', borderRadius: '6px', fontSize: '12px' }}>
-              <strong>Configured Domain:</strong> <span style={{ color: '#8B1E2D', fontWeight: 700 }}>paavgitomboschool.com</span><br />
+              <strong>Configured Domain:</strong> <span style={{ color: '#8B1E2D', fontWeight: 700 }}>paav-gitomboschool.co.ke</span><br />
               <strong>Outbound Status:</strong> Verified via <code>RESEND_API_KEY</code><br />
               <strong>Inbound Capture:</strong> Live &bull; Active in database
             </div>
@@ -937,7 +938,7 @@ export default function WebmailClient({
                 </label>
                 <select
                   name="from"
-                  defaultValue={selectedAccount !== 'all' ? selectedAccount : 'admissions@paavgitomboschool.com'}
+                  defaultValue={selectedAccount !== 'all' ? selectedAccount : 'admissions@paav-gitombo.co.ke'}
                   style={{ width: '100%', padding: '9px', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '13px', fontWeight: 600 }}
                 >
                   {accountList.map(a => (
@@ -1069,7 +1070,7 @@ export default function WebmailClient({
                 </label>
                 <select
                   name="recipient"
-                  defaultValue="admissions@paavgitomboschool.com"
+                  defaultValue="admissions@paav-gitombo.co.ke"
                   style={{ width: '100%', padding: '9px', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '13px', fontWeight: 600 }}
                 >
                   {accountList.map(a => (
@@ -1198,7 +1199,7 @@ export default function WebmailClient({
                   Departmental Automated Response Rules &amp; Auto-Replies
                 </strong>
                 <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: '#94a3b8' }}>
-                  Emails sent to any @paavgitomboschool.com department automatically trigger relevant, branded acknowledgments to senders.
+                  Emails sent to any @paav-gitomboschool.co.ke department automatically trigger relevant, branded acknowledgments to senders.
                 </p>
               </div>
               <button

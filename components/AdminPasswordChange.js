@@ -3,7 +3,7 @@ import { useState, useTransition } from 'react';
 import { callAdminAction } from '@/lib/adminClient';
 
 export default function AdminPasswordChange({
-  defaultEmail = 'admin@paavgitomboschool.com',
+  defaultEmail = 'admin@paav-gitomboschool.co.ke',
   defaultPhone = '+254 758 922 915'
 }) {
   // Mode: 'profile' (Save recovery email/phone) | 'otp-test' (Test OTP flow)
@@ -248,7 +248,7 @@ export default function AdminPasswordChange({
                 type="email"
                 defaultValue={recoveryEmail}
                 onChange={(e) => setRecoveryEmail(e.target.value)}
-                placeholder="e.g. admin@paavgitomboschool.com"
+                placeholder="e.g. admin@paav-gitomboschool.co.ke"
                 required
                 style={{
                   width: '100%',
