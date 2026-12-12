@@ -459,7 +459,7 @@ export default async function ContactPage({ searchParams }) {
                     </div>
                     <div style={{ marginTop: '6px' }}>
                       <strong style={{ color: '#fda4af', fontSize: '11px' }}>ADMISSIONS:</strong><br />
-                      <a href="mailto:admissions@paav-gitombo.co.ke" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 600 }}>admissions@paav-gitombo.co.ke</a>
+                      <a href="mailto:admissions@paav-gitomboschool.co.ke" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 600 }}>admissions@paav-gitomboschool.co.ke</a>
                     </div>
                     <div style={{ marginTop: '6px' }}>
                       <strong style={{ color: '#fda4af', fontSize: '11px' }}>SUPPORT DESK:</strong><br />

@@ -5,7 +5,6 @@ export const dynamic = 'force-dynamic';
 
 const ALLOWED_ACTIONS = new Set([
   'login',
-  'quickAdminLogin',
   'verifyLoginOTP',
   'logout',
   'addSchool',

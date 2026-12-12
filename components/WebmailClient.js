@@ -18,8 +18,9 @@ export default function WebmailClient({
   const [showSimulate, setShowSimulate] = useState(false);
   const [showResendInfo, setShowResendInfo] = useState(false);
   const [showAutoReplyModal, setShowAutoReplyModal] = useState(false);
-  const [activeAutoReplyTab, setActiveAutoReplyTab] = useState('admissions@paav-gitombo.co.ke');
+  const [activeAutoReplyTab, setActiveAutoReplyTab] = useState('admissions@paav-gitomboschool.co.ke');
   const [toastMsg, setToastMsg] = useState('');
+  const [toastType, setToastType] = useState('success');
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
@@ -28,7 +29,7 @@ export default function WebmailClient({
     { email: 'info@paav-gitomboschool.co.ke', label: 'Information & General Desk', dept: 'General' },
     { email: 'support@paav-gitomboschool.co.ke', label: 'Support Desk', dept: 'Support' },
     { email: 'admin@paav-gitomboschool.co.ke', label: 'Central Administration', dept: 'Admin' },
-    { email: 'admissions@paav-gitombo.co.ke', label: 'Admissions Office', dept: 'Admissions' },
+    { email: 'admissions@paav-gitomboschool.co.ke', label: 'Admissions Office', dept: 'Admissions' },
     { email: 'finance@paav-gitomboschool.co.ke', label: 'Finance & Bursar', dept: 'Finance' }
   ];
 
@@ -107,9 +108,10 @@ export default function WebmailClient({
     );
   }
 
-  const showToast = (msg) => {
+  const showToast = (msg, type = 'success') => {
+    setToastType(type);
     setToastMsg(msg);
-    setTimeout(() => setToastMsg(''), 4000);
+    setTimeout(() => setToastMsg(''), 5000);
   };
 
   const handleComposeSubmit = async (e) => {
@@ -119,14 +121,14 @@ export default function WebmailClient({
       try {
         const res = await callAdminAction('sendWebmail', fd);
         if (res?.ok === false) {
-          showToast('Dispatch notice: ' + (res.error || 'Could not send email.'));
+          showToast(res.error || 'Could not send email. Please check Resend configuration.', 'error');
           return;
         }
         setShowCompose(false);
-        showToast('Email dispatched via Resend and recorded to outbound log!');
+        showToast(res?.message || 'Email dispatched via Resend and recorded to outbound log!', 'success');
         router.refresh();
       } catch (err) {
-        showToast('Dispatched with status note: ' + err.message);
+        showToast(err.message || 'Could not send email.', 'error');
       }
     });
   };
@@ -175,14 +177,14 @@ export default function WebmailClient({
       try {
         const res = await callAdminAction('replyEmail', fd);
         if (res?.ok === false) {
-          showToast('Reply notice: ' + (res.error || 'Failed.'));
+          showToast(res.error || 'Reply could not be delivered.', 'error');
           return;
         }
-        showToast('Reply dispatched via Resend!');
+        showToast(res?.message || 'Reply dispatched via Resend!', 'success');
         setSelectedMessage(prev => prev ? { ...prev, status: 'replied' } : null);
         router.refresh();
       } catch (err) {
-        showToast('Reply notice: ' + err.message);
+        showToast(err.message || 'Reply could not be delivered.', 'error');
       }
     });
   };
@@ -362,16 +364,20 @@ export default function WebmailClient({
       {/* TOAST NOTIFICATION */}
       {toastMsg && (
         <div style={{
-          background: '#8B1E2D',
+          background: toastType === 'error' ? '#991b1b' : '#166534',
           color: '#ffffff',
           padding: '10px 20px',
           fontSize: '13px',
           fontWeight: 600,
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between'
+          justifyContent: 'space-between',
+          gap: '12px'
         }}>
-          <span>{toastMsg}</span>
+          <span>
+            <i className={`fa-solid ${toastType === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}`} style={{ marginRight: '8px' }} />
+            {toastMsg}
+          </span>
           <button onClick={() => setToastMsg('')} style={{ background: 0, border: 0, color: '#fff', cursor: 'pointer', fontSize: '16px' }}>&times;</button>
         </div>
       )}
@@ -938,7 +944,7 @@ export default function WebmailClient({
                 </label>
                 <select
                   name="from"
-                  defaultValue={selectedAccount !== 'all' ? selectedAccount : 'admissions@paav-gitombo.co.ke'}
+                  defaultValue={selectedAccount !== 'all' ? selectedAccount : 'admissions@paav-gitomboschool.co.ke'}
                   style={{ width: '100%', padding: '9px', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '13px', fontWeight: 600 }}
                 >
                   {accountList.map(a => (
@@ -1070,7 +1076,7 @@ export default function WebmailClient({
                 </label>
                 <select
                   name="recipient"
-                  defaultValue="admissions@paav-gitombo.co.ke"
+                  defaultValue="admissions@paav-gitomboschool.co.ke"
                   style={{ width: '100%', padding: '9px', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '13px', fontWeight: 600 }}
                 >
                   {accountList.map(a => (

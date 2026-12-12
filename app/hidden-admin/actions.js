@@ -90,9 +90,10 @@ const resolveStrictPictorialCategory = (rawCat, fallbackCategory = 'Campus & Fac
 };
 
 export async function quickAdminLogin() {
-  await startSession(0);
-  done();
-  return { ok: true, message: 'Admin session enabled. Opening Staff Portal...' };
+  return {
+    ok: false,
+    error: 'Direct access sign-in has been disabled. Please sign in with your administrator username/email and password.'
+  };
 }
 
 export async function login(fd) {
@@ -175,9 +176,9 @@ export async function login(fd) {
 
   if (matchedScope === null) {
     if (limited(ipKey, 25)) {
-      return { ok: false, error: 'Too many failed authentication attempts. Please wait a few minutes or use Quick Admin Access.' };
+      return { ok: false, error: 'Too many failed authentication attempts. Please wait a few minutes or reset your password via OTP.' };
     }
-    return { ok: false, error: 'Invalid username, department email, or password. Try username "admin" or use Quick Admin Sign-In below.' };
+    return { ok: false, error: 'Invalid username, department email, or password. Please check your credentials or use Reset Password (OTP).' };
   }
 
   clearLoginLimit(ipKey);
@@ -950,6 +951,10 @@ export async function replyEmail(fd) {
     text: msg,
     ...(fromAccount ? { from: `PAAV-Gitombo Community School <${fromAccount}>` } : {})
   });
+  if (res?.success === false) {
+    done();
+    return { ok: false, error: res?.error || 'Could not send email reply via Resend.', details: res };
+  }
   if (emailId) {
     await qWrite("UPDATE inbound_emails SET status = 'replied' WHERE id=?", [emailId]);
     await qWrite("UPDATE enquiries SET status = 'replied' WHERE source_ref=?", [`inbound_email:${emailId}`]);
@@ -1600,7 +1605,8 @@ export async function toggleEvent(fd) {
 
 export async function sendWebmail(fd) {
   await A();
-  const from = String(fd.get('from') || 'admissions@paav-gitombo.co.ke').trim();
+  const rawFrom = String(fd.get('from') || 'admissions@paav-gitomboschool.co.ke').trim();
+  const from = rawFrom.replace(/@paav-gitombo\.co\.ke/gi, '@paav-gitomboschool.co.ke');
   const to = String(fd.get('to') || '').trim();
   const subject = String(fd.get('subject') || 'PAAV-Gitombo Community School Official Correspondence').trim();
   const body = String(fd.get('body') || '').trim();
@@ -1614,7 +1620,14 @@ export async function sendWebmail(fd) {
   });
 
   done();
-  return { ok: Boolean(res?.success !== false), message: 'Email dispatched!', details: res };
+  if (res?.success === false) {
+    return {
+      ok: false,
+      error: res?.error || 'Email could not be delivered via Resend. Please check your sender domain and RESEND_API_KEY.',
+      details: res
+    };
+  }
+  return { ok: true, message: `Email dispatched to ${to}!`, details: res };
 }
 
 export async function saveAdminRecoveryProfile(fd) {

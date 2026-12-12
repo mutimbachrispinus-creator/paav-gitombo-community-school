@@ -47,23 +47,6 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
     });
   };
 
-  // TEMPORARY SETUP ACCESS: Direct Admin Entry into Staff Portal
-  const handleQuickAdminLogin = () => {
-    setLoginError('');
-    startLoginTransition(async () => {
-      try {
-        const res = await callAdminAction('quickAdminLogin', {});
-        if (res && res.ok) {
-          window.location.href = '/staff-portal';
-        } else {
-          setLoginError(res?.error || 'Could not start admin session. Please try again.');
-        }
-      } catch (err) {
-        setLoginError(err?.message || 'Unable to sign in right now. Please try again.');
-      }
-    });
-  };
-
   // PASSWORD RESET: REQUEST OTP
   const handleRequestOTP = (e) => {
     e.preventDefault();
@@ -298,7 +281,7 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
                   fontSize: '13px'
                 }}>
                   <i className="fa-solid fa-shield-halved" style={{ color: '#8B1E2D' }} />
-                  <span>Sign in with <strong>admin</strong> (or your department email), or use quick admin access below.</span>
+                  <span>Sign in with your administrator username or official school email.</span>
                 </div>
 
                 <div className="form-group" style={{ marginBottom: '18px' }}>
@@ -353,7 +336,7 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
                       type={showPassword ? 'text' : 'password'}
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
-                      placeholder="Enter password (e.g. paavgitombo2026 or admin)"
+                      placeholder="Enter your password"
                       autoComplete="current-password"
                       required
                       style={{
@@ -411,32 +394,6 @@ export default function LoginForm({ k = '', title = 'Staff & Admin Console' }) {
                 >
                   <i className="fa-solid fa-right-to-bracket" />
                   {isLoginPending ? 'Signing In...' : 'Sign In to Staff Portal'}
-                </button>
-
-                <button
-                  type="button"
-                  disabled={isLoginPending}
-                  onClick={handleQuickAdminLogin}
-                  style={{
-                    width: '100%',
-                    marginTop: '10px',
-                    background: 'linear-gradient(135deg, #DF9B28 0%, #C78114 100%)',
-                    color: '#131823',
-                    border: '1px solid rgba(181, 118, 18, 0.5)',
-                    padding: '12px',
-                    borderRadius: '6px',
-                    fontSize: '14px',
-                    fontWeight: 800,
-                    letterSpacing: '0.3px',
-                    cursor: isLoginPending ? 'not-allowed' : 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px'
-                  }}
-                >
-                  <i className="fa-solid fa-unlock-keyhole" />
-                  {isLoginPending ? 'Opening Staff Portal...' : 'Allow Admin Sign-In Now (Direct Access)'}
                 </button>
               </form>
 

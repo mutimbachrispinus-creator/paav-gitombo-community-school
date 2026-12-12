@@ -2119,77 +2119,237 @@ export default async function Panel({ scope, edit }) {
           </section>
 
           {/* 2. EDIT DETAILS (GROUP OR SPECIFIC SCHOOL) */}
-          <section id="editor" className="admin-section-panel" style={{ marginBottom: '45px', background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '6px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px', flexWrap: 'wrap', gap: '10px' }}>
-              <h2 style={{ fontSize: '22px', margin: 0, color: 'var(--primary-navy)' }}>
-                <i className="fa-solid fa-pen-to-square" style={{ color: 'var(--gold-accent)', marginRight: '8px' }} />
-                Editing Details: {es ? `${es.name} (${es.category || 'School'})` : 'Main Group Institution (PAAV-GITOMBO COMMUNITY SCHOOL)'}
-              </h2>
+          <section id="editor" className="admin-section-panel" style={{ marginBottom: '45px', background: '#ffffff', border: '1px solid #dde2ec', borderRadius: '10px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '10px', borderBottom: '1px solid #e2e8f0', paddingBottom: '14px' }}>
+              <div>
+                <h2 style={{ fontSize: '22px', margin: 0, color: 'var(--primary-navy)' }}>
+                  <i className="fa-solid fa-pen-to-square" style={{ color: 'var(--gold-accent)', marginRight: '8px' }} />
+                  {es ? `Editing Campus: ${es.name}` : 'School Profile, Contacts, Emails & Mission'}
+                </h2>
+                <p style={{ color: '#64748b', fontSize: '13.5px', margin: '4px 0 0' }}>
+                  {es
+                    ? `Update ${es.name} (${es.category || 'School'}) contact details, enrolment stats, cover photo, and page copy.`
+                    : 'Organized by category for quick updates across headers, footers, the Contact page, and About pages.'}
+                </p>
+              </div>
               {!scope && es && (
-                <Link href="?" style={{ color: 'var(--medium-blue)', fontWeight: 700 }}>
-                  &larr; Switch to Group Overview
+                <Link href="?#editor" className="admin-view-pill">
+                  &larr; Back to Main School Profile
                 </Link>
               )}
             </div>
 
-            <form action="/api/admin/action?action=saveSchool" method="POST" data-admin-action="saveSchool" key={es?.id || 0} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '18px' }}>
-              <input type="hidden" name="school_id" value={es ? es.id : 0} />
-              {es && (
-                <>
-                  <MediaFileInput
-                    name="image_file"
-                    accept="image/*"
-                    type="image"
-                    maxSizeMB={50}
-                    label="Upload New School Cover Photo"
-                    helpText="Upload a photo up to 50MB to update this school's cover image"
-                  />
-                  <div className="form-group">
-                    <label>Or School Cover Photo URL</label>
-                    <input key={es.image || 'empty'} name="image_url" defaultValue={es.image || ''} placeholder="e.g. /images/campus/founder-students.jpg" />
+            {(() => {
+              const FIELD_META = {
+                name: { label: 'Official Name', placeholder: 'PAAV-GITOMBO COMMUNITY SCHOOL' },
+                category: { label: 'School Category Badge', placeholder: 'e.g. ECDE LEVEL, PRIMARY SCHOOL LEVEL' },
+                tagline: { label: 'Short Tagline', placeholder: 'Brief one-line description' },
+                level: { label: 'Grades / Age Stage', placeholder: 'e.g. Grades 1 – 6' },
+                color: { label: 'Theme Accent Color', type: 'color' },
+                motto: { label: 'School Motto', placeholder: 'More Than Academics' },
+                slogan: { label: 'Institutional Slogan', placeholder: 'Adopt, Empower, and Transform' },
+                founded: { label: 'Founding & Heritage Note', placeholder: '2014 (12 Years of Impact)' },
+                phone: { label: 'Primary Phone / Hotline', placeholder: '+254 758 922 915' },
+                admin_sms_phone: { label: 'Admin SMS Alert Number(s)', placeholder: '+254 758 922 915', help: 'Separate multiple numbers with commas' },
+                email: { label: 'Primary Official Email', placeholder: 'info@paav-gitomboschool.co.ke' },
+                careers_email: { label: 'Careers / Recruitment Email', placeholder: 'info@paav-gitomboschool.co.ke' },
+                location: { label: 'Physical Campus Address', placeholder: "Gitombo 'B', Komothai, Kiambu County, Kenya" },
+                hours: { label: 'Office Hours', placeholder: 'Mon – Fri: 8:00 AM – 6:00 PM' },
+                maps_url: { label: 'Google Maps Directions URL', placeholder: 'https://maps.app.goo.gl/...' },
+                maps_embed_url: { label: 'Google Maps Embed Iframe URL', placeholder: 'https://maps.google.com/maps?...' },
+                admin_name: { label: 'Assigned Level Coordinator / Head', placeholder: 'e.g. Primary School Headteacher' },
+                learners: { label: 'Total Enrolled Learners', placeholder: 'e.g. 220+' },
+                day_scholars: { label: 'Day Learners Count', placeholder: 'e.g. 120 Day Learners' },
+                boarders: { label: 'Attendance & Meals Support Note', placeholder: 'Day School (Meals & Textbooks Provided)' },
+                teachers: { label: 'Teachers & Staff Summary', placeholder: '20+ Dedicated Educators & Staff' },
+                ratio: { label: 'Teacher-to-Learner Ratio', placeholder: '1:15' },
+                kpsea_perf: { label: 'Grade 6 KPSEA Highlight', placeholder: 'Grade 6 KPSEA Competency Mastery' },
+                kjsea_perf: { label: 'Grade 9 KJSEA Highlight', placeholder: 'Grade 9 KJSEA Pathway Placement' },
+                fees_url: { label: 'School Fees / Donate Page Link', placeholder: '/donate or PDF URL' },
+                welcome: { label: 'Welcome Statement', rows: 3 },
+                about: { label: 'Full Institutional Story / About Copy', rows: 4 },
+                mission: { label: 'Mission Statement', rows: 3 },
+                vision: { label: 'Vision Statement', rows: 3 },
+                values: { label: 'Core Christian Values', rows: 2 },
+                whatsapp_phone: { label: 'WhatsApp Number (digits only)', placeholder: '254758922915' },
+                whatsapp_url: { label: 'WhatsApp Direct Chat URL', placeholder: 'https://wa.me/254758922915?text=...' },
+                partner_name: { label: 'Global Partner Name', placeholder: 'Hope Gitombo' },
+                partner_url: { label: 'Global Partner Website URL', placeholder: 'https://www.hopegitombo.org/' },
+                donate_international_url: { label: 'International US 501(c)(3) Donate URL', placeholder: 'https://www.coloradogives.org/donate/Paav-gitombo' },
+                paav_10_pdf_url: { label: 'PAAV@10 Impact Report PDF Path', placeholder: '/docs/PAAV-10-GREAT-YEARS-Gitombo.pdf' },
+                social_facebook: { label: 'Facebook Page URL' },
+                social_instagram: { label: 'Instagram Profile URL' },
+                social_youtube: { label: 'YouTube Video / Channel URL' },
+                social_twitter: { label: 'X (Twitter) URL' },
+                social_linkedin: { label: 'LinkedIn URL' },
+                social_tiktok: { label: 'TikTok URL' }
+              };
+
+              const groups = es
+                ? [
+                    {
+                      title: '1. Branch Identity & Cover Photo',
+                      icon: 'fa-solid fa-school',
+                      accent: 'var(--primary-red)',
+                      bg: '#f8fafc',
+                      border: '#e2e8f0',
+                      fields: ['name', 'category', 'tagline', 'level', 'color'],
+                      includeMedia: true
+                    },
+                    {
+                      title: '2. Contact Details, Location & Enrolment',
+                      icon: 'fa-solid fa-location-dot',
+                      accent: 'var(--primary-navy)',
+                      bg: '#f8fafc',
+                      border: '#e2e8f0',
+                      fields: ['phone', 'email', 'location', 'maps_url', 'admin_name', 'learners', 'day_scholars', 'boarders', 'ratio', 'founded', 'fees_url']
+                    },
+                    {
+                      title: '3. Campus Welcome, About, Mission & Vision',
+                      icon: 'fa-solid fa-book-open',
+                      accent: 'var(--gold-accent)',
+                      bg: '#fffbeb',
+                      border: '#fde68a',
+                      fields: ['welcome', 'about', 'mission', 'vision']
+                    }
+                  ]
+                : [
+                    {
+                      title: '1. School Identity & Heritage',
+                      icon: 'fa-solid fa-landmark',
+                      accent: 'var(--primary-red)',
+                      bg: '#f8fafc',
+                      border: '#e2e8f0',
+                      fields: ['name', 'motto', 'slogan', 'founded']
+                    },
+                    {
+                      title: '2. Official Contacts, Emails, Hours & Map',
+                      icon: 'fa-solid fa-address-book',
+                      accent: 'var(--primary-navy)',
+                      bg: '#f8fafc',
+                      border: '#e2e8f0',
+                      fields: ['phone', 'admin_sms_phone', 'email', 'careers_email', 'location', 'hours', 'maps_url', 'maps_embed_url']
+                    },
+                    {
+                      title: '3. Story, Mission, Vision & Values',
+                      icon: 'fa-solid fa-scroll',
+                      accent: 'var(--gold-accent)',
+                      bg: '#fffbeb',
+                      border: '#fde68a',
+                      fields: ['welcome', 'about', 'mission', 'vision', 'values']
+                    },
+                    {
+                      title: '4. Enrolment, Academic Highlights & Fees Link',
+                      icon: 'fa-solid fa-user-graduate',
+                      accent: '#15803d',
+                      bg: '#f8fafc',
+                      border: '#e2e8f0',
+                      fields: ['learners', 'boarders', 'teachers', 'ratio', 'kpsea_perf', 'kjsea_perf', 'fees_url']
+                    },
+                    {
+                      title: '5. WhatsApp, Global Partner & Social Media Links',
+                      icon: 'fa-solid fa-share-nodes',
+                      accent: '#0369a1',
+                      bg: '#f8fafc',
+                      border: '#e2e8f0',
+                      fields: [
+                        'whatsapp_phone', 'whatsapp_url', 'partner_name', 'partner_url',
+                        'donate_international_url', 'paav_10_pdf_url',
+                        'social_facebook', 'social_instagram', 'social_youtube',
+                        'social_twitter', 'social_linkedin', 'social_tiktok'
+                      ]
+                    }
+                  ];
+
+              const assignedKeys = new Set(groups.flatMap(g => g.fields));
+              const extraKeys = keys.filter(k => !assignedKeys.has(k));
+              if (extraKeys.length > 0) {
+                groups.push({
+                  title: 'Additional Settings',
+                  icon: 'fa-solid fa-sliders',
+                  accent: 'var(--primary-navy)',
+                  bg: '#f8fafc',
+                  border: '#e2e8f0',
+                  fields: extraKeys
+                });
+              }
+
+              const renderField = (k) => {
+                const meta = FIELD_META[k] || {};
+                const label = meta.label || k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+                const isLong = LONG.includes(k) || k === 'values' || Boolean(meta.rows);
+                return (
+                  <div key={k} className="form-group" style={{ marginBottom: 0, gridColumn: isLong ? '1 / -1' : 'auto' }}>
+                    <label>{label}</label>
+                    {meta.type === 'color' || k === 'color' ? (
+                      <input name={k} type="color" defaultValue={vals[k] || '#8B1E2D'} style={{ height: '42px', width: '100%' }} />
+                    ) : isLong ? (
+                      <textarea name={k} defaultValue={vals[k]} rows={meta.rows || 4} />
+                    ) : (
+                      <input name={k} defaultValue={vals[k]} placeholder={meta.placeholder} />
+                    )}
+                    {meta.help && (
+                      <small style={{ color: '#64748b', fontSize: '11.5px', display: 'block', marginTop: '4px' }}>
+                        {meta.help}
+                      </small>
+                    )}
                   </div>
-                </>
-              )}
-              {keys.map(k => (
-                <div key={k} className="form-group" style={{ gridColumn: LONG.includes(k) ? '1 / -1' : 'auto' }}>
-                  <label>
-                    {k === 'location'
-                      ? 'SCHOOL LOCATION / PHYSICAL ADDRESS'
-                      : k === 'maps_url'
-                        ? 'GOOGLE MAPS PIN / DIRECTIONS URL'
-                        : k === 'fees_url'
-                          ? 'SCHOOL FEES LINK / STRUCTURE URL (PDF, Google Drive, or Payment Portal)'
-                          : k.replace(/_/g, ' ').toUpperCase()}
-                  </label>
-                  {k === 'color' ? (
-                    <input name={k} type="color" defaultValue={vals[k] || '#8B1E2D'} style={{ height: '44px', width: '100%' }} />
-                  ) : LONG.includes(k) ? (
-                    <textarea name={k} defaultValue={vals[k]} rows={4} />
-                  ) : (
-                    <input
-                      name={k}
-                      defaultValue={vals[k]}
-                      placeholder={
-                        k === 'location'
-                          ? "e.g. Gitombo 'B', Komothai, Kiambu County"
-                          : k === 'maps_url'
-                            ? 'https://maps.app.goo.gl/... (leave blank to auto-map from location)'
-                            : k === 'fees_url'
-                              ? 'e.g. /contact#fees, or PDF link, or Google Drive link'
-                              : undefined
-                      }
+                );
+              };
+
+              return (
+                <form action="/api/admin/action?action=saveSchool" method="POST" data-admin-action="saveSchool" key={es?.id || 0} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                  <input type="hidden" name="school_id" value={es ? es.id : 0} />
+
+                  {groups.map(grp => (
+                    <div
+                      key={grp.title}
+                      className="admin-entry-card"
+                      style={{
+                        background: grp.bg,
+                        border: `1px solid ${grp.border}`,
+                        borderLeft: `4px solid ${grp.accent}`,
+                        borderRadius: '8px',
+                        padding: '18px'
+                      }}
+                    >
+                      <h3 style={{ margin: '0 0 14px', fontSize: '15.5px', color: 'var(--primary-navy)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <i className={grp.icon} style={{ color: grp.accent }} />
+                        {grp.title}
+                      </h3>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
+                        {grp.includeMedia && es && (
+                          <>
+                            <MediaFileInput
+                              name="image_file"
+                              accept="image/*"
+                              type="image"
+                              maxSizeMB={50}
+                              label="Upload New School Cover Photo"
+                              helpText="Upload a photo up to 50MB to update this school's cover image"
+                            />
+                            <div className="form-group" style={{ marginBottom: 0 }}>
+                              <label>Or School Cover Photo URL</label>
+                              <input key={es.image || 'empty'} name="image_url" defaultValue={es.image || ''} placeholder="e.g. /images/campus/founder-students.jpg" />
+                            </div>
+                          </>
+                        )}
+                        {grp.fields.filter(k => keys.includes(k)).map(renderField)}
+                      </div>
+                    </div>
+                  ))}
+
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '6px' }}>
+                    <FormSubmitButton
+                      label={`Save Changes to ${es ? es.name : 'PAAV-GITOMBO COMMUNITY SCHOOL'}`}
+                      pendingLabel="Saving & Syncing Live..."
+                      successLabel={`✓ ${es ? es.name : 'School'} Details Saved & Synced Live!`}
+                      variant="gold"
                     />
-                  )}
-                </div>
-              ))}
-              <FormSubmitButton
-                label={`Save Changes to ${es ? es.name : 'PAAV-GITOMBO COMMUNITY SCHOOL'}`}
-                pendingLabel="Saving & Syncing Live..."
-                successLabel={`✓ ${es ? es.name : 'School'} Details Saved & Synced Live!`}
-                variant="gold"
-                style={{ gridColumn: '1 / -1', marginTop: '10px' }}
-              />
-            </form>
+                  </div>
+                </form>
+              );
+            })()}
           </section>
 
           {/* 3. LEADERSHIP & EXECUTIVE MESSAGES (DIRECTOR, HOI, COORDINATOR) */}
