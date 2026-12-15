@@ -65,13 +65,16 @@ const routesJson = {
     "/_next/static/*",
     "/images/*",
     "/favicon.ico",
+    "/favicon-48x48.png",
+    "/favicon-96x96.png",
+    "/favicon-144x144.png",
     "/logo.png",
     "/icon.png",
     "/apple-touch-icon.png",
+    "/apple-touch-icon-precomposed.png",
     "/manifest.json",
     "/sw.js",
     "/sitemap.xml",
-    "/sitemap.xsl",
     "/robots.txt"
   ]
 };
@@ -81,14 +84,22 @@ fs.writeFileSync(
 );
 console.log('✅ Created .open-next/assets/_routes.json (Bypasses worker for static assets)');
 
-// 5b. Ensure logo.png and favicon.ico exist in Pages distribution output
-if (fs.existsSync('public/logo.png')) {
-  fs.copyFileSync('public/logo.png', path.join('.open-next', 'assets', 'logo.png'));
-  console.log('✅ Verified .open-next/assets/logo.png');
-}
-if (fs.existsSync('public/favicon.ico')) {
-  fs.copyFileSync('public/favicon.ico', path.join('.open-next', 'assets', 'favicon.ico'));
-  console.log('✅ Verified .open-next/assets/favicon.ico');
+// 5b. Ensure all root favicon & logo assets exist in Pages distribution output
+for (const iconAsset of [
+  'logo.png',
+  'favicon.ico',
+  'favicon-48x48.png',
+  'favicon-96x96.png',
+  'favicon-144x144.png',
+  'icon.png',
+  'apple-touch-icon.png',
+  'apple-touch-icon-precomposed.png'
+]) {
+  const srcAsset = path.join('public', iconAsset);
+  if (fs.existsSync(srcAsset)) {
+    fs.copyFileSync(srcAsset, path.join('.open-next', 'assets', iconAsset));
+    console.log(`✅ Verified .open-next/assets/${iconAsset}`);
+  }
 }
 
 // 6. Ensure no conflicting index.html exists in assets so _worker.js handles the root path /

@@ -22,6 +22,7 @@ import { getAdmin, eq, checkPw, hashPw, startSession, endSession, limited, clear
 import { sendEmail, sendSMS } from '@/lib/notify';
 import { recordCampusVisit, recordAdmissionsEnquiry } from '@/lib/admissions';
 import { triggerDepartmentalAutoReply } from '@/lib/autoReply';
+import { normalizeOfficialEmail, normalizeSenderHeader, sanitizeOfficialText } from '@/lib/domain';
 
 const A = async () => {
   const a = await getAdmin();
@@ -110,10 +111,13 @@ export async function login(fd) {
   let matchedScope = null;
 
   const settings = await S();
-  const savedRecoveryEmail = (settings.admin_recovery_email || settings.admin_email || process.env.ADMIN_EMAIL || 'admin@paav-gitomboschool.co.ke').trim().toLowerCase();
+  const savedRecoveryEmail = normalizeOfficialEmail(
+    settings.admin_recovery_email || settings.admin_email || process.env.ADMIN_EMAIL,
+    'admin@paav-gitomboschool.co.ke'
+  ).toLowerCase();
 
   if (!key) {
-    const masterEmail = (process.env.ADMIN_EMAIL || 'admin@paav-gitomboschool.co.ke').trim().toLowerCase();
+    const masterEmail = normalizeOfficialEmail(process.env.ADMIN_EMAIL, 'admin@paav-gitomboschool.co.ke').toLowerCase();
     const isMaster = em === 'admin' || em === masterEmail || em === savedRecoveryEmail || em === 'info@paav-gitomboschool.co.ke' || em === 'support@paav-gitomboschool.co.ke' || em.startsWith('admin@');
 
     // 1. Check database settings for dynamically saved master admin password (from OTP reset)
@@ -883,11 +887,11 @@ export async function del(fd) {
 
 export async function testResend(fd) {
   await A();
-  const to = String(fd.get('email') || process.env.SCHOOL_EMAIL || 'info@paav-gitomboschool.co.ke');
+  const to = normalizeOfficialEmail(fd.get('email') || process.env.SCHOOL_EMAIL, 'info@paav-gitomboschool.co.ke');
   const res = await sendEmail({
     to,
     subject: 'PAAV-Gitombo Community School Resend Gateway Verification',
-    text: 'This is a test verification email from PAAV-Gitombo Community School via Resend. The gateway route is operational.'
+    text: 'This is a test verification email from PAAV-Gitombo Community School (www.paav-gitomboschool.co.ke) via Resend. The gateway route is operational.'
   });
   done();
   if (res?.success) {
@@ -966,13 +970,13 @@ export async function replyEmail(fd) {
 
 export async function addEmailAccount(fd) {
   await C();
-  const email = String(fd.get('email') || '').trim().toLowerCase();
+  const email = normalizeOfficialEmail(fd.get('email'), '').toLowerCase();
   const displayName = String(fd.get('display_name') || '').trim();
   const department = String(fd.get('department') || 'General Desk').trim();
   const role = String(fd.get('role') || 'Staff').trim();
   const password = String(fd.get('password') || 'paavgitombo2026').trim();
-  const forwardTo = String(fd.get('forward_to') || '').trim();
-  const autoReply = String(fd.get('auto_reply') || '').trim();
+  const forwardTo = sanitizeOfficialText(String(fd.get('forward_to') || '').trim());
+  const autoReply = sanitizeOfficialText(String(fd.get('auto_reply') || '').trim());
   const canLogin = fd.get('can_login') === '0' ? 0 : 1;
 
   if (!email || !email.includes('@')) {
@@ -995,8 +999,8 @@ export async function updateEmailAccount(fd) {
   const department = String(fd.get('department') || '').trim();
   const role = String(fd.get('role') || 'Staff').trim();
   const password = String(fd.get('password') || '').trim();
-  const forwardTo = String(fd.get('forward_to') || '').trim();
-  const autoReply = String(fd.get('auto_reply') || '').trim();
+  const forwardTo = sanitizeOfficialText(String(fd.get('forward_to') || '').trim());
+  const autoReply = sanitizeOfficialText(String(fd.get('auto_reply') || '').trim());
   const canLogin = fd.get('can_login') === '0' ? 0 : 1;
   const isActive = fd.get('is_active') === '0' ? 0 : 1;
 
@@ -1017,9 +1021,9 @@ export async function updateEmailAccount(fd) {
 
 export async function saveEmailAccountAutoReply(fd) {
   await C();
-  const email = String(fd.get('email') || '').trim().toLowerCase();
-  const autoReply = String(fd.get('auto_reply') || '').trim();
-  const forwardTo = String(fd.get('forward_to') || '').trim();
+  const email = normalizeOfficialEmail(fd.get('email'), '').toLowerCase();
+  const autoReply = sanitizeOfficialText(String(fd.get('auto_reply') || '').trim());
+  const forwardTo = sanitizeOfficialText(String(fd.get('forward_to') || '').trim());
 
   if (!email) return { ok: false, error: 'Email address is required.' };
 
@@ -1071,7 +1075,7 @@ export async function simulateInboundEmail(fd) {
   const email = String(fd.get('email') || 'parent@example.com').trim();
   const subject = String(fd.get('subject') || 'Admission Inquiry').trim();
   const body = String(fd.get('body') || 'Hello Admissions, I would like to inquire about admission requirements.').trim();
-  const recipient = String(fd.get('recipient') || process.env.SCHOOL_EMAIL || 'info@paav-gitomboschool.co.ke').trim();
+  const recipient = normalizeOfficialEmail(fd.get('recipient') || process.env.SCHOOL_EMAIL, 'info@paav-gitomboschool.co.ke');
 
   await qWrite('INSERT INTO inbound_emails(sender_name, sender_email, recipient, subject, body, status) VALUES(?,?,?,?,?,?)', [
     name,
@@ -1605,8 +1609,7 @@ export async function toggleEvent(fd) {
 
 export async function sendWebmail(fd) {
   await A();
-  const rawFrom = String(fd.get('from') || 'admissions@paav-gitomboschool.co.ke').trim();
-  const from = rawFrom.replace(/@paav-gitombo\.co\.ke/gi, '@paav-gitomboschool.co.ke');
+  const from = normalizeOfficialEmail(fd.get('from'), 'admissions@paav-gitomboschool.co.ke');
   const to = String(fd.get('to') || '').trim();
   const subject = String(fd.get('subject') || 'PAAV-Gitombo Community School Official Correspondence').trim();
   const body = String(fd.get('body') || '').trim();
@@ -1634,7 +1637,7 @@ export async function saveAdminRecoveryProfile(fd) {
   try {
     await A();
 
-    const recoveryEmail = String(fd.get('recovery_email') || '').trim().toLowerCase();
+    const recoveryEmail = normalizeOfficialEmail(fd.get('recovery_email'), '').toLowerCase();
     const recoveryPhone = String(fd.get('recovery_phone') || '').trim();
     const newPassword = String(fd.get('new_password') || '').trim();
 
@@ -1696,7 +1699,10 @@ export async function requestPasswordChangeOTP(fd) {
     let matchedAdmin = null;
 
     const settings = await S();
-    const savedRecoveryEmail = (settings.admin_recovery_email || settings.admin_email || process.env.ADMIN_EMAIL || 'admin@paav-gitomboschool.co.ke').trim().toLowerCase();
+    const savedRecoveryEmail = normalizeOfficialEmail(
+      settings.admin_recovery_email || settings.admin_email || process.env.ADMIN_EMAIL,
+      'admin@paav-gitomboschool.co.ke'
+    ).toLowerCase();
     const savedRecoveryPhone = (settings.admin_recovery_phone || settings.admin_sms_phone || settings.phone || process.env.SCHOOL_PHONE || '+254 758 922 915').replace(/[\s\-\(\)\.]+/g, '');
 
     if (
@@ -1803,7 +1809,7 @@ export async function requestPasswordChangeOTP(fd) {
       dispatchDetails = `SMS sent to registered phone ${maskedPhone}`;
     } else {
       const emailSubject = `[PAAV-Gitombo Community School] Admin Password OTP: ${otp}`;
-      const emailBody = `Dear ${matchedAdmin.name},\n\nA request was initiated to update your administrator password for PAAV-Gitombo Community School.\n\nYour 6-Digit One-Time Verification Code is:\n\n${otp}\n\nThis OTP expires in 15 minutes.\nIf you did not initiate this request, please contact Central Administration immediately.\n\nWarm regards,\nPAAV-Gitombo Community School Security Desk`;
+      const emailBody = `Dear ${matchedAdmin.name},\n\nA request was initiated to update your administrator password for PAAV-Gitombo Community School (www.paav-gitomboschool.co.ke).\n\nYour 6-Digit One-Time Verification Code is:\n\n${otp}\n\nThis OTP expires in 15 minutes.\nIf you did not initiate this request, please contact Central Administration immediately.\n\nWarm regards,\nPAAV-Gitombo Community School Security Desk\nWebsite: www.paav-gitomboschool.co.ke`;
       try {
         const emailRes = await sendEmail({
           to: destEmail,
@@ -1842,7 +1848,8 @@ export async function saveApiIntegrations(fd) {
   await C();
   await init();
   const resendKey = String(fd.get('resend_api_key') || '').trim();
-  const resendFrom = String(fd.get('resend_from') || '').trim();
+  const rawResendFrom = String(fd.get('resend_from') || '').trim();
+  const resendFrom = rawResendFrom ? normalizeSenderHeader(rawResendFrom, '') : '';
   const atKey = String(fd.get('at_api_key') || '').trim();
   const atUser = String(fd.get('at_username') || '').trim();
   const atSender = String(fd.get('at_sender_id') || '').trim();

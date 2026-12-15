@@ -3,6 +3,7 @@ import { sendEmail } from '@/lib/notify';
 import { q, qWrite } from '@/lib/db';
 import { syncInboundEmailToAdmissions } from '@/lib/admissions';
 import { triggerDepartmentalAutoReply } from '@/lib/autoReply';
+import { normalizeOfficialEmail, normalizeSenderHeader } from '@/lib/domain';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,8 +22,8 @@ export async function GET(req) {
     service: 'Resend Email Service',
     status: isConfigured ? 'configured' : 'missing_api_key',
     configured: isConfigured,
-    from: process.env.MAIL_FROM || 'PAAV-Gitombo Community School <info@paav-gitomboschool.co.ke>',
-    defaultTo: process.env.SCHOOL_EMAIL || 'info@paav-gitomboschool.co.ke',
+    from: normalizeSenderHeader(process.env.MAIL_FROM, 'PAAV-Gitombo Community School <info@paav-gitomboschool.co.ke>'),
+    defaultTo: normalizeOfficialEmail(process.env.SCHOOL_EMAIL, 'info@paav-gitomboschool.co.ke'),
     inboundEmailCount: countRow ? Number(countRow.c) : 0,
     timestamp: new Date().toISOString()
   });
@@ -48,7 +49,10 @@ export async function POST(req) {
     ) {
       const sender = typeof body.from === 'object' ? (body.from.email || JSON.stringify(body.from)) : String(body.from || '');
       const senderName = body.name || (typeof body.from === 'object' ? body.from.name : '') || sender.split('@')[0];
-      const recipient = body.to || body.recipient || process.env.SCHOOL_EMAIL || 'info@paav-gitomboschool.co.ke';
+      const rawRecipient = body.to || body.recipient || process.env.SCHOOL_EMAIL || 'info@paav-gitomboschool.co.ke';
+      const recipient = Array.isArray(rawRecipient)
+        ? rawRecipient.map(r => normalizeOfficialEmail(r, 'info@paav-gitomboschool.co.ke'))
+        : normalizeOfficialEmail(rawRecipient, 'info@paav-gitomboschool.co.ke');
       const subject = body.subject || 'Inbound Inquiry';
       const text = body.text || body.body || '';
       const html = body.html || '';
@@ -102,9 +106,9 @@ export async function POST(req) {
     const { to, subject, text, html, name } = body;
 
     const result = await sendEmail({
-      to: to || process.env.SCHOOL_EMAIL,
+      to: normalizeOfficialEmail(to || process.env.SCHOOL_EMAIL, 'info@paav-gitomboschool.co.ke'),
       subject: subject || 'PAAV-Gitombo Community School Test Email',
-      text: text || `Hello ${name || 'Parent'}, this is a verified email from PAAV-Gitombo Community School via Resend.`,
+      text: text || `Hello ${name || 'Parent'}, this is a verified email from PAAV-Gitombo Community School (www.paav-gitomboschool.co.ke) via Resend.`,
       html: html || undefined,
       name
     });

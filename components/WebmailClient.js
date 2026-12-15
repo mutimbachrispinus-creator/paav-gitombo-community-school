@@ -2,6 +2,7 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { callAdminAction } from '@/lib/adminClient';
+import { normalizeOfficialEmail, sanitizeOfficialText } from '@/lib/domain';
 
 export default function WebmailClient({
   inboundEmails = [],
@@ -37,15 +38,26 @@ export default function WebmailClient({
   const allAccountsMap = new Map();
   coreAccounts.forEach(a => allAccountsMap.set(a.email, { email: a.email, display_name: a.label, department: a.dept }));
   (emailAccounts || []).forEach(a => {
-    if (a.email) allAccountsMap.set(a.email, a);
+    if (a.email) {
+      const cleanEm = normalizeOfficialEmail(a.email, 'info@paav-gitomboschool.co.ke');
+      allAccountsMap.set(cleanEm, {
+        ...a,
+        email: cleanEm,
+        forward_to: sanitizeOfficialText(a.forward_to || ''),
+        auto_reply: sanitizeOfficialText(a.auto_reply || '')
+      });
+    }
   });
   (schools || []).forEach(s => {
     if (s.email) {
-      allAccountsMap.set(s.email, {
-        email: s.email,
-        display_name: `${s.name} Admin`,
-        department: s.category || 'School'
-      });
+      const cleanEm = normalizeOfficialEmail(s.email, 'info@paav-gitomboschool.co.ke');
+      if (!allAccountsMap.has(cleanEm)) {
+        allAccountsMap.set(cleanEm, {
+          email: cleanEm,
+          display_name: `${s.name} Admin`,
+          department: s.category || 'School'
+        });
+      }
     }
   });
   const accountList = Array.from(allAccountsMap.values());
@@ -409,12 +421,12 @@ export default function WebmailClient({
               </p>
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginTop: '8px' }}>
                 <code style={{ background: '#ffffff', border: '1px solid #cbd5e1', padding: '6px 10px', borderRadius: '4px', fontSize: '12px', color: '#1E232A', flex: 1 }}>
-                  https://paav-gitombo-community-school.pages.dev/api/resend
+                  https://www.paav-gitomboschool.co.ke/api/resend
                 </code>
                 <button
                   type="button"
                   onClick={() => {
-                    navigator.clipboard.writeText('https://paav-gitombo-community-school.pages.dev/api/resend');
+                    navigator.clipboard.writeText('https://www.paav-gitomboschool.co.ke/api/resend');
                     showToast('Webhook URL copied to clipboard!');
                   }}
                   style={{ background: '#1E232A', color: '#fff', border: 0, padding: '6px 12px', borderRadius: '4px', fontSize: '12px', cursor: 'pointer', fontWeight: 600 }}
@@ -424,7 +436,8 @@ export default function WebmailClient({
               </div>
             </div>
             <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', padding: '10px 14px', borderRadius: '6px', fontSize: '12px' }}>
-              <strong>Configured Domain:</strong> <span style={{ color: '#8B1E2D', fontWeight: 700 }}>paav-gitomboschool.co.ke</span><br />
+              <strong>Official Website:</strong> <span style={{ color: '#8B1E2D', fontWeight: 700 }}>www.paav-gitomboschool.co.ke</span><br />
+              <strong>Mail Domain:</strong> <span style={{ color: '#8B1E2D', fontWeight: 700 }}>@paav-gitomboschool.co.ke</span><br />
               <strong>Outbound Status:</strong> Verified via <code>RESEND_API_KEY</code><br />
               <strong>Inbound Capture:</strong> Live &bull; Active in database
             </div>

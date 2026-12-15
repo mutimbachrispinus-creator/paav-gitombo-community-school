@@ -105,6 +105,7 @@ export default function PrivacyPolicyPage() {
             <strong>Office:</strong> Data Protection Officer &bull; PAAV-Gitombo Community School<br />
             <strong>Physical Address:</strong> Gitombo &apos;B&apos;, Komothai, Kiambu County, Kenya<br />
             <strong>Official Email:</strong> <a href="mailto:admin@paav-gitomboschool.co.ke" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>admin@paav-gitomboschool.co.ke</a><br />
+            <strong>Official Website:</strong> <a href="https://www.paav-gitomboschool.co.ke" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>www.paav-gitomboschool.co.ke</a><br />
             <strong>Telephone:</strong> <a href="tel:+254 758 922 915" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>+254 758 922 915</a>
           </div>
         </section>

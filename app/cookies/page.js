@@ -92,7 +92,8 @@ export default function CookiePolicyPage() {
           </p>
           <div style={{ fontSize: '14.5px', lineHeight: 1.8, color: '#333' }}>
             <strong>Digital Services:</strong> PAAV-Gitombo Community School ICT &amp; Privacy Desk<br />
-            <strong>Email:</strong> <a href="mailto:admin@paav-gitomboschool.co.ke" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>admin@paav-gitomboschool.co.ke</a>
+            <strong>Email:</strong> <a href="mailto:admin@paav-gitomboschool.co.ke" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>admin@paav-gitomboschool.co.ke</a><br />
+            <strong>Website:</strong> <a href="https://www.paav-gitomboschool.co.ke" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>www.paav-gitomboschool.co.ke</a>
           </div>
         </section>
       </div>

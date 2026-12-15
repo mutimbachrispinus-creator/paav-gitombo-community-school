@@ -3,6 +3,7 @@ import Page from '@/components/Page';
 import PublicFormEnhancer from '@/components/PublicFormEnhancer';
 import { InlineVideoButton } from '@/components/VideoPlayerModal';
 import { schools, S, getSchoolMapsUrl } from '@/lib/db';
+import { normalizeOfficialEmail } from '@/lib/domain';
 
 export const metadata = {
   title: 'Book a Campus Visit & Admissions Contact',
@@ -22,7 +23,7 @@ export default async function ContactPage({ searchParams }) {
   const st = await S();
 
   const phone = st.phone || '+254 758 922 915';
-  const email = (st.email && st.email !== 'info@paavgitomboschool.com' ? st.email : null) || 'info@paav-gitomboschool.co.ke';
+  const email = normalizeOfficialEmail(st.email, 'info@paav-gitomboschool.co.ke');
   const location = st.location || "Gitombo 'B', Komothai, Kiambu County";
 
   return (

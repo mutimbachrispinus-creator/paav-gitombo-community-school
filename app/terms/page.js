@@ -98,6 +98,7 @@ export default function TermsPage() {
           <div style={{ fontSize: '14.5px', lineHeight: 1.8, color: '#333' }}>
             <strong>Executive Office:</strong> Legal &amp; Governance &bull; PAAV-Gitombo Community School<br />
             <strong>Official Email:</strong> <a href="mailto:admin@paav-gitomboschool.co.ke" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>admin@paav-gitomboschool.co.ke</a><br />
+            <strong>Official Website:</strong> <a href="https://www.paav-gitomboschool.co.ke" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>www.paav-gitomboschool.co.ke</a><br />
             <strong>Telephone:</strong> <a href="tel:+254 758 922 915" style={{ color: 'var(--primary-red)', fontWeight: 700 }}>+254 758 922 915</a>
           </div>
         </section>

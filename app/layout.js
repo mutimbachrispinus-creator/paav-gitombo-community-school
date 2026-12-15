@@ -11,6 +11,7 @@ import QuickSearchModal from '@/components/QuickSearchModal';
 import AccessibilityDrawer from '@/components/AccessibilityDrawer';
 import QuickActionSpeedDial from '@/components/QuickActionSpeedDial';
 import { InlineVideoButton } from '@/components/VideoPlayerModal';
+import { normalizeOfficialEmail } from '@/lib/domain';
 
 export const metadata = {
   metadataBase: new URL('https://www.paav-gitomboschool.co.ke'),
@@ -22,13 +23,19 @@ export const metadata = {
   manifest: '/manifest.json',
   icons: {
     icon: [
-      { url: '/favicon.ico?v=20261202b' },
-      { url: '/icon.png?v=20261202b', sizes: '192x192', type: 'image/png' },
-      { url: '/images/pwa_icon_512.png?v=20261202b', sizes: '512x512', type: 'image/png' }
+      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/favicon-144x144.png', sizes: '144x144', type: 'image/png' },
+      { url: '/icon.png', sizes: '192x192', type: 'image/png' },
+      { url: '/images/pwa_icon_512.png', sizes: '512x512', type: 'image/png' }
+    ],
+    shortcut: [
+      { url: '/favicon.ico', type: 'image/x-icon' }
     ],
     apple: [
-      { url: '/logo.png?v=20261202b' },
-      { url: '/apple-touch-icon.png?v=20261202b', sizes: '180x180', type: 'image/png' }
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+      { url: '/logo.png', sizes: '512x512', type: 'image/png' }
     ]
   },
   openGraph: {
@@ -77,7 +84,7 @@ export default async function RootLayout({ children }) {
   }
 
   const phone = settings.phone || process.env.SCHOOL_PHONE || '+254 758 922 915';
-  const email = (settings.email && settings.email !== 'info@paavgitomboschool.com' ? settings.email : null) || process.env.SCHOOL_EMAIL || 'info@paav-gitomboschool.co.ke';
+  const email = normalizeOfficialEmail(settings.email || process.env.SCHOOL_EMAIL, 'info@paav-gitomboschool.co.ke');
   const officialEmails = Array.from(new Set([
     email,
     'info@paav-gitomboschool.co.ke',
@@ -113,19 +120,6 @@ export default async function RootLayout({ children }) {
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         />
-        <link rel="manifest" href="/manifest.json" crossOrigin="anonymous" />
-        <link rel="icon" href="/favicon.ico?v=20261202b" />
-        <link rel="icon" href="/icon.png?v=20261202b" type="image/png" sizes="192x192" />
-        <link rel="icon" href="/images/pwa_icon_512.png?v=20261202b" type="image/png" sizes="512x512" />
-        <link rel="apple-touch-icon" href="/logo.png?v=20261202b" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261202b" sizes="180x180" />
-        <meta property="og:image" content="https://www.paav-gitomboschool.co.ke/logo.png" />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:width" content="512" />
-        <meta property="og:image:height" content="512" />
-        <meta property="og:image:alt" content="PAAV-Gitombo Community School Logo" />
-        <meta name="twitter:image" content="https://www.paav-gitomboschool.co.ke/logo.png" />
-        <meta name="theme-color" content="#1E232A" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
