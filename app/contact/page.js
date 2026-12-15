@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Page from '@/components/Page';
 import PublicFormEnhancer from '@/components/PublicFormEnhancer';
+import { InlineVideoButton } from '@/components/VideoPlayerModal';
 import { schools, S, getSchoolMapsUrl } from '@/lib/db';
 
 export const metadata = {
@@ -515,9 +516,17 @@ export default async function ContactPage({ searchParams }) {
                   <a href={st.social_instagram || 'https://instagram.com'} target="_blank" rel="noopener noreferrer" style={{ width: '34px', height: '34px', borderRadius: '50%', background: 'rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textDecoration: 'none', fontSize: '13px' }} title="Instagram">
                     <i className="fa-brands fa-instagram" />
                   </a>
-                  <a href={st.social_youtube || 'https://youtube.com'} target="_blank" rel="noopener noreferrer" style={{ width: '34px', height: '34px', borderRadius: '50%', background: 'rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textDecoration: 'none', fontSize: '13px' }} title="YouTube">
+                  <InlineVideoButton
+                    url={st.social_youtube || 'https://www.youtube.com/watch?v=EuZuPsMAtvE'}
+                    title="PAAV-Gitombo Community School Video"
+                    description="Adopt, Empower, and Transform — Christ-centered CBC education in Gitombo Village."
+                    className=""
+                    ariaLabel="Watch PAAV-Gitombo School Video"
+                    buttonTitle="Watch School Video"
+                    style={{ width: '34px', height: '34px', borderRadius: '50%', background: 'rgba(255,255,255,0.15)', border: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '13px', cursor: 'pointer' }}
+                  >
                     <i className="fa-brands fa-youtube" />
-                  </a>
+                  </InlineVideoButton>
                   <a href={st.social_linkedin || 'https://linkedin.com'} target="_blank" rel="noopener noreferrer" style={{ width: '34px', height: '34px', borderRadius: '50%', background: 'rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textDecoration: 'none', fontSize: '13px' }} title="LinkedIn">
                     <i className="fa-brands fa-linkedin-in" />
                   </a>

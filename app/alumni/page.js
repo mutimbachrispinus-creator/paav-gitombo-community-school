@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Page from '@/components/Page';
 import PhotoEngagementBar from '@/components/PhotoEngagementBar';
+import { InlineVideoButton } from '@/components/VideoPlayerModal';
 import { getAlumniStories, getYearsOfExistence } from '@/lib/db';
 
 export const metadata = {
@@ -68,26 +69,15 @@ export default async function AlumniPage() {
 
                 {a.video_url && (
                   <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #edf1f7' }}>
-                    {a.video_url.startsWith('/img/') || /\.(mp4|webm|ogg|mov|m4v)(\?|$)/i.test(a.video_url) ? (
-                      <video
-                        src={a.video_url}
-                        poster={a.image_url || undefined}
-                        controls
-                        playsInline
-                        preload="metadata"
-                        style={{ width: '100%', maxHeight: '220px', borderRadius: '6px', background: '#000', display: 'block' }}
-                      />
-                    ) : (
-                      <a
-                        href={a.video_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="button button-gold"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', fontSize: '12.5px' }}
-                      >
-                        <i className="fa-solid fa-play" /> Watch Video Story &rarr;
-                      </a>
-                    )}
+                    <InlineVideoButton
+                      url={a.video_url}
+                      title={`${a.name} — Alumni Video Story`}
+                      description={a.quote || a.current_role || ''}
+                      label="Watch Video Story"
+                      iconClass="fa-solid fa-circle-play"
+                      className="button button-gold"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '13px', borderRadius: '999px' }}
+                    />
                   </div>
                 )}
               </div>

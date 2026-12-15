@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { InlineVideoButton } from '@/components/VideoPlayerModal';
 import { getYearsOfExistence } from '@/lib/heritage';
 
 export default function MobileBottomBar({
@@ -212,9 +213,17 @@ export default function MobileBottomBar({
             <a href={settings.social_instagram || 'https://www.instagram.com/paavgitombo/'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '15px', textDecoration: 'none' }} title="Instagram">
               <i className="fa-brands fa-instagram" />
             </a>
-            <a href={settings.social_youtube || 'https://www.youtube.com/watch?v=EuZuPsMAtvE'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: '#FF0000', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '15px', textDecoration: 'none' }} title="YouTube">
+            <InlineVideoButton
+              url={settings.social_youtube || 'https://www.youtube.com/watch?v=EuZuPsMAtvE'}
+              title="PAAV-Gitombo Community School Video"
+              description="Adopt, Empower, and Transform — Christ-centered CBC education in Gitombo Village."
+              className=""
+              ariaLabel="Watch PAAV-Gitombo School Video"
+              buttonTitle="Watch School Video"
+              style={{ width: '38px', height: '38px', borderRadius: '50%', background: '#FF0000', border: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '15px', cursor: 'pointer' }}
+            >
               <i className="fa-brands fa-youtube" />
-            </a>
+            </InlineVideoButton>
             <a href={settings.social_twitter || 'https://www.hopegitombo.org/'} target="_blank" rel="noopener noreferrer" style={{ width: '38px', height: '38px', borderRadius: '50%', background: '#000000', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '15px', textDecoration: 'none' }} title="X / Twitter">
               <i className="fa-brands fa-x-twitter" />
             </a>

@@ -8,7 +8,11 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'paavgitomboschool.com'
+        hostname: 'www.paav-gitomboschool.co.ke'
+      },
+      {
+        protocol: 'https',
+        hostname: 'paav-gitomboschool.co.ke'
       }
     ]
   },

@@ -6,4 +6,4 @@ Disallow: /staff-portal
 Disallow: /p/
 Disallow: /api/
 
-Sitemap: https://paavgitomboschool.com/sitemap.xml
+Sitemap: https://www.paav-gitomboschool.co.ke/sitemap.xml

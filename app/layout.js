@@ -10,9 +10,10 @@ import ScrollReveal from '@/components/ScrollReveal';
 import QuickSearchModal from '@/components/QuickSearchModal';
 import AccessibilityDrawer from '@/components/AccessibilityDrawer';
 import QuickActionSpeedDial from '@/components/QuickActionSpeedDial';
+import { InlineVideoButton } from '@/components/VideoPlayerModal';
 
 export const metadata = {
-  metadataBase: new URL('https://paavgitomboschool.com'),
+  metadataBase: new URL('https://www.paav-gitomboschool.co.ke'),
   title: {
     default: 'PAAV-GITOMBO COMMUNITY SCHOOL | MORE THAN ACADEMICS',
     template: '%s | PAAV-GITOMBO COMMUNITY SCHOOL'
@@ -33,11 +34,11 @@ export const metadata = {
   openGraph: {
     title: 'PAAV-GITOMBO COMMUNITY SCHOOL | MORE THAN ACADEMICS',
     description: 'PAAV-Gitombo Community School — More Than Academics. Christ-centered CBC education across ECD, Primary, and Junior School in Gitombo, Kiambu County.',
-    url: 'https://paavgitomboschool.com',
+    url: 'https://www.paav-gitomboschool.co.ke',
     siteName: 'PAAV-Gitombo Community School',
     images: [
       {
-        url: 'https://paavgitomboschool.com/logo.png',
+        url: 'https://www.paav-gitomboschool.co.ke/logo.png',
         width: 512,
         height: 512,
         alt: 'PAAV-Gitombo Community School Logo'
@@ -50,7 +51,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'PAAV-GITOMBO COMMUNITY SCHOOL | MORE THAN ACADEMICS',
     description: 'Christ-centered CBC education across ECD, Primary, and Junior School in Gitombo, Kiambu County.',
-    images: ['https://paavgitomboschool.com/logo.png']
+    images: ['https://www.paav-gitomboschool.co.ke/logo.png']
   }
 };
 
@@ -118,12 +119,12 @@ export default async function RootLayout({ children }) {
         <link rel="icon" href="/images/pwa_icon_512.png?v=20261202b" type="image/png" sizes="512x512" />
         <link rel="apple-touch-icon" href="/logo.png?v=20261202b" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261202b" sizes="180x180" />
-        <meta property="og:image" content="https://paavgitomboschool.com/logo.png" />
+        <meta property="og:image" content="https://www.paav-gitomboschool.co.ke/logo.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="512" />
         <meta property="og:image:height" content="512" />
         <meta property="og:image:alt" content="PAAV-Gitombo Community School Logo" />
-        <meta name="twitter:image" content="https://paavgitomboschool.com/logo.png" />
+        <meta name="twitter:image" content="https://www.paav-gitomboschool.co.ke/logo.png" />
         <meta name="theme-color" content="#1E232A" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -136,9 +137,9 @@ export default async function RootLayout({ children }) {
               '@type': 'EducationalOrganization',
               name: 'PAAV-Gitombo Community School',
               alternateName: ['PAAV Gitombo Community School', 'PAAV-Gitombo Community Primary and Junior School'],
-              url: 'https://paavgitomboschool.com',
-              logo: 'https://paavgitomboschool.com/logo.png',
-              image: 'https://paavgitomboschool.com/images/campus/club-computer.png',
+              url: 'https://www.paav-gitomboschool.co.ke',
+              logo: 'https://www.paav-gitomboschool.co.ke/logo.png',
+              image: 'https://www.paav-gitomboschool.co.ke/images/campus/club-computer.png',
               description: 'Christ-centered non-profit CBC community day school in Gitombo, Kiambu County offering ECD Education, Primary School, and Junior School education.',
               foundingDate: '2014',
               slogan: 'More Than Academics',
@@ -226,16 +227,30 @@ export default async function RootLayout({ children }) {
 
               <div className="footer-socials">
                 {socials.map((s, idx) => (
-                  <a
-                    key={idx}
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={s.label}
-                    aria-label={s.label}
-                  >
-                    <i className={s.icon} />
-                  </a>
+                  s.label === 'YouTube' ? (
+                    <InlineVideoButton
+                      key={idx}
+                      url={s.url}
+                      title="PAAV-Gitombo Community School Video"
+                      description="Adopt, Empower, and Transform — Christ-centered CBC education in Gitombo Village."
+                      className=""
+                      ariaLabel="Watch PAAV-Gitombo School Video"
+                      buttonTitle="Watch School Video"
+                    >
+                      <i className={s.icon} />
+                    </InlineVideoButton>
+                  ) : (
+                    <a
+                      key={idx}
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={s.label}
+                      aria-label={s.label}
+                    >
+                      <i className={s.icon} />
+                    </a>
+                  )
                 ))}
               </div>
             </div>

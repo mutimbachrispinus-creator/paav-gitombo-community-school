@@ -1,51 +1,12 @@
 'use client';
-import { useState, useRef, useEffect } from 'react';
-import { createPortal } from 'react-dom';
+import { useState, useRef } from 'react';
 import Link from 'next/link';
+import { VideoPlayerModal } from '@/components/VideoPlayerModal';
 
 export default function VideoShowcase({ videos = [] }) {
   const [activeVideo, setActiveVideo] = useState(null);
   const [reelPlaying, setReelPlaying] = useState(true);
-  const [mounted, setMounted] = useState(false);
   const reelRef = useRef(null);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!activeVideo) return undefined;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setActiveVideo(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [activeVideo]);
-
-  const getEmbedUrl = (url) => {
-    if (!url) return '';
-    if (url.includes('embed/')) return url;
-    const regExp = /^.*(?:youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=|shorts\/)([^#&?]*).*/;
-    const match = url.match(regExp);
-    if (match && match[1] && match[1].length === 11) {
-      return `https://www.youtube.com/embed/${match[1]}?autoplay=1&rel=0`;
-    }
-    const vimeoMatch = url.match(/vimeo\.com\/(?:channels\/(?:\w+\/)?|groups\/[^\/]*\/videos\/|album\/\d+\/video\/|)(\d+)(?:$|\/|\?)/);
-    if (vimeoMatch && vimeoMatch[1]) {
-      return `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`;
-    }
-    return url;
-  };
-
-  const isDirectVideo = (url) => {
-    if (!url) return false;
-    return url.startsWith('/img/') || url.startsWith('/videos/') || /\.(mp4|webm|ogg|mov)($|\?)/i.test(url);
-  };
 
   const toggleReel = () => {
     const v = reelRef.current;
@@ -79,7 +40,7 @@ export default function VideoShowcase({ videos = [] }) {
           </p>
         </div>
 
-        {/* AUTOPLAYING AMBIENT CINEMA FEATURE STAGE (SHADY SIDE ACADEMY INSPIRED) */}
+        {/* AUTOPLAYING AMBIENT CINEMA FEATURE STAGE */}
         <div className="cinema-autoplay-stage">
           <div className="cinema-video-frame">
             <video
@@ -166,10 +127,15 @@ export default function VideoShowcase({ videos = [] }) {
                   transition: 'transform 0.3s ease, border-color 0.3s ease'
                 }}
               >
-                <div
+                <button
+                  type="button"
                   onClick={() => setActiveVideo(v)}
+                  aria-label={`Play video: ${v.title}`}
                   style={{
                     position: 'relative',
+                    width: '100%',
+                    border: 0,
+                    padding: 0,
                     aspectRatio: '16 / 9',
                     backgroundImage: `url('${v.thumbnail || '/images/campus/founder-wanjiru-class.jpg'}')`,
                     backgroundSize: 'cover',
@@ -204,7 +170,7 @@ export default function VideoShowcase({ videos = [] }) {
                     {v.category || 'Ministry Film'}
                   </span>
 
-                  <div style={{
+                  <span style={{
                     width: '60px',
                     height: '60px',
                     borderRadius: '50%',
@@ -220,8 +186,8 @@ export default function VideoShowcase({ videos = [] }) {
                     zIndex: 2
                   }}>
                     <i className="fa-solid fa-play" style={{ marginLeft: '3px' }} />
-                  </div>
-                </div>
+                  </span>
+                </button>
 
                 <div style={{ padding: '22px', flex: 1, display: 'flex', flexDirection: 'column' }}>
                   <h4 style={{ color: '#ffffff', fontSize: '17.5px', marginBottom: '8px', lineHeight: 1.35 }}>
@@ -230,87 +196,36 @@ export default function VideoShowcase({ videos = [] }) {
                   <p style={{ color: 'rgba(255,255,255,0.78)', fontSize: '13.5px', lineHeight: 1.6, flex: 1 }}>
                     {v.description || 'Watch our learners, teachers, and Gitombo community transformation.'}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setActiveVideo(v)}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: 'var(--gold-accent)',
-                      fontWeight: 700,
-                      fontSize: '12.5px',
-                      letterSpacing: '1px',
-                      textTransform: 'uppercase',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: 0,
-                      cursor: 'pointer',
-                      marginTop: '14px'
-                    }}
-                  >
-                    <i className="fa-solid fa-circle-play" /> Watch Video
-                  </button>
+                  <div style={{ marginTop: '14px' }}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveVideo(v)}
+                      className="button button-gold"
+                      style={{
+                        borderRadius: '999px',
+                        padding: '10px 18px',
+                        fontSize: '12.5px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px'
+                      }}
+                    >
+                      <i className="fa-solid fa-circle-play" /> Watch Video
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
           </div>
         )}
 
-        {/* MODAL LIGHTBOX PLAYER (PORTALED TO BODY SO FULL PANEL IS ALWAYS VISIBLE ON DESKTOP & MOBILE) */}
-        {mounted && activeVideo && createPortal(
-          <div
-            className="paav-video-modal-backdrop"
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeVideo.title || 'Video player'}
-            onClick={() => setActiveVideo(null)}
-          >
-            <div
-              className="paav-video-modal-box"
-              onClick={e => e.stopPropagation()}
-            >
-              <div className="paav-video-modal-head">
-                <h4 className="paav-video-modal-title">{activeVideo.title}</h4>
-                <button
-                  type="button"
-                  onClick={() => setActiveVideo(null)}
-                  aria-label="Close video player"
-                  className="paav-video-modal-close"
-                >
-                  <i className="fa-solid fa-xmark" />
-                </button>
-              </div>
-
-              <div className="paav-video-modal-player">
-                {isDirectVideo(activeVideo.youtube_url) ? (
-                  <video
-                    src={activeVideo.youtube_url}
-                    controls
-                    autoPlay
-                    playsInline
-                    style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
-                  />
-                ) : (
-                  <iframe
-                    src={getEmbedUrl(activeVideo.youtube_url)}
-                    title={activeVideo.title}
-                    style={{ width: '100%', height: '100%', border: 0, display: 'block' }}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                )}
-              </div>
-
-              {activeVideo.description && (
-                <div className="paav-video-modal-desc">
-                  <p>{activeVideo.description}</p>
-                </div>
-              )}
-            </div>
-          </div>,
-          document.body
-        )}
+        <VideoPlayerModal
+          isOpen={Boolean(activeVideo)}
+          onClose={() => setActiveVideo(null)}
+          url={activeVideo?.youtube_url}
+          title={activeVideo?.title}
+          description={activeVideo?.description}
+        />
       </div>
     </section>
   );
